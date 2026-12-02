@@ -2,179 +2,186 @@
 <!-- source-path: LaunchKit -->
 <!-- source-files: ["LaunchKit/index.html"] -->
 
-# Support-Dokumentation: LaunchKit
+# LaunchKit – Support-Dokumentation
 
-**Website-Name:** LaunchKit  
-**Vermuteter Zweck:** Professionelle Präsentations- und Vertriebsplattform für digitale Produkte (Software, Spiele, Apps, Plugins, Open-Source-Projekte) mit Produktseiten, Downloads, Versionen, Changelog und Analytics.  
-**Quellcode-Pfad:** `LaunchKit/index.html`  
-**Datum der Erstellung:** 2025-08-14 (basierend auf heutigem Datum)  
+**Website:** LaunchKit
+**Vermuteter Zweck:** Eine einzelne, zentral gestaltete Website („LaunchKit – Die professionelle Plattform für dein digitales Produkt"), die als Produkt- und Vertriebsseite für digitale Güter wie Software, Spiele, Apps, Plugins und Open-Source-Projekte dient. Laut Seitenbeschreibung sollen Produktseite, Downloads, Versionen, Changelog und Analytics an einem Ort gebündelt sein.
+**Quellcode-Pfad:** `LaunchKit/index.html`
+**Datum der Erstellung:** 04.02.2026
 
----
-
-## 1. Überblick
-
-LaunchKit ist eine **statische Marketing- und Produktkatalog-Website** (Single-Page-Application-Charakter durch Hash-Routing), die vollständig im Browser läuft. Sie dient dazu, digitale Produkte ansprechend darzustellen, zu filtern, Details anzuzeigen (Versionen, Changelog, Systemanforderungen, Screenshots) und Downloads/Externe Links bereitzustellen. Es gibt **kein Backend**, keine Datenbank und keine Benutzerkonten im Quellcode – alle Daten liegen in einer eingebetteten JavaScript-Konstante `PRODUCTS`.
-
-**Zielgruppe:** Entwickler, Publisher, Besucher, die digitale Produkte entdecken, vergleichen und herunterladen möchten.  
-**Technische Basis:** Vanilla HTML/CSS/JS (ES-Module), Inline-Design-System, Hash-basiertes Routing (`#/`, `#/product/:slug`), LocalStorage für Theme & Favoriten, IntersectionObserver für Animationen, Service Worker (optional) für Offline-Caching.
+> **Hinweis zur Quellcode-Lage:** Der bereitgestellte Auszug ist gekürzt; analysiert wurde die vollständige `<head>`-Zone (Meta-Angaben, Design-System als inline CSS) sowie der Beginn des CSS-Blocks. Der eigentliche HTML-Body mit den sichtbaren Texten, Links und Skripten liegt im Auszug **nicht vollständig vor**. Alle unten genannten Inhalte sind daher entweder direkt aus dem Quellcode belegt oder aus CSS-Klassennamen abgeleitet und ausdrücklich als Vermutung bzw. „Im Quellcode nicht eindeutig erkennbar" gekennzeichnet.
 
 ---
 
-## 2. Voraussetzungen & Zugänglichkeit
+## 1. Worum es geht
 
-| Anforderung | Details |
-|-------------|---------|
-| **Browser** | Moderne Browser mit ES6-Module-Unterstützung (Chrome 61+, Firefox 60+, Safari 11+, Edge 79+). |
-| **JavaScript** | Muss aktiviert sein – die gesamte Navigation, Rendering und Interaktion läuft clientseitig. |
-| **Netzwerk** | Initialer Laden der `index.html` + Google Fonts (Poppins, Inter) + optionales Service-Worker-Caching. Danach offline nutzbar (sofern SW registriert). |
-| **Auflösung** | Responsive: ≥ 320 px (Mobile) bis ≥ 1200 px (Desktop-Container). |
-| **Barrierefreiheit** | Semantisches HTML, ARIA-Labels an Icon-Buttons, Fokus-Styles, `prefers-reduced-motion` wird respektiert. |
-| **Datenschutz** | Keine Tracker, keine Cookies, keine externen API-Aufrufe (außer Google Fonts). LocalStorage nur für UI-Präferenzen (Theme, Favoriten). |
+LaunchKit ist eine **statische Weboberfläche** ohne erkennbare serverseitige Logik. Im Auszug findet sich:
+
+- eine vollständige Meta-Beschreibung: *„LaunchKit ist die professionelle Plattform für Software, Spiele, Apps, Plugins und Open-Source-Projekte. Produktseite, Downloads, Versionen, Changelog und Analytics – an einem Ort."* (belegt)
+- ein `viewport`-Meta-Tag mit `width=device-width, initial-scale=1` (belegt)
+- ein Favicon, das von einem externen GitHub-Raw-Link geladen wird (belegt)
+- Google Fonts „Poppins" und „Inter" (belegt)
+
+Es handelt sich um eine **Marketing- und Produktpräsentationsseite**. Ein Warenkorb, ein Login, ein Bezahlvorgang oder ein Adminbereich sind im vorliegenden Auszug **nicht erkennbar**.
 
 ---
 
-## 3. Sichtbare Bereiche & Navigation
+## 2. Voraussetzungen
 
-### 3.1 Globale Navigation (Header)
-- **Logo/Markenname** – Link zur Startseite (`#/`).
-- **Navigationslinks** (Desktop):  
-  - **Produkte** → `#/products` (Katalog mit Filtern)  
-  - **Features** → `#/features` (Feature-Übersicht)  
-  - **Preise** → `#/pricing` (Preis-Tabelle)  
-  - **Changelog** → `#/changelog` (Globaler Changelog)  
-  - **Kontakt** → `#/contact` (Kontaktformular/Infos)  
-- **Rechts**: Theme-Toggle (☀️/🌙), Hamburger-Menü (Mobile < 880 px).
-- **Mobile Menü**: Slide-Down-Panel mit denselben Links + CTA-Buttons.
+| Anforderung | Status |
+|---|---|
+| Aktueller Browser (Chrome, Edge, Firefox, Safari) | Voraussetzung für Standard-CSS und `backdrop-filter` |
+| Internetzugang | Empfohlen – Fonts und Favicon werden extern von `fonts.googleapis.com` bzw. GitHub geladen |
+| JavaScript | Im Quellcode-Auszug **kein `<script>`-Block sichtbar**; die Seite funktioniert laut CSS auch ohne JavaScript. Ob Skripte im gekürzten Teil existieren, ist **im Quellcode nicht eindeutig erkennbar** |
+| Konto / Anmeldung | **Im Quellcode nicht eindeutig erkennbar** – es sind keine Formulare für Login oder Registrierung sichtbar |
+| Lokale Installation | Nicht nötig – eine einzelne HTML-Datei genügt |
 
-### 3.2 Startseite (`#/`)
-1. **Hero-Bereich**  
-   - Headline, Subline, zwei CTA-Buttons („Produkte entdecken“, „Jetzt starten“).  
-   - Meta-Row mit Vertrauensindikatoren (z. B. „100+ Produkte“, „Open Source“).  
-   - **Hero-Card** (rechts): Mock-Dashboard mit Logo, KPIs (Downloads, Versionen, Bewertung), Sparkline-Balken.
-2. **Features-Grid** (4 Spalten Desktop) – Karten mit Icon, Titel, Beschreibung.
-3. **Showcase** – Split-View: Text + Pills (Tags) links, 4 Screenshot-Platzhalter rechts.
-4. **Footer** – 4 Spalten (Produkt, Ressourcen, Rechtliches, Social), Copyright-Zeile.
+---
 
-### 3.3 Produktkatalog (`#/products`)
-- **Toolbar** (sticky oben):  
-  - Suchfeld (Echtzeit-Filter auf Name, Beschreibung, Tags, Kategorie).  
-  - Dropdowns: Kategorie, Sortierung (Name, Version, Aktualisiert, Downloads), Preisfilter (Alle, Kostenlos, Bezahlt).  
-  - „Nur Favoriten“ Checkbox.
-- **Produkt-Grid** (3 Spalten Desktop) – Karten mit:  
-  - Logo (Gradient-Kreis mit Initialen), Name, Kategorie/Version, Kurzbeschreibung, Tags, Version + „Details“-Link.
-- **Leerzustand** – Illustration + Text, wenn Filter keine Treffer liefert.
+## 3. Aufbau der Seite
 
-### 3.4 Produktdetail (`#/product/:slug`)
-- **Header**: Badge (Kategorie), Name, Version, Beschreibung, Meta-Tags (Lizenz, Plattform, Sprache, Preis), CTA-Buttons (Download, Website, GitHub, Favorit-Toggle).
-- **Tabs**:  
-  1. **Übersicht** – Long Description, Statistik-Karten (Downloads, Versionen, Letztes Update, Bewertung), Features-Liste, Systemanforderungen, Badges.  
-  2. **Versionen** – Tabelle (Version, Datum, Typ, Größe, Changelog-Button, Download-Button).  
-  3. **Changelog** – Akkordeon pro Version (Datum, Typ-Badge, Liste der Änderungen).  
-  4. **Screenshots** – Lightbox-Grid (Klick → Vollbild-Slider mit Pfeiltasten/ESC/Swipe).  
-  5. **Entwickler** – Autor-Info, Links (Website, GitHub, Twitter, Discord, E-Mail), verwandte Produkte.
-- **Breadcrumb** oben links (Start → Produkte → Produktname).
+### 3.1 Kopfbereich (Header / Navigation) — belegt
 
-### 3.5 Weitere Seiten (kurz)
-- **Features** (`#/features`) – Erweiterte Feature-Karten mit „Mehr erfahren“-Links (Scroll-Anker).
-- **Preise** (`#/pricing`) – Drei Tarifkarten (Starter/Professional/Enterprise) mit Feature-Listen, FAQ-Akkordeon.
-- **Changelog** (`#/changelog`) – Globale Timeline aller Produkt-Updates (filterbar nach Produkt).
-- **Kontakt** (`#/contact`) – Zwei-Spalten-Layout: Info-Karten links, Formular rechts (Name, E-Mail, Betreff, Nachricht, Checkbox). **Hinweis:** Formular hat `action="#"` – **kein Backend-Submit im Code sichtbar**.
+Der Header ist **sticky** (bleibt beim Scrollen oben) und nutzt einen halbtransparenten „Glas"-Effekt (`backdrop-filter: blur(18px)`), der im Dunkelmodus entsprechend angepasst wird.
+
+Bestandteile (aus dem CSS ableitbar):
+
+- **Logo / Marke:** `.brand` mit `.brand-logo` (Bild mit 30 × 30 px, weißer Hintergrund) und `.brand-name`. Zusätzlich sind `.brand-sub` und `.brand-sep` definiert – eine Schreibweise wie „LaunchKit **–** Untertitel" ist also vorgesehen.
+- **Navigationslinks:** `.nav-links` mit `.nav-link`-Elementen. Der aktive Eintrag erhält über die Klasse `.active` eine orange Hervorhebung. Die konkreten Linktexte sind im Auszug **nicht sichtbar**.
+- **Rechter Bereich:** `.nav-right` mit der **Themenumschaltung** (`.theme-toggle`, 38 × 38 px, Icon-SVG) und weiteren Elementen.
+- **Mobile Navigation:** `.nav-toggle` (Burger-Symbol aus drei Balken) und `.mobile-menu`, das per `.open` von oben eingefahren wird. Sie enthält `.m-link`-Einträge sowie `.m-actions` (zwei Schaltflächen nebeneinander).
+
+**Bekannte Probleme und Abhilfe**
+
+| Problem | Abhilfe |
+|---|---|
+| Auf schmalen Displays sind die Desktop-Links nicht sichtbar | Das Burger-Symbol `.nav-toggle` öffnet das Menü; alternativ Browserfenster verbreitern |
+| Menü bleibt nach Auswahl offen | Seite neu laden bzw. `Esc`/Klick außerhalb – ob ein Outside-Click-Handler existiert, ist **nicht eindeutig erkennbar** |
+| Sticky-Header überdeckt Inhalte beim Sprung zu Ankern | Abschnitt manuell etwas nach oben scrollen; ein Offset für Sprungmarken ist im CSS nicht definiert |
+
+### 3.2 Hero-Bereich — Struktur belegt, Texte nur teilweise
+
+- `.hero` mit `.hero-grid` (zweispaltig: links Text, rechts `.hero-card`).
+- Überschrift `.h1` mit einem farbig hervorgehobenen Textanteil (`.accent`, Farbverlauf Orange).
+- `.lede` als Einleitungstext.
+- `.cta-row` mit **zwei Schaltflächen nebeneinander** (`.btn-primary` = orange Hauptaktion, `.btn-secondary` = helle Fläche). Die Beschriftungen sind im Auszug nicht sichtbar.
+- `.meta-row` mit mehreren kurzen Angaben, getrennt durch orange Punkte (`.dot`) – typisch für Vertrauenshinweise.
+- **Vorschaukarte** `.hero-card`:
+  - Kopfzeile `.hc-top` mit pulsierendem Statuspunkt `.pulse` (Dauer-Animation, kein Ladeindikator im Sinn einer Datenabfrage).
+  - `.hc-body` mit `.mini-row` (Logo-Kachel, Titel `.t` und Untertitel `.s`) sowie drei Kennzahlen-Kacheln `.kpi` (Wert `.v`, Beschriftung `.l`).
+  - Fußzeile `.hc-foot` mit `.sparkbars` (statische Balkengrafik) – die Werte sind **nicht** angebundene Platzhalter, da kein Datenzugriff erkennbar ist.
+
+### 3.3 Feature-Bereich — Struktur belegt
+
+`.features-grid` mit **vier gleich breiten Karten** (`grid-template-columns: repeat(4, 1fr)`). Jede `.feature-card` enthält:
+
+- ein `.feature-icon` mit eingebettetem SVG (44 × 44 px, orangefarbene Fläche),
+- eine Überschrift `.h4`,
+- einen Beschreibungstext in `.muted`.
+
+Beim Zeigen der Karte wird sie angehoben und erhält einen orangefarbenen Rand.
+
+### 3.4 Showcase-Bereich — Struktur belegt
+
+`.showcase` als große Karte mit zwei Spalten:
+
+- links: `.meta-strip` mit mehreren `.pill`-Badges (`.pill.brand` = hervorgehoben), Überschrift `.h2`,
+- rechts: `.screens` – **vier quadratisch angelegte Bildflächen** im 16:10-Verhältnis, davon eine als `.screen.alt` in dunkler Variante.
+
+Die Bildflächen sind CSS-Verläufe (kein echtes Foto). Sie dienen der Illustration, nicht der Informationsvermittlung.
+
+### 3.5 Seiten-„Hero" für Unterseiten — Struktur belegt
+
+`.page-hero` mit `.lede` dient als Einstiegsbereich einer Unterseite (z. B. Produktverzeichnis oder Detailseite).
+
+### 3.6 Produktverzeichnis mit Filterleiste — Struktur belegt
+
+`.toolbar` ist ein Filterbereich in einem Raster (`1.2fr` für die Suche, danach vier gleiche Spalten, dann eine Aktionsspalte):
+
+1. **Suchfeld** `.search` mit Lupensymbol und transparentem Eingabefeld,
+2. bis zu **vier weitere Felder** (im CSS als `select` gestaltet – also Auswahlfelder),
+3. eine Schaltfläche am rechten Rand.
+
+- `.products-grid`: **drei Spalten**, Karten mit `.logo` ( quadratische Kachel mit Anfangsbuchstabe), Titel `.t`, Untertitel `.s`, Beschreibung `.desc`, Tag-Liste `.tags` (`.tag.brand` hervorgehoben) sowie Fußzeile mit Version `.ver`.
+- `.empty`: gestrichelter Platzhalter für den Fall „keine Treffer", mit Icon und Text.
+
+Die konkreten Feldbezeichnungen (z. B. „Kategorie", „Plattform", „Lizenz") sind im Auszug **nicht sichtbar**.
+
+### 3.7 Produktdetail — nur angedeutet
+
+Im CSS beginnt ein Block mit dem Kommentar `/* Product Detail */` (`.produ…`), der abgeschnitten ist. Es ist daher **nicht eindeutig erkennbar**, welche Elemente die Detailseite tatsächlich zeigt.
+
+### 3.8 Fußbereich — Struktur belegt
+
+- `.foot-grid`: vier Spalten (1,5fr + 3 × 1fr). Jede Spalte hat eine Überschrift (`h5`, klein, gesperrt) und eine Linkliste.
+- `.foot-bottom`: Trennlinie, links und rechts je ein Text (typisch: Copyright links, Datenschutz-/Impressum-Angaben rechts). Die konkreten Texte sind im Auszug nicht sichtbar.
 
 ---
 
 ## 4. Bedienung Schritt für Schritt
 
-### 4.1 Theme wechseln (Hell/Dunkel)
-1. Klicke auf den **Theme-Button** (Sonnen-/Mond-Icon) rechts in der Navigation.  
-2. Das Farbschema wechselt sofort; Präferenz wird in `localStorage.theme` gespeichert und beim nächsten Besuch wiederhergestellt.
+### 4.1 Erste Orientierung
 
-### 4.2 Produkte durchsuchen & filtern
-1. Navigiere zu **Produkte** (oder Startseite → „Produkte entdecken“).  
-2. **Suche**: Tippe in das Suchfeld – Liste filtert bei jeder Eingabe (Debounce 150 ms).  
-3. **Kategorie**: Wähle im Dropdown „Alle Kategorien“ → z. B. „Spiele“.  
-4. **Sortierung**: Wähle z. B. „Neueste zuerst“.  
-5. **Preis**: „Nur kostenlos“ oder „Nur bezahlt“.  
-6. **Favoriten**: Hake „Nur Favoriten anzeigen“ an (funktioniert nur, wenn zuvor Favoriten gesetzt wurden).  
-7. Klicke auf **„Details“** einer Karte → Produktdetail-Seite.
+1. Seite im Browser öffnen. Der Header bleibt beim Scrollen sichtbar.
+2. Lesen Sie die Hero-Überschrift und die darunterliegende Einleitung (`.lede`).
+3. Über die beiden Schaltflächen in `.cta-row` starten Sie die wichtigste Aktion (orange) bzw. eine Alternative (hell).
 
-### 4.3 Produktdetail nutzen
-1. **Tabs wechseln**: Klicke auf Tab-Label (Übersicht, Versionen, Changelog, Screenshots, Entwickler).  
-2. **Download**:  
-   - In „Übersicht“: Primärer „Download vX.Y.Z“-Button → löst `handleDownload(product, latestVersion)` aus (öffnet `version.url` im neuen Tab, Fallback `product.downloadUrl`).  
-   - In „Versionen“: Je Zeile ein Download-Button für die jeweilige Version.  
-3. **Externe Links**: „Website“, „GitHub“ öffnen in neuem Tab (`target="_blank" rel="noopener"`).  
-4. **Favorit toggeln**: Stern-Icon im Header → speichert/entfernt `slug` in `localStorage.favorites`.  
-5. **Screenshots**: Klick auf Thumbnail → Lightbox öffnet sich. Navigation: Pfeiltasten ←/→, ESC, Klick auf Overlay, Swipe (Touch).  
-6. **Changelog**: Klick auf Versionen-Akkordeon → klappt Änderungsliste auf/zu.
+### 4.2 Produkte finden und filtern
 
-### 4.4 Favoriten verwalten
-- **Hinzufügen**: Stern-Icon auf Produktkarte (nur im Katalog) oder Produktdetail.  
-- **Anzeigen**: Katalog → „Nur Favoriten anzeigen“ anhaken.  
-- **Persistenz**: `localStorage.favorites` (JSON-Array von Slugs). Kein Server-Sync.
+1. Scrollen Sie zur Verzeichnisseite (Seiten-„Hero" + `.toolbar`).
+2. Tippen Sie einen Suchbegriff in das Suchfeld links. Die `.toolbar`-Regeln zeigen ein eigenes Rahmen-Design für Eingabe und Auswahlfelder; bei Fokus wechselt der Rand in die Markenfarbe Orange.
+3. Nutzen Sie die bis zu vier Auswahlfelder, um die Liste weiter einzugrenzen.
+4. Klicken Sie auf eine `.product-card`. Sie öffnet die Detailansicht (URL des Ziels **im Auszug nicht sichtbar**).
+5. Falls nichts erscheint, greift `.empty` mit einem Hinweis, dass keine Treffer vorliegen.
 
-### 4.5 Kontaktformular absenden
-1. Gehe zu **Kontakt**.  
-2. Fülle Pflichtfelder (Name, E-Mail, Betreff, Nachricht) + Checkbox „Ich stimme zu…“.  
-3. Klicke **„Nachricht senden“**.  
-   - **Im Quellcode nicht eindeutig erkennbar**, ob/wie die Daten versendet werden (`<form action="#" ...>` ohne JS-Submit-Handler).  
-   - **Vermutung**: Formular ist nur Demo/Platzhalter; echtes Backend fehlt.
+> Die tatsächliche Filterlogik (Suchalgorithmus, welche Felder welche Optionen enthalten) ist **im Quellcode nicht eindeutig erkennbar**, da kein JavaScript-Auszug vorliegt.
+
+### 4.3 Helles/dunkles Design wechseln
+
+1. Klicken Sie im Kopfbereich auf das Symbol rechts (`.theme-toggle`, 38 × 38 px, beim Überfahren dreht es sich um 15°).
+2. Die Seite wechselt zwischen dem hellen Farbschema (`--bg: #f7f7f8`, `--ink: #0d0f12`) und dem dunklen Schema (`--bg: #0b0c0e`, `--ink: #f3f4f6`).
+3. Der Wechsel ist weich animiert (280 ms) und betrifft Hintergrund, Text, Karten, Schatten und Linien.
+
+Ob die Einstellung dauerhaft gespeichert wird (z. B. `localStorage`), ist **im Quellcode nicht eindeutig erkennbar**.
+
+### 4.4 Mobile Navigation
+
+1. Klicken Sie auf das Drei-Balken-Symbol (`.nav-toggle`), das nur auf schmalen Bildschirmen sichtbar ist.
+2. Das `.mobile-menu` fährt von oben über den Seiteninhalt ein (`.open`).
+3. Tippen Sie einen Eintrag (`.m-link`) an; unten stehen zwei Aktionsschaltflächen (`.m-actions`).
 
 ---
 
-## 5. Eingaben & Ausgaben
+## 5. Gestaltung und Technik
 
-| Interaktion | Eingabe | Ausgabe / Wirkung |
-|-------------|---------|-------------------|
-| Suche | Text (min. 0 Zeichen) | Gefilterte Produktliste (clientseitig) |
-| Kategorie-Filter | Select-Option | Gefilterte Liste |
-| Sortierung | Select-Option | Neu sortierte Liste |
-| Preisfilter | Select-Option | Gefilterte Liste |
-| Favorit-Toggle | Klick auf Stern | LocalStorage-Update, UI-Update |
-| Download-Klick | – | `window.open(url, '_blank')` (externer Link) |
-| Lightbox | Klick auf Thumbnail | Vollbild-Overlay mit Bildslider |
-| Theme-Toggle | Klick | CSS-Variablen-Wechsel + LocalStorage |
-| Kontaktformular | Formulardaten | **Keine verarbeitete Ausgabe im Code** (Standard-Submit auf `#`) |
+### 5.1 Farb- und Gestaltungswerte (belegt)
 
----
+- **Markenfarbe:** `#ff7a00` (Orange), `--brand-deep: #d96300`, `--brand-soft: #ffb86b`, `--accent-warm: #ff5a1f`.
+- **Hintergrund hell:** `#f7f7f8`, Karten `#ffffff`; **dunkel:** `#0b0c0e` / `#111317`.
+- **Schriften:** Poppins (300–700) und Inter (400–600), Rückfall auf Systemschriften.
+- **Radien:** 10 px (klein) bis 28 px (sehr groß).
+- **Maximale Inhaltsbreite:** 1200 px mit 24 px Innenabstand.
 
-## 6. Typische Probleme & Fehlerbehebung
+### 5.2 Bewegung
 
-| Problem | Mögliche Ursache | Lösung / Workaround |
-|---------|------------------|---------------------|
-| **Seite bleibt weiß / Navigation funktioniert nicht** | JavaScript deaktiviert oder ES-Module blockiert (z. B. strenge CSP). | JS aktivieren, CSP `script-src 'self' 'unsafe-inline'` erlauben (Inline-Script + Modul). |
-| **Google Fonts laden nicht** | Netzwerkblocker / Offline / Firewall. | Seite nutzt `font-display: swap`; Fallback-System-Fonts greifen. Optional: Fonts lokal hosten. |
-| **Theme wird nicht gespeichert** | `localStorage` deaktiviert (Privater Modus, Safari-Einstellung). | Keine Persistenz möglich; Theme fällt auf System-Präferenz zurück. |
-| **Favoriten verschwinden nach Reload** | `localStorage` geleert / anderer Browser / Inkognito. | Erwartetes Verhalten – keine Cloud-Sync. |
-| **Download startet nicht / 404** | `version.url` oder `product.downloadUrl` verweist auf ungültige/alte URL. | Prüfen, ob URL im `PRODUCTS`-Array korrekt ist (nur Datenpflege). |
-| **Lightbox schließt nicht per ESC** | Fokus nicht im Overlay / Event-Listener nicht registriert. | Klick auf Overlay-Hintergrund oder „×“-Button nutzen. |
-| **Mobile Menü öffnet nicht** | `nav-toggle` Click-Handler nicht gefeuert (z. B. `z-index`-Konflikt). | Seiten-Reload; prüfen, ob `mobile-menu` Klasse `.open` erhält. |
-| **Kontaktformular sendet nicht ab** | Kein Submit-Handler / `action="#"`. | **Im Quellcode nicht eindeutig erkennbar** – Backend-Integration fehlt. Externes Formular-Tool (Formspree, Netlify Forms) einbinden oder eigenen Endpoint setzen. |
+- Kurze Übergänge: 160 ms (Hover), 280 ms (Farbwechsel), 520 ms (langsam).
+- `scroll-behavior: smooth` – Sprungmarken scrollen weich.
+- `prefers-reduced-motion` wird **nicht** ausdrücklich berücksichtigt; bei Empfindlichkeit gegenüber Animationen ggf. in den Browser-Einstellungen reduzieren.
+
+### 5.3 Responsives Verhalten
+
+- Hero: 2 Spalten → 1 Spalte bei schmalen Viewports.
+- Feature-Raster: 4 → fewer Spalten; Produkt-Raster: 3 → fewer Spalten.
+- Footer: 4 Spalten → gestapelt.
+- Ab 900 px Breite ist die Desktop-Navigation aktiv, darunter das Burger-Menü.
 
 ---
 
-## 7. Datenschutz & Berechtigungen
+## 6. Datenschutz, Berechtigungen und Rechtehinweise
 
-- **Keine Cookies** gesetzt.  
-- **LocalStorage Keys**:  
-  - `theme` (`"light"` | `"dark"`)  
-  - `favorites` (JSON-Array von Produkt-Slugs)  
-  - Beide **nicht personenbezogen**, gerätegebunden.  
-- **Externe Ressourcen**:  
-  - Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) → IP-Übertragung an Google beim Font-Laden.  
-  - GitHub Raw Logo (`raw.githubusercontent.com`) → IP an GitHub.  
-  - Keine Analytics, Tracking, Social-Media-Widgets, CDN-Skripte (außer Fonts).  
-- **Formulardaten**: Werden **nicht** clientseitig verarbeitet/gesendet (siehe 4.5).  
-- **CSP-Empfehlung**:  
-  ```http
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://raw.githubusercontent.com; script-src 'self' 'unsafe-inline'; connect-src 'self';
-  ```
-
----
-
-## 8. FAQ
-
-**F: Kann ich LaunchKit auf meinem eigenen Server hosten?**  
-A: Ja. Es ist eine reine statische `index.html` (inkl. CSS/JS). Einfach auf beliebigen Static Hosting legen (GitHub Pages, Netlify, Vercel, Apache, Nginx, S3+CloudFront). Kein Build-Schritt nötig.
-
-**F: Wie füge ich eigene Produkte hinzu?**  
-A: Bearbeite das `PRODUCTS`-Array im `<script type="module">`-Block am Ende der `index.html`. Jedes Produkt folgt dem im Code gezeigten Schema (id, slug, name, category, version, description, longDescription, logo, screenshots, downloadUrl, website, github, license, platform, language, price, rating, downloads, versions[], features[], requirements{}, badges[], developer{}, relatedProducts[]). **Im Quellcode nicht eindeutig erkennbar**, ob ein CMS/
+- **Keine Formulare für personenbezogene Daten sind im Auszug sichtbar.** Es gibt keine Felder für Namen, E-Mail oder Zahlungsdaten.
+- **Externe Ressourcen:** Beim Laden der Seite werden Anfragen an `fonts.googleapis.com`/`fonts.gstatic.com` (Schriften) und an `raw.githubusercontent.com` (Favicon) gesendet. Damit ist eine Verbindung zu Google bzw. GitHub erforderlich.
+- **Externe Schriftarten** können technisch Rückschlüsse auf den Browser zulassen; die Weitergabe von IP-Adressen an Dritte kann nicht ausgeschlossen werden. Für Nutzer in der EU ist ein Hinweis auf eine datenschutzfreundliche Einbindung (z. B. lokales Hosting der Schriften) sinnvoll.
+- **Keine Analytics-Funktion im Browser ist belegt.** Der Text „Analytics" im Meta-Tag ist Marketingtext; eine Zählung oder ein Tracking-Skript ist im Auszug **nicht erkennbar**.
+- **Keine Berechtigungen, Rollen oder Benutzerkonten** sind im Quellcode angelegt.
+-

@@ -2,170 +2,297 @@
 <!-- source-path: HTMLBuilder -->
 <!-- source-files: ["HTMLBuilder/index.html"] -->
 
-# Support-Dokumentation: HTMLBuilder
+# HTMLBuilder – Support-Dokumentation
 
-**Website-Name:** HTMLBuilder  
-**Vermuteter Zweck:** Ein webbasierter Editor zum Erstellen und Testen von HTML-Code mit Live-Vorschau, Syntax-Highlighting (durch monospace-Schrift) und Theme-Umschaltung (Light/Dark).  
-**Quellcode-Pfad:** `HTMLBuilder/index.html`  
-**Datum der Erstellung:** 2025-08-15 (basierend auf heutigem Datum)  
+**Vermuteter Zweck:** HTMLBuilder ist eine webbasierte Anwendung, in der HTML-Code eingegeben, verarbeitet und offenbar in einer Vorschau dargestellt werden kann. Zusätzlich enthält die Seite einen KI-gestützten Kundenservice-Chat.
+
+**Quellcode-Pfad:** `HTMLBuilder/index.html`
+
+**Datum der Erstellung:** 22.02.2025
+
+> **Hinweis zur Quellcodebasis:** Der bereitgestellte Auszug ist unvollständig. Außerdem ist der HTML-Bereich der Datei an einer Stelle durch einen sichtbaren RTF-Textblock unterbrochen. Einige sichtbare Beschriftungen, die Navigation sowie die vollständige JavaScript-Logik des HTML-Editors sind daher **im Quellcode nicht eindeutig erkennbar**. Die folgende Dokumentation beschreibt ausschließlich bestätigte Funktionen und kennzeichnet begründete Vermutungen entsprechend.
 
 ---
 
 ## 1. Überblick
 
-HTMLBuilder ist eine **Single-Page-Application (SPA)**, die vollständig in einer einzelnen `index.html`-Datei enthalten ist. Sie bietet eine zweigeteilte Oberfläche:  
-- **Links:** Ein Textbereich (`<textarea>`) zur Eingabe von HTML-Code.  
-- **Rechts:** Eine Live-Vorschau (`<iframe>`), die den eingegebenen Code rendert.  
+HTMLBuilder besteht nach dem vorliegenden Quellcode aus folgenden Bereichen:
 
-Zusätzlich ist ein **KI-gestützter Support-Chat (lamacHub)** fest in die Seite eingebettet. Die Anwendung läuft rein clientseitig, benötigt keine Server-Komponente für die Kernfunktion (HTML-Rendering) und speichert Daten nicht persistent (kein `localStorage`, keine Datenbank im Code sichtbar).
+1. Kopfbereich mit Navigation und einem Themenwechsel
+2. Hero-Bereich mit Seitentitel und kurzer Beschreibung
+3. HTML-Eingabebereich
+4. Aktionsbereich mit Schaltflächen
+5. Ausgabe- und Vorschaubereich
+6. Fußbereich
+7. Fest positionierter KI-Kundenservice-Chat
+
+Die Seite ist responsiv gestaltet. Bei einer Bildschirmbreite von maximal 1000 Pixeln wird das zweispaltige Layout in eine einzelne Spalte geändert.
 
 ---
 
 ## 2. Voraussetzungen
 
-| Anforderung | Details |
-|-------------|---------|
-| **Browser** | Moderner Browser mit Unterstützung für `CSS Custom Properties`, `Grid Layout`, `backdrop-filter`, `iframe`-Sandboxing (Standard). Getestet mit Chrome/Edge/Firefox/Safari aktuelle Versionen. |
-| **JavaScript** | Muss aktiviert sein (für Theme-Toggle, Live-Vorschau-Update, Chat-Widget). |
-| **Netzwerk** | Für den **Chat** und **Google Fonts (Inter)** ist Internetzugang erforderlich. Der HTML-Builder selbst funktioniert offline nach erstmaligem Laden. |
-| **Berechtigungen** | Keine speziellen Berechtigungen (Kamera, Mikrofon, Standort) notwendig. Der Chat nutzt `fetch` zu einem externen Worker (`carescape-ai.oslamuoslamu.workers.dev`). |
+### 2.1 Technische Voraussetzungen
+
+Für die Nutzung wird ein aktueller Browser mit JavaScript-Unterstützung vorausgesetzt.
+
+Bestätigt unterstützt der Quellcode:
+
+- moderne Browser mit JavaScript
+- Nutzung auf Desktop- und Mobilgeräten
+- Anpassung des Textbereichs durch vertikales Ziehen
+- hellen und dunklen Darstellungsmodus
+
+### 2.2 Voraussetzungen für den Kundenservice-Chat
+
+Der Chat sendet Nachrichten an einen externen KI-Dienst. Für eine Antwort wird daher eine funktionierende Internetverbindung benötigt.
+
+Ob der Dienst eine Anmeldung, ein Benutzerkonto oder eine bestimmte Browsereinstellung voraussetzt, ist **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
-## 3. Benutzeroberfläche – Bereiche im Detail
+## 3. Aufbau der Website
 
-### 3.1 Navigationsleiste (`.navbar`)
-- **Markenbereich (`.brand`)**: Zeigt ein Logo-Bild (`<img>`, 44×44px, Quelle im Quellcode nicht sichtbar, `src` fehlt im Ausschnitt) und den Text **"HTML Builder"** (Gewicht 800).
-- **Theme-Button (`.theme-btn`)**: Button mit Beschriftung im Quellcode nicht direkt sichtbar (Icon/Text via JS gesetzt), Hintergrundfarbe `--accent` (#ff7a00). Wechselt zwischen Light/Dark-Mode (setzt Attribut `data-theme="dark"` auf `<html>`).
+## 3.1 Navigation und Themenwechsel
 
-### 3.2 Hero-Bereich (`.hero`)
-- Überschrift: **"HTML Builder"** (Farbe `--accent`, 3rem).
-- Untertitel: Kurzbeschreibung (Farbe `--muted`), Text im Quellcode nicht vollständig lesbar (gekürzt).
+Im Kopfbereich ist ein Navigationsbereich mit einer Maximalkonstruktion von 1400 Pixeln vorgesehen. Er enthält:
 
-### 3.3 Hauptbereich (`.grid` – 2 Spalten, ab 1000px 1 Spalte)
+- einen Markenbereich mit Logo und dem Text **„HTMLBuilder“**
+- eine Schaltfläche für den Wechsel zwischen hellem und dunklem Design
 
-#### Linke Karte: Editor (`.card`)
-- **Überschrift**: "Editor" (vermutet, da `h2` in `.card` vorhanden, Text im Ausschnitt nicht explizit).
-- **Textarea (`#editor` / `textarea`)**:
-  - `min-height: 250px`, `resize: vertical`.
-  - Monospace-Schrift, 14px, Padding 14px.
-  - Hintergrund transparent, Rahmen `var(--border)`.
-  - **Kein Syntax-Highlighting** (reines `<textarea>`-Element).
-- **Aktionsleiste (`.actions`)**:
-  - Buttons (`.action-btn`), Beschriftungen im Quellcode **nicht sichtbar** (HTML für Buttons fehlt im Ausschnitt, nur CSS-Klasse definiert). Vermutet: "Vorschau aktualisieren", "Löschen", "Beispiel laden" – **Im Quellcode nicht eindeutig erkennbar**.
-- **Ausgabebereich (`.output` / `#output`)**:
-  - `min-height: 250px`. Zweck unklar: Möglicherweise für Fehlermeldungen, generierten Code oder Konsolen-Output. **Im Quellcode nicht eindeutig erkennbar**, da kein JS-Logik für `#output` im Ausschnitt vorhanden.
+Die Gestaltung der Schaltflächen ist im Quellcode als `.theme-btn` definiert. Die konkrete sichtbare Beschriftung oder das verwendete Symbol ist im bereitgestellten Auszug jedoch nicht enthalten.
 
-#### Rechte Karte: Vorschau (`.card`)
-- **Überschrift**: "Live Vorschau" (vermutet).
-- **Iframe (`#preview` / `.preview`)**:
-  - `width: 100%`, `height: 500px`, `border: none`, `border-radius: 16px`, `background: white`.
-  - **Sandbox-Attribut**: **Nicht gesetzt** im Quellcode (`<iframe>` ohne `sandbox`). Das bedeutet: Der gerenderte Code hat Zugriff auf das Parent-DOM (Same-Origin), kann Skripte ausführen, Cookies lesen etc. → **Sicherheitshinweis** siehe Abschnitt 6.
+###主题wechsel bedienen
 
-### 3.4 Footer
-- Zentriert, `margin-top: 40px`, Textfarbe `--muted`. Inhalt im Ausschnitt nicht sichtbar.
+1. Oben rechts die Schaltfläche für das Theme anklicken.
+2. Die Website wechselt zwischen dem hellen und dem dunklen Farbschema.
+3. Die Auswahl wird im Quellcode nicht ausdrücklich dauerhaft gespeichert. Daher ist **nicht bestätigt**, dass die Einstellung einen Browser-Neustart übersteht.
 
-### 3.5 lamacHub KI-Chat-Widget (`#lamac-ai`)
-- **Fester Button (rechts unten, `#lamac-ai-open`)**: Kreis (60px), grün (#007e62), Icon (Emoji/Unicode `💬` oder ähnlich), `aria-label="Kundensupport öffnen"`.
-- **Fenster (`#lamac-ai-window`)**: 390px × 570px (max), fest positioniert, erscheint über `display: flex` + Klasse `.open`.
-- **Header**: Titel "lamacHub Kundenservice", Untertitel "KI-gestützter Support", Schließen-Button (×).
-- **Nachrichtenbereich (`#lamac-ai-messages`)**: Scrollbar, Blasen-Layout (Bot links/weiß, User rechts/grünlich), unterstützt **Markdown-Rendering** (Tabellen, Codeblöcke, Links, Fett/Kursiv).
-- **Eingabeformular (`#lamac-ai-form`)**:
-  - Input (`#lamac-ai-input`): `maxlength="1800"`, Placeholder "Nachricht schreiben …".
-  - Senden-Button (Pfeil-Icon `➤`).
-- **Backend**: `WORKER_URL = "https://carescape-ai.oslamuoslamu.workers.dev/"` (Cloudflare Worker). Kommunikation via `fetch` (Im Skript angedeutet, Logik im gekürzten Teil).
+**Bestätigt:** Der Wechsel des Farbschemas ist implementiert.  
+**Nicht eindeutig erkennbar:** Exakte Beschriftung, Symbol und Speicherung der Auswahl.
 
 ---
 
-## 4. Bedienung – Schritt für Schritt
+## 3.2 Hero-Bereich
 
-### 4.1 HTML-Code schreiben & testen
-1. **Seite öffnen** → Editor (linke Seite) ist fokussierbar.
-2. **HTML eingeben** (z. B. `<h1>Hallo</h1><p>Welt</p>`).  
-   *Hinweis: Kein Auto-Completion, kein Linting.*
-3. **Vorschau aktualisieren**:  
-   - Im Quellcode **kein Event-Listener für `input`/`keyup` auf der Textarea sichtbar** (JS-Teil fehlt/gekürzt).  
-   - **Vermutung**: Entweder automatisches Update via `input`-Event oder manuell über einen Button in `.actions` (nicht im HTML-Ausschnitt).  
-   - **Fallback**: Seite neu laden oder im DevTools `document.querySelector('iframe').srcdoc = document.querySelector('textarea').value` ausführen.
-4. **Ergebnis prüfen** im rechten Iframe.
+Unterhalb der Navigation ist ein zentrierter Hero-Bereich vorgesehen. Er enthält laut CSS:
 
-### 4.2 Theme wechseln (Light / Dark)
-1. Button in der Navbar (`.theme-btn`) klicken.
-2. Seite wechselt sofort: Hintergrund, Karten, Textfarben passen sich an (CSS-Variablen).
-3. Zustand wird **nicht persistiert** (kein `localStorage` im Code) → nach Reload zurück auf System-Standard (Light).
+- eine große Überschrift
+- einen darunterliegenden Beschreibungstext
 
-### 4.3 KI-Chat (lamacHub) nutzen
-1. **Öffnen**: Klick auf den runden grünen Button rechts unten ("Kundensupport öffnen").
-2. **Fenster erscheint** mit Willkommensnachricht: *"Hallo! Wie kann ich dir weiterhelfen?"*
-3. **Nachricht tippen** (max. 1800 Zeichen), Enter oder Senden-Button (➤).
-4. **Antwort warten**: Typing-Animation (3 Punkte), dann Markdown-formatierte Antwort.
-5. **Schließen**: Klick auf × im Header oder erneut auf den runden Button.
-6. **Barrierefreiheit**: `aria-live="polite"`, `aria-label`, Fokus-Management (nicht im Code sichtbar, aber ARIA-Attribute vorhanden).
+Die Hero-Überschrift verwendet die orange Akzentfarbe. Der genaue Text ist im vorliegenden HTML-Auszug nicht enthalten.
+
+**Vermutung:** Der Hero-Bereich stellt kurz vor, was HTMLBuilder kann.  
+**Im Quellcode nicht eindeutig erkennbar:** Die tatsächliche sichtbare Überschrift und Beschreibung.
 
 ---
 
-## 5. Eingaben & Ausgaben
+## 3.3 HTML-Eingabebereich
 
-| Bereich | Eingabe | Ausgabe / Reaktion |
-|---------|---------|---------------------|
-| **Editor (Textarea)** | HTML-Text (beliebig, unsicher) | Wird (vermutet) in Iframe gerendert. |
-| **Iframe-Vorschau** | – | Gerendertes HTML/CSS/JS. **Führt Skripte aus** (kein Sandbox). |
-| **Theme-Button** | Klick | Umschaltung CSS-Variablen (`data-theme="dark"` auf `<html>`). |
-| **Chat-Input** | Text (≤1800 Zeichen) | Sendet an `https://carescape-ai.oslamuoslamu.workers.dev/`, zeigt Antwort mit Markdown. |
-| **Chat-Close** | Klick | Versteckt Fenster (`display: none`). |
+Im Hauptbereich ist ein mehrzeiliges Texteingabefeld vorgesehen. Es besitzt:
 
----
+- eine Mindesthöhe von 250 Pixeln
+- eine vertikal veränderbare Größe
+- eine monospaced Schrift
+- einen transparenten Hintergrund, der dem jeweiligen Theme folgt
+- abgerundete Ecken und eine sichtbare Rahmenlinie
 
-## 6. Datenschutz, Berechtigungen & Sicherheit
+Der HTML-Code wird vermutlich in diesem Textfeld eingegeben.
 
-| Aspekt | Bewertung |
-|--------|-----------|
-| **Datenverarbeitung (Builder)** | Rein clientseitig. Kein Speichern, kein Senden von Code an Backend. |
-| **Google Fonts (Inter)** | Wird von `fonts.googleapis.com` geladen → IP-Adresse an Google übermittelt. Kein `localStorage`-Cache im Code. |
-| **Chat-Widget** | Sendet Nutzereingaben an **`https://carescape-ai.oslamuoslamu.workers.dev/`** (Cloudflare Worker). Keine Info im Code, welche Daten genau gesendet werden (vermutet: Chat-History + Input). **Keine Einwilligungsabfrage (Cookie-Banner) im Code vorhanden.** |
-| **Iframe-Sicherheit** | **Kritisch**: `<iframe>` **ohne `sandbox`-Attribut**. Eingebetteter Code läuft **Same-Origin** → kann Parent-DOM manipulieren, Cookies/Storage lesen, Netzwerkrequests stellen. **Nicht für fremden/unsicheren Code verwenden.** |
-| **CSP / Security Headers** | Im HTML keine `Content-Security-Policy` (`<meta http-equiv="CSP">`) definiert. |
-| **Externe Skripte** | Keine weiteren externen JS-Dateien (Chat-Logik ist inline). |
-| **Geheimnisse im Code** | `WORKER_URL` ist hardcoded. Keine API-Keys, Tokens, Passwörter im Ausschnitt sichtbar. |
+### HTML-Code eingeben
+
+1. Das Eingabefeld im linken beziehungsweise oberen Kartenbereich auswählen.
+2. HTML-Code eingeben oder einfügen.
+3. Den Eingabebereich bei Bedarf am unteren Rand nach unten ziehen, um mehr Platz zu erhalten.
+
+Der sichtbare Platzhalter oder die Überschrift dieses Bereichs ist im bereitgestellten Auszug nicht enthalten. Daher werden hier keine nicht belegten Bezeichnungen verwendet.
 
 ---
 
-## 7. Typische Probleme & Fehlerbehebung
+## 3.4 Aktionsbereich
 
-| Problem | Mögliche Ursache | Lösung / Workaround |
-|---------|------------------|----------------------|
-| **Vorschau aktualisiert sich nicht bei Eingabe** | Fehlender `input`-Event-Listener im JS (Code nicht im Ausschnitt). | Prüfen, ob Button in `.actions` existiert ("Aktualisieren"). Andernfalls: Browser-Konsole → `iframe.srcdoc = textarea.value`. |
-| **Theme-Button funktioniert nicht** | JS für Toggle fehlt oder `data-theme` nicht gesetzt. | In DevTools: `document.documentElement.setAttribute('data-theme', 'dark')` testen. |
-| **Chat öffnet sich nicht / bleibt leer** | Netzwerkfehler zum Worker (`carescape-ai...workers.dev`), CSP blockiert `fetch`, JS-Fehler. | Netzwerk-Tab prüfen (403/500/CORS). Offline → Chat nicht nutzbar. |
-| **Chat-Antworten fehlen / "Typing" bleibt** | Worker-Antwort fehlerhaft, `renderMarkdown` wirft Fehler. | Konsole prüfen (SyntaxError im Markdown-Parser). |
-| **Iframe zeigt weiße Seite / Fehler** | Eingabe ungültiges HTML, Skriptfehler im Iframe, Same-Origin-Blockade (z. B. `X-Frame-Options` bei externen URLs im Code). | Einfaches HTML testen (`<h1>Test</h1>`). Externe Ressourcen (Bilder, Fonts) im Code prüfen. |
-| **Layout bricht auf Mobile** | Grid wird bei `<1000px` auf 1 Spalte umgeschaltet (CSS `@media` ok). | Scrollen prüfen; Iframe-Höhe fix 500px → evtl. viel Scrollen nötig. |
-| **Google Fonts lädt nicht** | Offline, Firewall, `fonts.googleapis.com` blockiert. | Fallback: System-Schrift (CSS `font-family: Inter, sans-serif` → fällt auf `sans-serif` zurück). |
+Unterhalb des Eingabefelds ist ein flexibler Aktionsbereich vorgesehen. Darin können mehrere Schaltflächen nebeneinander angezeigt werden. Auf schmalen Bildschirmen können die Schaltflächen in mehrere Zeilen umbrechen.
+
+Die HTML-Ausgabe ist nur unvollständig. Daher ist nicht eindeutig erkennbar:
+
+- welche Aktionen die Schaltflächen ausführen,
+- wie die Schaltflächen beschriftet sind,
+- ob es eine Kopierfunktion, einen Download, eine Zurücksetzen-Funktion oder einen Export gibt,
+- ob die Vorschau automatisch aktualisiert wird oder erst nach einem Klick.
+
+Die CSS-Klasse `.action-btn` bestätigt lediglich das gemeinsame Erscheinungsbild der orangefarbenen Aktionsschaltflächen.
 
 ---
 
-## 8. FAQ
+## 3.5 Ausgabe- und Vorschaubereich
 
-**F: Speichert HTMLBuilder meinen Code automatisch?**  
-A: **Nein.** Im Quellcode ist keine `localStorage`-, `sessionStorage`- oder `IndexedDB`-Logik erkennbar. Beim Neuladen ist der Editor leer.
+Der Quellcode enthält Styles für zwei mögliche Ergebnisdarstellungen:
 
-**F: Kann ich die Vorschau in einem neuen Fenster öffnen?**  
-A: **Nicht über UI-Elemente im Code.** Manuell möglich: Rechtsklick auf Iframe → "Frame in neuem Tab öffnen" (Browser-Funktion).
+### Ausgabe
 
-**F: Warum führt der Iframe meine `<script>`-Tags aus?**  
-A: Das Iframe hat **kein `sandbox`-Attribut** und ist **same-origin**. Es verhält sich wie ein normales Dokument. **Vorsicht bei fremdem Code.**
+- ein Element mit der ID `output`
+- eine Mindesthöhe von 250 Pixeln
+- optionales monospaced Textformat
 
-**F: Wie setze ich den Dark Mode dauerhaft?**  
-A: **Nicht möglich** (keine Persistenz). Workaround: Browser-Extension (z. B. "Dark Reader") oder manuell per DevTools `localStorage.setItem('theme','dark')` + eigener Code beim Laden.
+Dieser Bereich kann den erzeugten HTML-Text oder das Ergebnis der Verarbeitung anzeigen.
 
-**F: Werden meine Chat-Nachrichten gespeichert?**  
-A: **Im Quellcode nicht eindeutig erkennbar.** Der Worker (`carescape-ai...`) könnte serverseitig loggen. Lokal im Browser wird `history`-Array nur im Speicher gehalten (Variable `let history = []`), beim Reload weg.
+### Vorschau
 
-**F: Kann ich den Chat deaktivieren/entfernen?**  
-A: Ja, durch Entfernen des `<div id="lamac-ai">...</div>` Blocks und des zugehörigen `<style>`/`<script>` Blocks aus dem HTML.
+- ein eingebetteter Rahmen mit der Klasse `.preview`
+- eine Höhe von 500 Pixeln
+- ein weißer Hintergrund
+- abgerundete Ecken
+- kein sichtbarer Rahmen
 
-**F: Unterstützt der Editor Syntax-Highlighting?**  
-A: **Nein.** Es ist ein natives `<textarea>` (monospace). Keine Farbkodierung, Einrückungshilfe oder Error-Markierung.
+Dieser Bereich ist dazu ausgelegt, HTML in einer isolierten Vorschau anzuzeigen.
 
-**F: Warum lädt die Seite langsam?**  
-A: Mögliche Ursachen: Google Fonts (Inter) blockiert/verzögert, Chat-Worker
+### Vorschau bedienen
+
+1. HTML-Code in den Eingabebereich einfügen.
+2. Die dafür vorgesehene, im Auszug nicht vollständig sichtbare Aktion ausführen.
+3. Das Ergebnis im Ausgabebereich beziehungsweise in der Vorschau prüfen.
+
+**Im Quellcode nicht eindeutig erkennbar:** Die genaue Aktionsbezeichnung, ob die Vorschau automatisch aktualisiert wird und ob Links oder Skripte in der Vorschau ausgeführt werden.
+
+---
+
+## 3.6 Fußbereich
+
+Am Ende der Seite ist ein zentrierter Fußbereich vorgesehen. Er ist durch graue beziehungsweise gedämpfte Textfarbe gekennzeichnet und erhält zusätzlichen Abstand zum Hauptinhalt.
+
+Der konkrete Fußzeilentext ist im bereitgestellten Auszug nicht sichtbar.
+
+---
+
+# 4. Der lamacHub Kundenservice-Chat
+
+## 4.1 Platzierung und Öffnen
+
+Unabhängig vom übrigen Seiteninhalt befindet sich unten rechts ein fester runder Schaltfläche. Sie enthält im Quellcode ein Chat-Symbol und die sichtbare Zahl **„2“**. Ob es sich dabei um eine Benachrichtigungsanzahl handelt, ist **im Quellcode nicht eindeutig erkennbar**.
+
+Die Schaltfläche hat den zugänglichen Namen **„Kundensupport öffnen“**.
+
+### Chat öffnen
+
+1. Die runde Schaltfläche unten rechts auswählen.
+2. Das Chat-Fenster **„lamacHub Kundenservice“** öffnet sich.
+3. Im Fenster erscheint die Begrüßung:  
+   **„Hallo! Wie kann ich dir weiterhelfen?“**
+
+Das Chat-Fenster ist rechts unten positioniert und auf kleinen Bildschirmen fast vollständig für die Chat-Fläche vorgesehen.
+
+---
+
+## 4.2 Nachricht senden
+
+### Bedienung
+
+1. Das Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“** auswählen.
+2. Eine Frage oder Anfrage eingeben.
+3. Das Papierflugzeug-Symbol rechts neben dem Eingabefeld anklicken.
+4. Die eigene Nachricht wird rechts im Chatverlauf angezeigt.
+5. Während die Antwort vorbereitet wird, erscheint eine animierte Statusanzeige.
+6. Die Antwort des Kundenservice wird links im Chat angezeigt.
+
+Das Eingabefeld besitzt folgende technische Einschränkungen:
+
+- maximal 1800 Zeichen
+- das Feld darf nicht leer sein
+- die automatische Vervollständigung ist deaktiviert
+
+Während eine Anfrage verarbeitet wird, ist die Sendeschaltfläche deaktiviert. Dadurch wird verhindert, dass während einer laufenden Antwort weitere Nachrichten gesendet werden.
+
+### Chat schließen
+
+1. Im Chat-Fenster oben rechts auf **„×“** klicken.
+2. Die Chat-Seitenleiste wird geschlossen.
+3. Die runde Schaltfläche unten rechts öffnet den Chat erneut.
+
+---
+
+## 4.3 Unterstützte Antwortformatierungen
+
+Der Kundenservice kann Antworten in verschiedenen Formaten darstellen. Im Quellcode sind insbesondere folgende Markdown-Formatierungen vorgesehen:
+
+- Überschriften
+- Absätze
+- Listen
+- Codeblöcke
+- Inline-Code
+- Zitate
+- Tabellen
+- fett, kursiv und durchgestrichen
+- horizontale Trennlinien
+- Links
+
+Links werden nur für HTTP- und HTTPS-Adressen zugelassen. Andere Linkformate oder Links mit potenziell gefährlichen Protokollen werden nicht als anklickbarer Link erzeugt.
+
+Öffnen sich Links im Chat, wird im Quellcode ein neues Browser-Tab-Fenster verwendet. Zusätzlich sind Sicherheitsattribute für den Link gesetzt, um den Ausgangsziel-Bezug zu begrenzen.
+
+---
+
+# 5. Typische Probleme und Fehlerbehebung
+
+## 5.1 Der Kundenservice öffnet sich nicht
+
+1. Prüfen, ob JavaScript im Browser aktiviert ist.
+2. Die Seite vollständig neu laden.
+3. Prüfen, ob die Chat-Schaltfläche unten rechts sichtbar ist.
+4. Falls sie nicht sichtbar ist, das Browserfenster vergrößern oder die Seite neu laden.
+
+Da die Einbettung des Chat-Codes an einer Stelle durch einen RTF-Textblock unterbrochen ist, kann es in einer nicht bereinigten Fassung der Datei zu HTML- oder JavaScript-Fehlern kommen. In diesem Fall muss die Datei in einem HTML-Editor geöffnet und geprüft werden.
+
+---
+
+## 5.2 Der Chat nimmt keine Nachricht an
+
+1. Prüfen, ob das Eingabefeld leer ist.
+2. Die Nachricht mit dem Papierflugzeug-Symbol senden.
+3. Während einer laufenden Antwort warten, bis die Sendeschaltfläche wieder aktiv ist.
+4. Prüfen, ob die Nachricht höchstens 1800 Zeichen enthält.
+
+Ein leeres Eingabefeld oder eine zu lange Nachricht kann das Absenden verhindern.
+
+---
+
+## 5.3 Im Chat erscheint keine Antwort
+
+Mögliche Prüfungen:
+
+1. Internetverbindung kontrollieren.
+2. Seite neu laden und den Chat erneut öffnen.
+3. Warten, bis die animierte Statusanzeige verschwindet.
+4. Kurze Testnachricht senden.
+5. Falls die Antwort ausbleibt, den externen KI-Dienst prüfen.
+
+Der Chat kommuniziert mit einem externen Worker-Dienst. Der genaue Fehlertext, Retry-Mechanismus und die serverseitige Fehlerbehandlung sind im gekürzten Quellcode nicht vollständig erkennbar.
+
+---
+
+## 5.4 Code erscheint nicht in der Ausgabe oder Vorschau
+
+1. Prüfen, ob HTML-Code tatsächlich im Eingabefeld steht.
+2. Den Code auf fehlende öffnende oder schließende Tags prüfen.
+3. Unvollständige Platzhalter wie `<div>` oder `<p>` korrigieren.
+4. Die im Quellcode vorgesehene Erzeugungs- beziehungsweise Aktualisierungsaktion ausführen.
+5. Die Seite neu laden, falls zuvor ein JavaScript-Fehler aufgetreten ist.
+
+Ob fehlerhafter HTML-Code eine sichtbare Fehlermeldung erzeugt, ist **im Quellcode nicht eindeutig erkennbar**.
+
+---
+
+## 5.5 Die Vorschau bleibt leer
+
+1. Prüfen, ob im Eingabefeld Inhalt vorhanden ist.
+2. Prüfen, ob die Generierungsaktion ausgeführt wurde.
+3. HTML mit einem vollständigen Grundgerüst testen, beispielsweise mit einem vollständigen Dokument:
+
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Test</title>
+</head>
+<body>
+  <h1>Test</h

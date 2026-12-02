@@ -2,173 +2,321 @@
 <!-- source-path: Live-World -->
 <!-- source-files: ["Live-World/index.html"] -->
 
-# Support-Dokumentation: Live Welt
+# Live-World – Support-Dokumentation
 
-**Website-Name:** Live Welt  
-**Vermuteter Zweck:** Dashboard-ähnliche Startseite mit KI-gestütztem Kundensupport-Widget (lamacHub)  
-**Quellcode-Pfad:** `Live-World/index.html`  
-**Datum der Erstellung:** 2025-08-17  
+**Vermuteter Zweck:** Live-World ist eine webbasierte Dashboard-Seite mit wechselndern Design sowie einem integrierten, KI-gestützten Kundenservice-Chat.  
+**Quellcode-Pfad:** `Live-World`  
+**Datum der Erstellung:** 14. März 2025
+
+> **Hinweis zur Quellcode-Analyse:** Die bereitgestellten Auszüge aus `Live-World/index.html` sind unvollständig. Der Quellcode enthält umfangreiche Darstellungen für Navigation, Dashboard-Karten und den Kundenservice. Da der mittlere und untere Teil der HTML-Datei sowie das Ende des JavaScripts fehlen, sind nicht alle sichtbaren Inhalte und technischen Abläufe eindeutig überprüfbar. Nicht erkennbare Funktionen werden in dieser Dokumentation ausdrücklich als solche gekennzeichnet.
 
 ---
 
 ## 1. Überblick
 
-**Live Welt** ist eine einzelne HTML-Seite, die ein responsives Dashboard-Layout mit Karten (Kacheln) darstellt. In der Seite ist fest das **lamacHub KI-Kundenservice-Widget** eingebettet, das als schwebender Chat-Button (rechts unten) permanent verfügbar ist. Die Seite nutzt CSS-Variablen für Light/Dark-Mode (`.dark`-Klasse), bietet aber im vorliegenden Code **keinen sichtbaren Umschalter** für den Besucher.
+Live-World besteht laut Quellcode aus zwei zusammengehörigen Bereichen:
+
+1. **Dashboard-Oberfläche**
+   - Eine obere Navigationsleiste mit Logo-Bereich.
+   - Ein Dashboard aus mehreren Karten.
+   - Jede Karte besitzt eine Beschriftung und eine hervorgehobene Zahl.
+   - Eine Schaltfläche zum Umschalten zwischen einem hellen und einem dunklen Erscheinungsbild.
+
+2. **„lamacHub Kundenservice“**
+   - Eine dauerhaft sichtbare, runde Chat-Schaltfläche mit einem Sprechblasen-Symbol.
+   - Ein aufklappbares Chat-Fenster.
+   - Ein begrüßender Bot-Chat.
+   - Ein Eingabefeld für Nachrichten.
+   - Eine Schaltfläche zum Absenden.
+   - Unterstützung der Antwortdarstellung mit Überschriften, Listen, Tabellen, Zitaten, Links und Codeblöcken.
+
+Die genaue fachliche Aufgabe des Dashboards – beispielsweise Monitoring, Verwaltung, Auswertung oder Steuerung – ist aus den vorliegenden Auszügen **nicht eindeutig erkennbar**.
 
 ---
 
-## 2. Voraussetzungen für Besucher
+## 2. Voraussetzungen
 
-| Anforderung | Details |
-|-------------|---------|
-| **Browser** | Moderner Browser mit Unterstützung für CSS Grid, CSS Custom Properties, `fetch` API, `URL` Constructor, `IntersectionObserver` (nicht direkt genutzt, aber Standard) |
-| **JavaScript** | Muss aktiviert sein (Dashboard ist statisch nutzbar, aber Chat-Widget funktioniert nur mit JS) |
-| **Netzwerk** | Zugriff auf `https://fonts.googleapis.com` (Schriftart Inter) und `https://carescape-ai.oslamuoslamu.workers.dev` (KI-Worker-Endpunkt) |
-| **Gerät** | Desktop & Mobile (responsive bis < 480 px) |
-| **Berechtigungen** | Keine Kamera, Mikrofon, Standort oder Benachrichtigungen erforderlich |
+### 2.1 Technische Voraussetzungen
 
----
+Für die Nutzung der Website werden ein moderner Webbrowser und eine Internetverbindung benötigt.
 
-## 3. Sichtbare Bereiche & Elemente
+Bestätigt im Quellcode sind:
 
-### 3.1 Navigationsleiste (`.navbar`)
-- **Position:** Oben, `position: sticky; top: 0`
-- **Inhalt:**
-  - **Logo** (`.logo`): 32×32 px Bild (`<img>` ohne `src` im Code → **Im Quellcode nicht eindeutig erkennbar**, ob ein Logo geladen wird) + Text „Live Welt“ (fett, schwarz per Inline-Style `color:black`).
-  - **Toggle-Button** (`.toggle`): Beschriftung im Code nicht vorhanden (nur `<button class="toggle"></button>`). **Vermutung:** Dark-Mode-Umschalter, aber **keine JS-Logik dafür im Code vorhanden**.
+- HTML5
+- responsives Design mit einer mobilen Darstellung
+- CSS-Variablen für helles und dunkles Design
+- JavaScript für den Kundenservice
+- externe Schriftarten von Google Fonts
+- eine externe Worker-/KI-Schnittstelle für den Kundenservice
 
-### 3.2 Dashboard-Gitter (`.dashboard`)
-- **Layout:** CSS Grid, `repeat(auto-fit, minmax(220px, 1fr))`, Gap 22 px, max. 1100 px Breite, zentriert.
-- **Karten (`.card`):** Mehrere Kacheln mit:
-  - Beschriftung (`.label`, grau, 14 px)
-  - Zahlwert (`.number`, 1.6 rem, fett, Akzentfarbe `#ff7a00`)
-- **Inhalt der Karten:** **Im Quellcode nicht eindeutig erkennbar** (HTML für Karten fehlt im Ausschnitt / wurde gekürzt). Die CSS-Regeln zeigen nur das Styling.
+Die exakten Mindestversionen der Browser sind **im Quellcode nicht eindeutig erkennbar**.
 
-### 3.3 lamacHub KI-Kundenservice (`#lamac-ai`)
-- **Öffnen-Button** (`#lamac-ai-open`): Fest positioniert (rechts unten, 24 px Abstand), 60×60 px, grün (`#007e62`), Emoji „💬“, `aria-label="Kundensupport öffnen"`.
-- **Chat-Fenster** (`#lamac-ai-window`): Initial `display: none`, bei Klasse `.open` → `display: flex`, feste Größe (max. 390×570 px), Animation `lamac-ai-appear`.
-  - **Header:** Titel „lamacHub Kundenservice“, Untertitel „KI-gestützter Support“, Schließen-Button (×).
-  - **Nachrichtenbereich** (`#lamac-ai-messages`): Scrollbar, `aria-live="polite"`, zeigt Bot- und User-Nachrichten.
-  - **Eingabeformular** (`#lamac-ai-form`): Textfeld (max. 1800 Zeichen, `required`), Senden-Button (➤).
+### 2.2 Zusätzliche Software oder Zugangsdaten
+
+Im sichtbaren Quellcode ist kein Anmeldeformular und keine Anforderung eines Benutzerkontos erkennbar.
+
+Ob die Website ohne Anmeldung vollständig nutzbar ist, kann anhand des unvollständigen Quellcodes nicht abschließend bestätigt werden.
+
+### 2.3 Externe Ressourcen
+
+Die Seite lädt die Schriftart **Inter** über Google Fonts. Dadurch wird beim Aufruf der Website grundsätzlich eine Verbindung zu einem externen Schriftarten-Dienst benötigt. Ist diese Ressource nicht erreichbar, sollte die Seite weiterhin nutzbar bleiben und auf eine Ersatzschrift wechseln.
+
+Der Kundenservice ist für seine Antworten an einen externen KI-Dienst gebunden. Ohne erreichbare Verbindung zu diesem Dienst können geöffnete Chatfenster zwar weiterhin dargestellt, die Antworten jedoch möglicherweise nicht geladen werden.
 
 ---
 
-## 4. Bedienung Schritt für Schritt
+# 3. Startseite und sichtbare Bereiche
 
-### 4.1 Dashboard betrachten
-1. Seite laden → Navigationsleiste oben, Karten-Gitter darunter.
-2. Bei schmalem Viewport (< 220 px pro Karte) stapeln sich Karten vertikal.
-3. Hover-Effekt: Karte hebt sich leicht an (`transform: translateY(-3px)`).
+## 3.1 Navigationsleiste
 
-### 4.2 KI-Kundensupport nutzen
-1. **Chat öffnen:** Klick auf den grünen 💬-Button rechts unten.
-2. **Erste Nachricht:** Im Nachrichtenbereich erscheint automatisch: „Hallo! Wie kann ich dir weiterhelfen?“ (Bot).
-3. **Eigene Nachricht senden:**
-   - Text in das Feld „Nachricht schreiben …“ eingeben (max. 1800 Zeichen).
-   - Enter drücken oder ➤-Button klicken.
-   - Nachricht erscheint rechtsbündig grünlich (`lamac-user`).
-   - Während der Antwort zeigt der Bot drei animierte Punkte („Kundenservice antwortet“).
-4. **Antwort lesen:** Bot-Nachrichten linksbündig weiß mit Rand, unterstützen **Markdown** (Überschriften, Listen, Tabellen, Codeblöcke, Links, Fett/Kursiv/Strikethrough).
-5. **Chat schließen:** Klick auf × im Header oder erneut auf 💬-Button (Toggle-Verhalten per JS).
-6. **Verlauf:** Der Chat-Verlauf bleibt im `history`-Array erhalten, solange die Seite nicht neu geladen wird.
+Im oberen Bereich der Seite befindet sich eine feste beziehungsweise mitlaufende Navigationsleiste.
 
----
+Bestätigte Merkmale:
 
-## 5. Eingaben & Ausgaben
+- links befindet sich ein Logo-Bereich;
+- das Logo umfasst ein Bild mit einer Größe von 32 × 32 Pixeln sowie eine Textmarke;
+- die Navigationsleiste bleibt beim Scrollen sichtbar;
+- rechts befindet sich mindestens eine weitere Bedienoption;
+- im Quellcode ist für diese Option die Klasse `.toggle` vorhanden.
 
-| Komponente | Eingabe | Ausgabe / Wirkung |
-|------------|---------|-------------------|
-| **Toggle-Button (Navbar)** | Klick | **Keine Funktion im Code** (kein Event-Listener) |
-| **Chat-Öffnen-Button** | Klick | Toggle `display: none/flex` auf `#lamac-ai-window`, Klasse `.open` für Animation |
-| **Chat-Schließen-Button** | Klick | Schließt Fenster |
-| **Eingabefeld** | Text (≤ 1800 Zeichen) | Validierung `required`, Enter/Submit sendet |
-| **Senden-Button** | Klick / Form-Submit | Sendet Nachricht an Worker, deaktiviert Button während `busy=true` |
-| **Worker-Antwort** | JSON-Stream (vermutet) | Rendert Markdown in HTML, zeigt in `#lamac-ai-messages` |
+Die sichtbare Beschriftung der rechten Schaltfläche ist im bereitgestellten Ausschnitt **nicht eindeutig erkennbar**. Es ist daher nicht möglich, die Klickanleitung mit dem tatsächlich angezeigten Text zu benennen.
 
-> **Hinweis:** Die tatsächliche Worker-Kommunikation (`fetch` an `WORKER_URL`) ist im gekürzten Script-Teil **nicht vollständig sichtbar**, aber die Funktionen `addUserMessage`, `addBotMessage`, `showTyping`, `renderMarkdown` und `safeLink` sind vollständig implementiert.
+### Zweck der Toggle-Schaltfläche
+
+Die CSS-Regeln `.dark` ändern die Hintergrund-, Karten-, Text- und Rahmenfarben. Daher ist bestätigt, dass die Website einen hellen und einen dunklen Darstellungsmodus vorsieht.
+
+Ob die Schaltfläche lediglich die Farben wechseln oder darüber hinaus weitere Funktionen ausführen, ist im vorliegenden Ausschnitt **nicht eindeutig erkennbar**.
 
 ---
 
-## 6. Typische Probleme & Fehlerbehebung
+## 3.2 Dashboard
 
-| Symptom | Mögliche Ursache | Prüfung / Lösung |
-|---------|------------------|------------------|
-| **Chat-Button fehlt / Chat öffnet nicht** | JS-Fehler, `#lamac-ai` nicht initialisiert | Console prüfen: `root.dataset.initialized` verhindert Doppel-Init. AdBlocker? `carescape-ai.oslamuoslamu.workers.dev` geblockt? |
-| **Nachricht wird nicht gesendet** | `busy === true` (vorherige Anfrage läuft noch) | Warten bis Antwort da ist; Button ist währenddessen `disabled` (`opacity: .5`). |
-| **Worker antwortet nicht / Netzwerkfehler** | CORS, Worker down, falsche URL | Network-Tab: POST an `WORKER_URL` prüfen. Im Code: `const WORKER_URL = "https://carescape-ai.oslamuoslamu.workers.dev/";` |
-| **Markdown wird nicht gerendert** | Bot sendet rohen Text ohne Markdown | `renderMarkdown()` escapet HTML zuerst, dann wandelt es MD → HTML. Prüfen, ob Worker Markdown liefert. |
-| **Links nicht klickbar** | `safeLink()` blockiert Nicht-HTTP(S) | Nur `http:` / `https:` erlaubt. `mailto:`, `tel:` etc. werden als Text belassen. |
-| **Dark Mode funktioniert nicht** | `.dark`-Klasse nie auf `<body>` gesetzt | **Im Code keine Logik dafür.** Manuell in DevTools `<body class="dark">` testen. |
-| **Logo nicht sichtbar** | `<img>` ohne `src`-Attribut | HTML ergänzen: `<img src="pfad/zum/logo.svg" alt="">` |
-| **Toggle-Button ohne Beschriftung** | `<button class="toggle"></button>` leer | Barrierefreiheit: `aria-label="Dark Mode umschalten"` + JS für Theme-Wechsel ergänzen. |
+Unterhalb der Navigationsleiste wird ein Dashboard angezeigt.
 
----
+### Aufbau
 
-## 7. Datenschutz & Berechtigungen
+Das Dashboard besteht aus einem Raster mit:
 
-| Aspekt | Status |
-|--------|--------|
-| **Cookies / LocalStorage** | Nicht im Code verwendet (Chat-Verlauf nur im RAM `history`-Array). |
-| **Externe Requests** | 1. Google Fonts (`fonts.googleapis.com`) beim Laden.<br>2. KI-Worker (`carescape-ai.oslamuoslamu.workers.dev`) bei jeder Chat-Nachricht. |
-| **IP / Metadaten** | Werden an Worker-Endpunkt gesendet (Standard-HTTP). Keine zusätzlichen Tracker im Code. |
-| **Eingabedaten** | Chat-Nachrichten verlassen den Browser Richtung Worker. **Keine clientseitige Verschlüsselung.** |
-| **Berechtigungs-APIs** | Keine (kein `navigator.permissions`, `getUserMedia`, `Notification` etc.). |
-| **CSP-Hinweis** | Inline-`<style>` und `<script>` sowie `unsafe-eval` (nicht genutzt) wären für strikte CSP problematisch. |
+- einer maximalen Breite von 1100 Pixeln;
+- automatischer Anpassung an die verfügbare Bildschirmbreite;
+- einzelnen Dashboard-Karten mit einer Mindestbreite von 220 Pixeln;
+- einem Abstand zwischen den Karten;
+- zentriertem Inhalt auf großen Bildschirmen.
 
----
+### Dashboard-Karten
 
-## 8. FAQ
+Jede Karte besitzt:
 
-**F: Wie schalte ich den Dark Mode ein?**  
-A: **Im Quellcode nicht eindeutig erkennbar.** Die CSS-Variablen für `.dark` existieren, aber es gibt keinen Button/Listener, der die Klasse auf `<body>` setzt. Der `.toggle`-Button in der Navbar ist funktionslos.
+- eine helle bzw. dunkle Kartenfläche;
+- einen abgerundeten Rahmen;
+- eine zentrierte Anordnung;
+- eine graue oder hellgraue Beschriftung;
+- eine größere orange hervorgehobene Zahl;
+- eine leichte Aufwärtsbewegung beim Überfahren mit der Maus.
 
-**F: Warum steht im Logo „Live Welt“, aber der Tab-Titel ist „Live Welt“?**  
-A: `<title>Live Welt</title>` und Logo-Text stimmen überein. Konsistent.
+Die konkreten Kartenbezeichnungen, die angezeigten Zahlen und die Bedeutung der Kennzahlen sind im bereitgestellten Quellcode-Auszug **nicht eindeutig erkennbar**. Daher kann keine belastbare Erklärung der einzelnen Messwerte gegeben werden.
 
-**F: Kann ich den Chat-Verlauf exportieren?**  
-A: Nicht im Code vorgesehen. `history`-Array ist privat im IIFE. Kein Export-Button.
+### Bedienung der Karten
 
-**F: Funktioniert der Chat offline?**  
-A: Nein. Der `fetch` an den Worker schlägt fehl. Kein Service Worker / Offline-Cache im Code.
+Im sichtbaren Code ist keine eindeutige Klickfunktion für die Dashboard-Karten erkennbar. Die Karten reagieren sichtbar auf das Überfahren mit der Maus, werden in der gezeigten Definition jedoch nicht ausdrücklich als anklickbar definiert.
 
-**F: Sind meine Nachrichten verschlüsselt?**  
-A: Nur per HTTPS (TLS) auf Transportweg. Inhaltlich liegt der Text im Worker-Request im Klartext vor.
-
-**F: Warum ist der Senden-Button manchmal grau/deaktiviert?**  
-A: Während `busy = true` (Warten auf Worker-Antwort) wird `button.disabled = true` gesetzt (CSS: `opacity: .5; cursor: not-allowed`).
-
-**F: Kann ich Code-Blöcke im Chat senden?**  
-A: Ja, der Bot rendert Markdown-Codeblöcke (``` ... ```) als `<pre><code>`. Eigene Eingabe wird als Plaintext gesendet (kein MD-Parsing clientseitig für User-Nachrichten).
-
-**F: Woher kommt die Akzentfarbe `#ff7a00` (Orange) im Dashboard, aber `#007e62` (Grün) im Chat?**  
-A: Zwei getrennte Design-Systeme: Dashboard nutzt CSS-Variablen (`--accent`), Chat-Widget hat **eigene, fest codierte Farben** (keine CSS-Variablen), um Isolation zu garantieren.
+Ein späterer Auszug könnte zusätzliche Funktionen enthalten.
 
 ---
 
-## 9. Bekannte Limitationen (aus Code ersichtlich)
+# 4. Der lamacHub Kundenservice
 
-1. **Keine Dark-Mode-Umschaltung** trotz vorbereiteter Variablen.
-2. **Logo-Bild fehlt** (`<img>` ohne `src`).
-3. **Toggle-Button unbeschriftet & funktionslos** (Barrierefreiheits-Mangel).
-4. **Karten-Inhalt fehlt** im HTML-Ausschnitt (nur CSS vorhanden).
-5. **Worker-URL hardcoded** → bei Änderung muss HTML angepasst werden.
-6. **Keine Persistenz** des Chat-Verlaufs (Seite neu laden = Verlauf weg).
-7. **Keine Fehlermeldung im UI** bei Worker-Fehler (nur Console/Network).
-8. **Maximale Nachrichtenlänge 1800 Zeichen** (HTML `maxlength`), längere Texte werden abgeschnitten.
+## 4.1 Zweck
 
----
+Der Kundenservice ist als **„KI-gestützter Support“** gekennzeichnet. Er soll Besuchern offenbar ermöglichen, Fragen zu stellen und Antworten in einem Chatfenster zu erhalten.
 
-## 10. Empfehlungen für Weiterentwicklung
+Die sichtbaren Bestandteile sind:
 
-- Dark-Mode-Toggle implementieren (LocalStorage + `body.classList.toggle('dark')`).
-- `src` für Logo-Bild setzen, `alt`-Text prüfen.
-- `.toggle` mit `aria-label` und Click-Handler versehen.
-- Karten-HTML im `.dashboard` ergänzen (Datenquelle klären).
-- Worker-URL per `data-Attribut` oder Config-Variable auslagern.
-- Fehlerbehandlung im Chat-UI (Toast/Banner bei Network-Error).
-- Chat-Verlauf optional in `localStorage` speichern/wiederherstellen.
-- CSP-kompatibel machen: Inline-Styles/Script nonces oder externe Dateien.
+- **„lamacHub Kundenservice“**
+- **„KI-gestützter Support“**
+- das Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**
+- eine Schaltfläche mit dem Sendesymbol **„➤“**
+
+Die fachliche Ausrichtung der KI – beispielsweise allgemeiner Website-Support, Produktberatung oder Live-World-spezifische Auskünfte – ist im Quellcode **nicht eindeutig erkennbar**.
 
 ---
 
-*Ende der Dokumentation. Basierend ausschließlich auf dem bereitgestellten Quellcode-Ausschnitt.*
+## 4.2 Chat-Schaltfläche öffnen
+
+1. Rufen Sie die Website auf.
+2. Suchen Sie unten rechts auf dem Bildschirm die runde grüne Schaltfläche mit dem Sprechblasen-Symbol **„💬“**.
+3. Klicken Sie diese Schaltfläche an.
+
+Danach öffnet sich rechts unten das Chatfenster.
+
+Alternativ kann der Support über eine Tastatur bedient werden, sofern der Browser die fokussierbare Schaltfläche wie vorgesehen unterstützt. Der Quellcode enthält dafür keine eigene globale Tastenkombination.
+
+---
+
+## 4.3 Begrüßung
+
+Beim Öffnen ist im Nachrichtenbereich folgende Bot-Nachricht sichtbar:
+
+> Hallo! Wie kann ich dir weiterhelfen?
+
+Die Nachricht wird in einem weißen Chatblock auf der linken Seite dargestellt.
+
+---
+
+## 4.4 Nachricht schreiben
+
+1. Klicken Sie in das Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**.
+2. Geben Sie Ihre Frage oder Beschreibung ein.
+3. Die maximale Länge beträgt **1.800 Zeichen**.
+4. Klicken Sie auf die runde Schaltfläche **„➤“**, um die Nachricht abzusenden.
+
+Alternativ kann die Eingabe mit der Eingabetaste abgeschickt werden, sofern das verwendete Formular den üblichen Standardbehaviour von Enter im Eingabefeld unterstützt. Diese Tastaturfunktion ist im sichtbaren Ausschnitt **nicht eindeutig geprüft**, da der abschließende Formularcode fehlt.
+
+### Eingabevalidierung
+
+Das Eingabefeld ist als `required` gekennzeichnet. Eine leere Nachricht kann daher vom Browser abgewiesen werden.
+
+Weitere geprüfte Regeln, etwa eine Mindestlänge, sind im sichtbaren Quellcode nicht erkennbar.
+
+---
+
+## 4.5 Eigene Nachrichten
+
+Eingereichte Nachrichten erscheinen:
+
+- rechts im Chatverlauf;
+- in einem hellgrünen Block;
+- mit dem eingegebenen Text;
+- oberhalb des Eingabefelds.
+
+Der Text wird als normaler Text behandelt und nicht als HTML ausgeführt. Dadurch werden HTML-Elemente aus der Eingabe nicht direkt in der Seite ausgeführt.
+
+---
+
+## 4.6 Bot-Antwort
+
+Während eine Antwort geladen wird, zeigt der Kundenservice eine Statusanzeige mit drei animierten Punkten an. Für Screenreader ist sie mit **„Kundenservice antwortet“** beschriftet.
+
+Anschließend wird die Antwort im Chatverlauf dargestellt. Unterstützt sind laut Code:
+
+- Absätze
+- Überschriften der Ebenen 1 bis 4
+- fett und kursiv
+- durchgestrichener Text
+- ungeordnete und geordnete Listen
+- Inline-Code
+- mehrzeilige Codeblöcke
+- Zitate
+- Tabellen
+- Links
+- horizontale Linien
+
+Die Darstellung wird automatisch an die verfügbare Breite angepasst. Bei breiten Tabellen ist ein horizontal scrollbarer Bereich vorgesehen.
+
+---
+
+## 4.7 Links in Antworten
+
+Links in Bot-Antworten öffnen sich in einem neuen Browser-Tab.
+
+Im Quellcode sind nur HTTP- und HTTPS-Links zugelassen. Andere Protokolle, beispielsweise `javascript:`, werden nicht als Link übernommen.
+
+Zusätzlich gelten für neu geöffnete Links die Attribute `noopener` und `noreferrer`. Dadurch soll verhindert werden, dass die neue Seite auf das Originalfenster zugreifen kann beziehungsweise unnötige Verweisdaten erhält.
+
+---
+
+## 4.8 Chat schließen
+
+1. Öffnen Sie den Kundenservice über die Schaltfläche **„💬“**, falls er noch geschlossen ist.
+2. Klicken Sie oben rechts im Chatfenster auf **„×“**.
+3. Das Chatfenster wird ausgeblendet.
+
+Der zuletzt angezeigte Chatverlauf bleibt im Quellcode erhalten. Beim erneuten Öffnen wird er daher voraussichtlich erneut dargestellt. Die genaue Behandlung der Chat-Historie – insbesondere deren Übertragung an den KI-Dienst – ist in den vorliegenden Auszügen **nicht eindeutig vollständig erkennbar**.
+
+---
+
+# 5. Darstellung und Bedienbarkeit
+
+## 5.1 Helles und dunkles Design
+
+Die Website besitzt zwei farbliche Hauptzustände:
+
+### Helles Design
+
+- hellgrauer Seitenhintergrund
+- weiße Karten und Navigationsleiste
+- dunkle Texte
+- graue Sekundärtexte
+- orange Kennzahlen
+
+### Dunkles Design
+
+- sehr dunkler Seitenhintergrund
+- dunkelblaue bis schwarze Karten
+- helle Texte
+- hellere graue Sekundärtexte
+- weiterhin orange hervorgehobene Kennzahlen
+
+Der Wechsel wird über die Klasse `.dark` gesteuert.
+
+## 5.2 Mobile Darstellung
+
+Für schmale Bildschirme bis 480 Pixel Breite gelten besondere Regeln:
+
+- Die Chat-Schaltfläche sitzt näher am rechten und unteren Bildschirmrand.
+- Das Chatfenster nimmt fast die gesamte Breite ein.
+- Die Höhe wird an die verfügbare Bildschirmhöhe angepasst.
+- Der Abstand zwischen Nachrichten wird reduziert.
+
+Die Dashboard-Karten passen sich dank des automatischen Rasters automatisch an die verfügbare Breite an.
+
+## 5.3 Reduzierte Bewegung
+
+Wenn im Betriebssystem beziehungsweise Browser die Option „Bewegung reduzieren“ aktiviert ist, werden folgende Animationen deaktiviert:
+
+- Einblenden des Chatfensters
+- Bewegung der drei Typing-Punkte
+- Übergangseffekt der Chat-Schaltfläche
+
+---
+
+# 6. Typische Probleme und Fehlerbehebung
+
+## 6.1 Der Kundenservice lässt sich nicht öffnen
+
+### Prüfen
+
+1. Kontrollieren Sie, ob die grüne Schaltfläche **„💬“** sichtbar ist.
+2. Klicken Sie direkt auf das Symbol.
+3. Falls eine Erweiterung die Seite überlagert, deaktivieren Sie diese testweise.
+4. Laden Sie die Seite neu.
+
+### Mögliche Ursache
+
+Eine Überlagerung durch Browser-Erweiterungen, Inhalte anderer Seitenelemente oder eine blockierte Ausführung des JavaScripts ist möglich. Ob eine konkrete Fehlermeldung erzeugt wird, ist im sichtbaren Quellcode **nicht eindeutig erkennbar**.
+
+---
+
+## 6.2 Das Chatfenster öffnet sich, aber es erscheint keine Antwort
+
+### Prüfen
+
+1. Stellen Sie sicher, dass Ihre Nachricht nicht leer ist.
+2. Versuchen Sie eine kürzere Nachricht.
+3. Prüfen Sie die Internetverbindung.
+4. Laden Sie die Seite neu und senden Sie die Frage erneut.
+5. Öffnen Sie die Entwicklerwerkzeuge des Browsers, um den Status der Anfrage an den externen Supportdienst zu prüfen.
+
+### Mögliche Ursache
+
+Der externe KI-Dienst ist nicht erreichbar, antwortet langsam oder lehnt die Anfrage ab. Die konkrete technische Fehlerbehandlung ist im vorliegenden JavaScript-Auszug nicht vollständig erkennbar.
+
+---
+
+## 6.3 Eine Nachricht wird nicht gesendet
+
+### Prüfen
+
+1. Klicken Sie in das Eingabefeld.
+2. Schreiben Sie mindestens ein Zeichen.
+3. Ent

@@ -4,191 +4,183 @@
 
 # Support-Dokumentation: Live-WEBcam
 
-**Website-Name:** Live-WEBcam (Titel im Browser-Tab: „lamacOs — Live Kamera“)  
-**Vermuteter Zweck:** Bereitstellung einer Web-Oberfläche zum Anzeigen eines Live-Kamerastreams, geschützt durch einen Raum-Code (PIN), mit Dark-/Light-Mode und integriertem KI-Support-Chat.  
-**Quellcode-Pfad:** `Live-WEBcam/index.html`  
-**Datum der Erstellung:** 2025-08-13  
+**Website:** Live-WEBcam
+**Vermuteter Zweck:** Single-Page-Weboberfläche, über die eine Live-Kamera (Webcam) bzw. ein Kamerastream angezeigt und mit einem Zugangscode verbunden wird.
+**Quellcode-Pfad:** `Live-WEBcam` (Hauptdatei: `Live-WEBcam/index.html`)
+**Erstellt am:** 2025-06-01 (Stand der vorliegenden Quellcode-Auszüge)
+**Hinweis zur Quellcode-Lage:** Die bereitgestellte Datei ist nur teilweise lesbar; ein großer Teil des Dokument-Bodys sowie der abschließende JavaScript-Block liegen in einer RTF-kodierten bzw. abgeschnittenen Form vor. Alle Aussagen sind daher mit dem jeweiligen Quellcode-Status (bestätigt / Vermutung / nicht erkennbar) gekennzeichnet.
 
 ---
 
 ## 1. Überblick
 
-Die Seite besteht aus einer einzigen HTML-Datei, die Struktur, Styles und Client-Logik enthält. Sie lädt Google Fonts (Inter) und bindet ein KI-Chat-Widget (`lamac-ai`) ein, das über einen Web-Worker (`https://carescape-ai.oslamuoslamu.workers.dev/`) mit einem Backend kommuniziert.
+Die Seite ist eine einzelne HTML-Datei mit eingebettetem CSS und JavaScript. Sie verwendet eine responsives Layout (max. Breite 1200 px) mit dunkel- und hellen Designvariablen sowie einem fest positionierten KI-Support-Chat, der über einen externen Worker-Endpunkt antwortet.
 
-**Hauptfunktionen (aus Code ableitbar):**
-- Themen-Umschaltung (Light/Dark) mit Persistenz im `localStorage`.
-- Drei Bildschirm-Abschnitte (Sections): Start, Code-Eingabe, Video-Anzeige.
-- PIN-Eingabe (6-stellig, Großbuchstaben/Ziffern) mit Validierung.
-- Einbindung eines Live-Video-Streams via `<video>`-Element (Quelle wird per JS gesetzt).
-- KI-Support-Chat (Widget rechts unten) mit Markdown-Rendering, Tipp-Indikator, History.
+### 1.1 Technische Eckdaten
 
-**Nicht im Quellcode erkennbar:**  
-- Backend-API für Stream-Erstellung/Validierung (nur Frontend-Logik sichtbar).  
-- WebRTC-Signaling-Details (nur `peerConnection`/`DataChannel`-Anlage angedeutet).  
-- Authentifizierung, Nutzerkonten, Preis-Modelle, Admin-Oberflächen.
-
----
-
-## 2. Voraussetzungen (Client-Seite)
-
-| Anforderung | Details |
-|-------------|---------|
-| Browser | Moderner Browser mit ES6-Modulen, `MediaDevices API`, `WebRTC (RTCPeerConnection)`, `Web Workers`, `localStorage`. |
-| Berechtigungen | Keine direkten Kamera-/Mikrofon-Rechte für den Besucher (nur Empfang). Falls der Stream per `getUserMedia` vom Broadcaster kommt, betrifft das nicht diese Seite. |
-| Netzwerk | Zugriff auf `https://carescape-ai.oslamuoslamu.workers.dev/` (KI-Chat) sowie auf das Signaling-/Stream-Backend (im Code als `SIGNALING_SERVER` / `STUN_SERVERS` referenziert, Werte nicht im Ausschnitt). |
-| Cookies/Storage | `localStorage` für Theme (`lamac-theme`) und Chat-History (`lamac-ai-history`). |
-| Viewport | Responsive ab 320 px Breite. |
+| Merkmal | Wert |
+|---|---|
+| Sprache der Seite | `lang="de"` |
+| Seitentitel | `lamacOs — Live Kamera` |
+| Schriftart | Inter (geladen von Google Fonts) |
+| Layout | Flexbox, zentriert, max. 1200 px |
+| Farbschema | Hell (Standard) / Dunkel (`data-theme="dark"`) |
+| Video | natives HTML5-`<video>`-Element |
+| Ton | Kein sichtbarer Audiokontroll-Button im CSS erkennbar |
 
 ---
 
-## 3. Sichtbare Bereiche & Navigation
+## 2. Voraussetzungen
 
-### 3.1 Navbar (fix oben)
-| Element | Bezeichnung / ARIA | Funktion |
-|---------|-------------------|----------|
-| Logo | `<img class="navbar-logo" src="logo.svg">` | Visuelles Branding. |
-| Titel | „lamacOs Live Kamera“ (`.navbar-title`) | Seiten-Titel. |
-| Theme-Toggle | Button `.theme-toggle` (Icon: ☀️/🌙) | Umschaltung Light ↔ Dark Mode. |
+**Bestätigt aus dem Quellcode:**
 
-### 3.2 Haupt-Container (zentriert, max. 1200 px)
-Drei **Sections** (nur eine gleichzeitig sichtbar, Klasse `.active`):
+1. Ein aktueller Browser mit Unterstützung für HTML5-`<video>` (Chrome, Edge, Firefox, Safari aktueller Versionen).
+2. Eine Webcam bzw. ein Kamerastream, der über eine erreichbare Stream-Adresse (z. B. RTSP/HLS/WebRTC) eingebunden werden kann.
+3. Eine stabile Internetverbindung, sofern der Stream nicht lokal erzeugt wird.
+4. Für den Support-Chat: Internetverbindung, da die Antworten von einem externen Worker-Endpunkt geladen werden.
 
-1. **Start-Seite** (`#start-section`)  
-   - Überschrift: „Live Kamera“  
-   - Text: „Verbinde dich mit einem Live-Stream, indem du einen Raum-Code eingibst.“  
-   - Button: **„Raum betreten“** (`.btn`, `data-section="code"`) → wechselt zur Code-Eingabe.
+**Im Quellcode nicht eindeutig erkennbar:**
 
-2. **Code-Eingabe** (`#code-section`)  
-   - Überschrift: „Raum-Code eingeben“  
-   - Eingabefeld: `<input id="code-input" maxlength="6" placeholder="ABC123">` (Großbuchstaben, Ziffern, 6 Stellen).  
-   - Buttons:  
-     - **„Verbinden“** (`.btn`, `id="connect-btn"`) → startet Validierung & Stream-Aufbau.  
-     - **„Zurück“** (`.btn-secondary`, `data-section="start"`) → zurück zur Start-Seite.  
-   - Status-Bereich: `<div id="code-status" class="status">` (Farbcodes: gelb=verbinde, grün=verbunden, rot=Fehler).
-
-3. **Video-Anzeige** (`#video-section`)  
-   - Überschrift: „Live Stream“  
-   - Video-Card: `<div class="video-card"><video id="video-element" autoplay playsinline muted></video></div>`  
-   - Code-Anzeige: `.code-display` mit großem Raum-Code (Monospace, Buchstabenabstand).  
-   - Buttons:  
-     - **„Kopieren“** (`.btn-secondary`, `id="copy-code-btn"`, Icon 📋) → kopiert Code in Zwischenablage.  
-     - **„Stream beenden“** (`.btn`, `id="disconnect-btn"`) → trennt Verbindung, zurück zur Start-Seite.  
-   - Status-Bereich: `<div id="video-status" class="status">`.
-
-### 3.3 Footer
-- Text: „© 2025 lamacOs. Teil des lamacHub-Ökosystems.“
-
-### 3.4 KI-Support-Widget (rechts unten, fest positioniert)
-- **Öffnen-Button** (`#lamac-ai-open`, Icon 🤖) → öffnet Chat-Fenster.  
-- **Chat-Fenster** (`#lamac-ai-window`): Header (Titel, Schließen-×), Nachrichtenbereich (`#lamac-ai-messages`), Eingabeformular (`#lamac-ai-form` mit Input `maxlength="1800"` und Sende-Button ➤).  
-- **Features:** Markdown-Rendering (Listen, Code-Blöcke, Tabellen, Links), Tipp-Animation, History-Persistenz (letzte 50 Nachrichten), Enter zum Senden, Shift+Enter für Zeilenumbruch.
+- Ob und wie die Berechtigung für die Kamera angefragt wird (z. B. `getUserMedia`) — im sichtbaren CSS/HTML ist kein Hinweis darauf erkennbar.
+- Ob der Stream über eine direkte URL, einen WebSocket, eine Signaling-Server-Anbindung oder eine lokale Anwendung (z. B. lamacOs) bezogen wird.
+- Welche Server-/Broker-Dienste im Hintergrund benötigt werden.
 
 ---
 
-## 4. Bedienung – Schritt für Schritt
+## 3. Sichtbare Bereiche der Seite
 
-### 4.1 Theme wechseln
-1. Klicke auf den **Theme-Toggle** (☀️/🌙) in der Navbar.  
-2. Das Theme wechselt sofort; Präferenz wird in `localStorage` (`lamac-theme`) gespeichert und beim nächsten Besuch wiederhergestellt.
+### 3.1 Navigationsleiste (oben, fixiert beim Scrollen)
 
-### 4.2 Raum betreten & Stream starten
-1. Auf der Start-Seite: Button **„Raum betreten“** drücken.  
-2. In der Code-Eingabe:  
-   - 6-stelligen Code eingeben (Großbuchstaben/Ziffern). Eingabe wird automatisch großgeschrieben.  
-   - **„Verbinden“** klicken.  
-   - Status wechselt: „Verbinde…“ (gelb) → „Verbunden“ (grün) oder Fehler (rot).  
-3. Bei Erfolg: Automatischer Wechsel zur Video-Seite.  
-   - Video-Element zeigt Stream (autoplay, muted, playsinline).  
-   - Raum-Code groß angezeigt (kopierbar).  
-   - Status: „Stream aktiv – Verbunden mit Raum [CODE]“.
+- **Logo**: quadratisches Bild mit abgerundeten Ecken (36 × 36 px) im Bereich `.navbar-logo`.
+- **Seitentitel**: Text neben dem Logo (`.navbar-title`, z. B. „Live-WEBcam“ bzw. „lamacOs“).
+- **Themen-Schalter** (`.theme-toggle`): Schaltfläche mit einem Symbol (Emoji, z. B. ☀/🌙), mit der Border-Farbe des aktiven Designs. Wechselt zwischen hellem und dunklem Farbschema.
+- Die Leiste bleibt beim Scrollen sichtbar (`position: sticky`) und verwendet einen halbtransparenten Hintergrund mit Weichzeichner-Effekt.
 
-### 4.3 Raum-Code kopieren
-1. Auf der Video-Seite: Button **„Kopieren“** (📋) drücken.  
-2. Bestätigung: Button-Text wechselt kurz zu „Kopiert!“, dann zurück.
+> Die Beschriftung des Schalters ist im Quellcode nicht als Text hinterlegt, sondern nur als Icon erkennbar. Im Quellcode nicht eindeutig erkennbar: ob die Wahl gespeichert bleibt (z. B. in `localStorage`).
 
-### 4.4 Stream beenden
-1. Button **„Stream beenden“** drücken.  
-2. Video wird gestoppt, Peer-Connection geschlossen, DataChannel geschlossen.  
-3. Zurück zur Start-Seite; Eingabefeld geleert, Status zurückgesetzt.
+### 3.2 Start-/Auswahlbereich
 
-### 4.5 KI-Support-Chat nutzen
-1. Klicke auf **🤖** (rechts unten).  
-2. Chat-Fenster öffnet sich (Animation).  
-3. Nachricht tippen (max. 1800 Zeichen), **Enter** zum Senden, **Shift+Enter** für neue Zeile.  
-4. Antworten erscheinen mit Markdown-Formatierung.  
-5. Schließen via **×** im Header oder erneuter Klick auf 🤖.  
-6. History bleibt erhalten (bis 50 Einträge, `localStorage`).
+Im Quellcode ist ein `.section`-Container-System definiert: Alle Abschnitte sind standardmäßig ausgeblendet (`display: none`) und nur der Abschnitt mit der Klasse `.active` wird angezeigt. Beim Wechsel wird eine kurze Einblende-Animation (`fadeIn`, 0,3 s) ausgeführt.
 
----
+- Es existiert ein `.button-group` mit orangefarbenen Haupt-Schaltflächen (`.btn`) und mindestens einer Sekundärschaltfläche (`.btn-secondary`, transparent mit Rahmen).
+- **Im Quellcode nicht eindeutig erkennbar:** die konkreten sichtbaren Beschriftungen dieser Schaltflächen und die Reihenfolge/Ablauf, da der zugehörige HTML-Body-Abschnitt nicht lesbar vorliegt.
 
-## 5. Eingaben & Ausgaben
+### 3.3 Video-Bereich (`.video-section`)
 
-| Bereich | Eingabe | Validierung / Verhalten | Ausgabe / Rückmeldung |
-|---------|---------|-------------------------|------------------------|
-| Code-Input | 6 Zeichen (A-Z, 0-9) | `input`-Event: `toUpperCase()`, `replace(/[^A-Z0-9]/g,'')`, `maxLength=6` | Button „Verbinden“ aktiv nur bei 6 Zeichen. |
-| Verbinden | Klick auf „Verbinden“ | Deaktiviert Button, zeigt „Verbinde…“, ruft `initConnection(code)` auf. | Status-Text + Farbe; bei Erfolg Section-Wechsel. |
-| Video | Autoplay, muted | Browser-Policy: `muted` nötig für Autoplay. | Live-Bild oder schwarzer Bereich bei Fehler. |
-| Kopieren | Klick „Kopieren“ | `navigator.clipboard.writeText(code)` | Temporärer Button-Text „Kopiert!“. |
-| Chat-Input | Text ≤ 1800 Zeichen | `required`, `maxlength`, Enter sendet (Shift+Enter = Zeilenumbruch). | User-Blase (grün), Bot-Antwort (weiß, Markdown). |
+- Karte (`.video-card`) mit hellem bzw. dunklem Karten-Hintergrund, Rahmen, abgerundeten Ecken und Schatten.
+- Darin ein natives `<video>`-Element, das die gesamte Kartenbreite nutzt, schwarzen Hintergrund hat und mindestens 200 px hoch ist.
+- **Vermutung (begründet):** Der Stream wird per `src`-Attribut gesetzt, da kein Player-Framework (z. B. hls.js oder Video.js) im Quellcode eingebunden ist. Das ist nicht eindeutig bestätigt, da der relevante HTML-/JS-Abschnitt abgeschnitten ist.
 
----
+### 3.4 Code-Anzeige (`.code-display`)
 
-## 6. Typische Probleme & Fehlerbehebung
+- Orange hinterlegter Kasten mit der Überschrift eines Codes.
+- Die Code-Ziffern werden in Monospace-Schrift mit erhöhter Buchstabenabstand (Letter-Spacing) dargestellt – typisch für einen Zugangs- oder Verbindungscode.
+- **Im Quellcode nicht eindeutig erkennbar:** die konkrete Beschriftung und der Zahlenwert des Codes.
 
-| Symptom | Mögliche Ursache (aus Code ableitbar) | Abhilfe |
-|---------|----------------------------------------|---------|
-| **Video bleibt schwarz / „Kein Stream verfügbar“** | `initConnection` schlägt fehl (Signaling, ICE, Code ungültig). | Code prüfen (6-stellig, Großbuchstaben). Seite neu laden, erneut versuchen. |
-| **„Verbinden“ Button bleibt deaktiviert** | Eingabe < 6 Zeichen oder ungültige Zeichen. | Vollständigen 6-stelligen Code eingeben. |
-| **Theme wechselt nicht / wird nicht gespeichert** | `localStorage` blockiert (Privater Modus, Storage-Quota). | Browser-Einstellungen prüfen; manuell Toggle nutzen. |
-| **Chat öffnet nicht / keine Antwort** | Worker-URL `https://carescape-ai.oslamuoslamu.workers.dev/` blockiert (CORS, Firewall, Adblocker). | Netzwerk-Tools prüfen (Konsole: „Failed to fetch“), Adblocker pausieren, andere Netzwerk testen. |
-| **Chat-History verloren** | `localStorage` geleert, anderer Browser/Profil, >50 Nachrichten (älteste werden gelöscht). | Erwartetes Verhalten; History limitiert auf 50 Einträge. |
-| **Copy-Button funktioniert nicht** | `navigator.clipboard` erfordert HTTPS & User-Geste; unsichere Kontexte (http://localhost ohne Secure Context) blockieren es. | Seite über HTTPS oder `localhost` (Secure Context) aufrufen. |
-| **Video startet nicht automatisch** | Browser blockiert Autoplay ohne `muted` oder ohne User-Interaktion. | Code nutzt `muted` + `playsinline`; erster Klick auf „Verbinden“ zählt als User-Geste. |
+### 3.5 Eingabefeld
 
-**Debug-Hinweise (für Entwickler/Support):**
-- Browser-Konsole (F12) zeigt Logs: `🔗 Verbinde mit Raum:`, `✅ DataChannel offen`, `❌ Verbindungsfehler:`, `🛑 Stream beendet`.
-- Network-Tab: WebSocket-/Fetch-Calls zum Signaling-Server & Worker-URL prüfen.
-- `localStorage` Keys: `lamac-theme`, `lamac-ai-history`.
+- Zentrales Textfeld mit abgerundeten Ecken, orangefarbener Focus-Umrandung, Text in Großbuchstaben (`text-transform: uppercase`) und fixiertem Buchstabenabstand – das Format legt nahe, dass hier ein **Code** eingegeben wird.
+- Das Feld ist zentriert, das visuelle Layout ist auf eine Code-Eingabe ausgelegt.
 
----
+### 3.6 Statusanzeige (`.status`)
 
-## 7. Datenschutz & Berechtigungen
+- Infobox mit farbigem linken Rand und drei definierten Statuszuständen:
+  - `.status.connecting` – orange/gelb (Verbindung wird hergestellt)
+  - `.status.connected` – grün (Verbindung erfolgreich)
+  - `.status.error` – rot (Fehlerfall)
+- Der Text wird linksbündig unter dem jeweiligen Bedienelement angezeigt.
 
-| Aspekt | Status im Code |
-|--------|----------------|
-| **Kamera/Mikrofon Zugriff** | Nicht angefordert (Seite nur Empfänger: `<video autoplay playsinline muted>`). |
-| **Cookies** | Keine klassischen Cookies; nur `localStorage`. |
-| **Personenbezogene Daten** | Keine Eingabe von Namen, E-Mail etc. Nur Chat-Text (freiwillig) & Raum-Code. |
-| **Externe Verbindungen** | - Google Fonts (`fonts.googleapis.com`) → IP-Übertragung an Google.<br>- KI-Worker (`carescape-ai.oslamuoslamu.workers.dev`) → Chat-Inhalte werden dorthin gesendet.<br>- Signaling/STUN-Server (Variablen im JS, Werte nicht im Ausschnitt). |
-| **Speicherdauer** | `localStorage` bis manuelles Löschen; Chat-History max. 50 Einträge (FIFO). |
-| **Rechte** | Keine Admin-/User-Rollen im Frontend erkennbar. |
+### 3.7 Bedienleiste (`.control-buttons`)
 
-**Hinweis:** Da der Quellcode keine Datenschutzerklärung oder Impressum enthält, sollten Betreiber diese separat verlinken (z. B. im Footer).
+- Eine vertikale Reihe von Schaltflächen unterhalb des Videos, z. B. für Verbinden/Trennen oder Neustart.
+- **Im Quellcode nicht eindeutig erkennbar:** Anzahl und Beschriftung der Schaltflächen.
+
+### 3.8 Fußbereich (Footer)
+
+- Eigener Bereich am Seitenende mit Karten-Hintergrund, Obergrenze und zentriertem, smaller gedruckten Text in der gedämpften Textfarbe.
+
+### 3.9 KI-Support-Chat „lamacHub Kundenservice“
+
+Fest positioniert in der rechten unteren Ecke:
+
+- **Runder grüner Auslöseknopf** (`.lamac-ai-open`, 60 × 60 px) mit Chat-Symbol; auf kleinen Bildschirmen leicht nach innen versetzt.
+- **Chatfenster** (`.lamac-ai-window`), das sich öffnet und wieder schließen lässt:
+  - Kopfzeile mit „**lamacHub Kundenservice**“ und dem Untertitel „KI-gestützter Support“.
+  - Schließen-Schaltfläche oben rechts (aria-label „Chat schließen“).
+  - Nachrichtenbereich mit der Begrüßung „Hallo! Wie kann ich dir weiterhelfen?“.
+  - Eingabefeld mit Platzhalter „Nachricht schreiben …“, max. 1800 Zeichen, Pflichtfeld, keine Autovervollständigung.
+  - Runder Senden-Knopf.
+- Antworten werden als Markdown formatiert dargestellt (Überschriften, Listen, Tabellen, Codeblöcke, Zitate).
+- Während der Antwortberechnung erscheint eine animierte „Tippt“-Anzeige (drei Punkte).
+- **Barrierefreiheit:** Nachrichtenbereich mit `aria-live="polite"`, Fenster mit `aria-hidden`, alle Knöpfe mit `aria-label`.
+- **Datenschutz:** Die eingegebenen Nachrichten und der Gesprächsverlauf (`history`) werden an einen externen KI-Endpunkt übertragen. Die Adresse des Endpunkts ist im Quellcode hinterlegt und wird hier aus Sicherheitsgründen nicht wiedergegeben. Es handelt sich um eine frei erreichbare Adresse, um keinen geheimen Zugangswert – dennoch sollte die Übertragung personenbezogener Daten vermieden werden.
+- **Im Quellcode nicht eindeutig erkennbar:** ob und wie die Konversation serverseitig gespeichert oder protokolliert wird, sowie die konkreten inhaltlichen Antworten des Bots.
+
+> **Redaktioneller Hinweis für den Betreiber:** Der Chat-Code ist in der Datei in RTF-kodierter Form eingebettet (erkennbar an `{rtf1\ansi...`-Blöcken). Damit ist er im Browser **nicht** als ausführbares Markup vorhanden. Der Chat kann so, wie die Datei aktuell vorliegt, nicht funktionieren. Vor dem Livegang sollte der Block in normale HTML-/JavaScript-Syntax überführt werden.
 
 ---
 
-## 8. FAQ
+## 4. Bedienung Schritt für Schritt
 
-**F: Brauche ich einen Account, um einen Stream anzusehen?**  
-A: Im Quellcode nicht erkennbar. Die Seite fragt nur einen 6-stelligen Raum-Code ab. Kein Login-Formular vorhanden.
+### 4.1 Seite öffnen und Kamera starten
 
-**F: Kann ich den Stream auf dem Smartphone ansehen?**  
-A: Ja. Layout ist responsiv (Viewport-Meta, Media-Queries bis 480 px). Video nutzt `playsinline`, damit es im Browser (nicht Vollbild) läuft.
+1. Seite im Browser öffnen.
+2. Im Hauptbereich die gewünschte Schaltfläche im `.button-group` wählen (Beschriftung im vorliegenden Quellcode nicht eindeutig erkennbar).
+3. Der Video-Bereich wird eingeblendet und die Statusanzeige wechselt auf „connecting“ (orange).
+4. Nach erfolgreichem Verbindungsaufbau wechselt die Statusanzeige auf „connected“ (grün) und das `<video>`-Element zeigt das Kamerabild.
 
-**F: Warum funktioniert der Chat nicht im Firmennetz?**  
-A: Der Chat nutzt einen Cloudflare Worker (`https://carescape-ai.oslamuoslamu.workers.dev/`). Firewalls/Proxies blockieren oft unbekannte Worker-Domains. IT-Abteilung fragen oder privates Netz testen.
+### 4.2 Code eingeben
 
-**F: Wie lange bleibt der Raum-Code gültig?**  
-A: Im Quellcode nicht eindeutig erkennbar. Gültigkeit wird serverseitig gesteuert (Signaling/Stream-Backend).
+1. Das Eingabefeld unterhalb der Code-Anzeige anklicken.
+2. Den angezeigten Code eingeben – die Eingabe wird automatisch in Großbuchstaben dargestellt.
+3. Enter drücken oder die zugehörige Schaltfläche in `.control-buttons` verwenden, um die Verbindung aufzubauen.
 
-**F: Kann ich den Chat-Verlauf exportieren?**  
-A: Nicht über UI. Technisch in `localStorage` (`lamac-ai-history`) als JSON-Array abrufbar (DevTools → Application → Local Storage).
+### 4.3 Verbindung steuern
 
-**F: Was bedeutet der Status „Verbinde…“ (gelb) dauerhaft?**  
-A: Signaling-Verbindung steht, aber ICE-Kandidaten oder Media-Stream fehlen. Meist Netzwerk (STUN/TURN blockiert) oder Code abgelaufen. Seite neu laden, neuen Code probieren.
+1. Über die Schaltflächen unter dem Video (Beschriftungen im Quellcode nicht eindeutig erkennbar) lässt sich die Sitzung steuern, z. B. trennen oder neu verbinden.
+2. Der Statusbereich zeigt jederzeit den aktuellen Zustand: Verbindung läuft, verbunden oder Fehler.
 
-**F: Gibt es eine Aufzeichnungs-Funktion?**  
-A: Im Frontend-Code nicht vorhanden (kein `MediaRecorder`, kein Download-Button).
+### 4.4 Darstellung anpassen
 
-**F: Warum wird der Theme-Wechsel nicht gespeichert?**  
-A: `localStorage` deaktiviert (z. B. Safari „Privater Modus“, Cookie-Blocker
+1. Themen-Schalter oben rechts anklicken.
+2. Die Seite wechselt zwischen hellem und dunklem Farbschema; die Einstellung wird für die Dauer der Sitzung angewendet (Speicherung über einen Neuladen hinaus ist im Quellcode nicht eindeutig erkennbar).
+
+### 4.5 Support-Chat nutzen
+
+1. Den runden grünen Knopf unten rechts anklicken.
+2. Nachricht in das Feld „Nachricht schreiben …“ eingeben (max. 1800 Zeichen) und senden.
+3. Während der Verarbeitung erscheint die Tipp-Anzeige; danach folgt die formatierte Antwort.
+4. Fenster über das „×“ oben rechts im Chatkopf schließen.
+
+---
+
+## 5. Eingaben und Ausgaben (Übersicht)
+
+| Eingabe | Wo | Verhalten |
+|---|---|---|
+| Kameracode | Textfeld im Hauptbereich | Großbuchstaben, zentriert, für Verbindungsaufbau |
+| Themen-Schalter | Navigationsleiste | Umschaltung hell/dunkel |
+| Schaltflächen Start/Video | Hauptbereich | Wechsel des angezeigten Abschnitts |
+| Chatnachricht | Chat-Eingabefeld | max. 1800 Zeichen, Pflichtfeld, Weiterleitung an KI-Endpunkt |
+
+| Ausgabe | Ort | Bedeutung |
+|---|---|---|
+| Videobild | `.video-card` | Livebild der Kamera |
+| Code | `.code-display` | angezeigter Zugangs-/Verbindungscode |
+| Statustext | `.status` | connecting / connected / error |
+| Bot-Antwort | Chatfenster | formatierte KI-Antwort |
+
+---
+
+## 6. Typische Probleme und Fehlerbehebung
+
+### 6.1 Video bleibt schwarz, Status bleibt auf „connecting“
+
+- **Mögliche Ursachen:** Stream-Adresse nicht erreichbar; Netzwerk/VPN blockiert die Übertragung; falscher Stream-Typ (HLS/RTSP wird vom Browser nicht direkt abgespielt); Kamera bzw. Quelle liefert keine Daten.
+- **Prüfschritte:** 1) Ist die Statusanzeige orange (Verbinde) oder rot (Fehler)? 2) Funktioniert die gleiche Adresse in einem anderen Player bzw. im mobilen Browser? 3) Ist das Gerät im selben Netzwerk wie der Stream-Server?
+- **Hinweis:** Browsers blockieren gemischte Inhalte (http-Stream auf https-Seite) und den Autoplay mit Ton. Diese Einschränkungen sind im CSS nicht sichtbar, aber als Browser-Verhalten üblich.
+
+### 6.2 Fehlermeldung (roter Status)
+
+- Der Code setzt die Statusfarbe auf Rot und wechselt den linken Rand. Ein konkreter Fehlertext ist im sichtbaren Quellcode nicht eindeutig erkennbar.
+- **Vorgehen:** Code erneut korrekt eingeben, dann die Seite neu laden und die Verbindung erneut versuchen. Bleibt der Fehler bestehen, die Stream-Quelle pr

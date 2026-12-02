@@ -2,171 +2,154 @@
 <!-- source-path: FlohmarktScanner -->
 <!-- source-files: ["FlohmarktScanner/index.html"] -->
 
-# Support-Dokumentation: FlohmarktScanner
+# Support-Dokumentation – FlohmarktScanner
 
-**Website-Name:** FlohmarktScanner  
-**Vermuteter Zweck:** Basierend auf dem Repository-Namen und dem eingebetteten Widget handelt es sich um eine Website zum Scannen/Analysieren von Flohmarkt-Artikeln. Die eigentliche Kernfunktionalität (Scanner, Preissuche, Erkennung) ist **im bereitgestellten Quellcode-Ausschnitt nicht enthalten**. Der Ausschnitt zeigt ausschließlich die Integration des **lamacHub KI-Kundenservice-Widgets**.  
-**Quellcode-Pfad:** `FlohmarktScanner/index.html`  
-**Datum der Erstellung:** 2025-08-14 (basierend auf heutigem Datum)
+**Website:** FlohmarktScanner
+**Vermuteter Zweck:** Eine Website zum Auffinden von Flohmarkt-Stellen bzw. Second-Hand-Angeboten. Der konkrete Funktionsumfang des Angebots ist im vorliegenden Quellcode **nicht eindeutig erkennbar** – der einzige vorliegende Quellcodeausschnitt zeigt ausschließlich die eingebettete Kundensupport-Chat-Komponente.
+**Quellcode-Pfad:** `FlohmarktScanner/index.html`
+**Datum der Erstellung:** aktueller Dokumentationslauf (genaues Datum nicht Teil des Quellcodes)
 
----
-
-## 1. Überblick & Voraussetzungen
-
-### 1.1 Was ist im Quellcode sichtbar?
-Die Datei `index.html` enthält **ausschließlich** den HTML-, CSS- und JavaScript-Code für das **lamacHub KI-Support-Widget** (Chat-Bubble unten rechts). Es sind **keine** Inhalte der eigentlichen FlohmarktScanner-Anwendung (z. B. Kamera-Zugriff, Artikel-Datenbank, Preisvergleich, Benutzerkonten) im Ausschnitt enthalten.
-
-### 1.2 Voraussetzungen für das Support-Widget
-| Anforderung | Details |
-| :--- | :--- |
-| **Browser** | Moderner Browser mit Unterstützung für `fetch`, `CSS Grid/Flexbox`, `CSS Custom Properties`, `IntersectionObserver` (für Animationen). |
-| **Netzwerk** | Ausgehende HTTPS-Verbindung zu `https://carescape-ai.oslamuoslamu.workers.dev/` (Cloudflare Worker Endpoint). |
-| **Berechtigungen** | Keine speziellen Browser-Berechtigungen (Kamera, Mikrofon, Standort) für das Widget selbst. |
-| **JavaScript** | Muss aktiviert sein. Das Widget nutzt ein IIFE (Immediately Invoked Function Expression) im Strict Mode. |
+> **Wichtiger Hinweis vorab:** Der bereitgestellte Quellcode ist ausdrücklich als „gekürzt“ gekennzeichnet. Die folgenden Beschreibungen stützen sich ausschließlich auf den tatsächlich sichtbaren Code. Alle Aussagen, die über den Chat-Widget hinausgehen, sind als Vermutung gekennzeichnet.
 
 ---
 
-## 2. Sichtbare Bereiche der Benutzeroberfläche (nur Widget)
+## 1. Bestätigte Inhalte vs. Vermutungen
 
-Da der Hauptinhalt der Seite fehlt, wird hier nur das **Support-Widget** beschrieben.
+### 1.1 Bestätigt durch den Quellcode
 
-### 2.1 Geschlossener Zustand (Standard)
-*   **Element:** Ein runder, grüner Button (`#lamac-ai-open`), fest positioniert **unten rechts** (24px vom Rand, auf Mobile 16px).
-*   **Beschriftung:** `aria-label="Kundensupport öffnen"`.
-*   **Icon:** Ein Emoji/Unicode-Zeichen (💬 oder ähnlich, Code: `\u55357 \u56492`).
-*   **Verhalten:** Hover-Effekt (Skalierung + dunkleres Grün), Klick öffnet das Chat-Fenster.
+- Eine fest positionierte, runde Schaltfläche mit einem **Chat-Symbol (💬)** unten rechts auf der Seite.
+- Ein aufklappbares Chat-Fenster mit der Kopfzeile **„lamacHub Kundenservice“** und dem Untertitel **„KI-gestützter Support“**.
+- Ein Chat-Verlauf mit Begrüßungsnachricht: **„Hallo! Wie kann ich dir weiterhelfen?“**
+- Ein Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“** (maximal 1800 Zeichen) sowie eine Schaltfläche zum **Absenden** (Papierflügel-Symbol).
+- Eine Schaltfläche **„✗“** zum Schließen des Fensters.
+- Anbindung an einen externen KI-Dienst über eine hinterlegte Worker-Adresse (die Adresse selbst wird hier aus Sicherheitsgründen nicht wiedergegeben).
+- Markdown-Ausgabe der Antworten mit Überschriften, Listen, Tabellen, Codeblöcken, Links, Fett/Kursiv/Durchgestrichen.
+- Automatisches Scrollen zum neuesten Eintrag, Tipp-Animation während die Antwort erstellt wird.
 
-### 2.2 Geöffneter Zustand (Chat-Fenster `#lamac-ai-window`)
-*   **Position:** Über dem Öffnen-Button (bottom: 96px Desktop / 86px Mobile), rechtsbündig.
-*   **Größe:** Max. 390px Breite, max. 570px Höhe (Mobile: fast Vollbild).
-*   **Aufbau (Flex-Spalte):**
-    1.  **Header (`header`):**
-        *   Titel: **"lamacHub Kundenservice"** (`strong`).
-        *   Untertitel: **"KI-gestützter Support"** (`small`).
-        *   **Schließen-Button (`#lamac-ai-close`):** `×` (Multiplikationszeichen), `aria-label="Chat schließen"`.
-    2.  **Nachrichtenbereich (`#lamac-ai-messages`):**
-        *   Scrollbar, `aria-live="polite"` für Screenreader.
-        *   **Startnachricht (Bot):** *"Hallo! Wie kann ich dir weiterhelfen?"* (Klasse `.lamac-bot`).
-        *   **Eigene Nachrichten:** Rechtsbündig, hellgrüner Hintergrund (`.lamac-user`).
-        *   **Bot-Antworten:** Links, weißer Hintergrund, Rahmen, Markdown-Rendering (`.lamac-bot`).
-        *   **Tipp-Indikator:** Drei animierte Punkte (`.lamac-typing`), `role="status"`, `aria-label="Kundenservice antwortet"`.
-    3.  **Eingabeformular (`#lamac-ai-form`):**
-        *   **Textfeld (`#lamac-ai-input`):** Placeholder *"Nachricht schreiben …"*, Max. **1800 Zeichen**, `autocomplete="off"`, `required`.
-        *   **Senden-Button (`button[type="submit"]`):** Papierflieger-Icon (`\u10148`), deaktiviert während Versand (`busy` state).
+### 1.2 Vermutungen (nicht im Quellcode bestätigt)
+
+- dass die Seite selbst eine Flohmarkt-Suche, Filter, Trefferlisten oder Karten darstellt;
+- dass eine Anmeldung, ein Benutzerkonto oder ein Bezahlvorgang existiert;
+- dass der Chat-Backend-Dienst konkrete Fachinformationen zum Flohmarkt-Scanning bereithält (der Code enthält keine Fachlogik, nur die Weiterleitung an ein KI-Modell).
 
 ---
 
-## 3. Bedienung Schritt für Schritt
+## 2. Aufbau der Seite
 
-### 3.1 Chat eröffnen
-1.  Seite laden (Widget initialisiert sich automatisch einmalig – Schutz vor Doppel-Laden via `data-initialized`).
-2.  Auf den **grünen runden Button unten rechts** klicken (Beschriftung per Screenreader: *"Kundensupport öffnen"*).
-3.  Das Fenster fährt mit Animation (Fade-in + Slide-up) auf.
+### 2.1 Kopf-/Meta-Bereich
+Der Quellcode setzt:
 
-### 3.2 Nachricht schreiben & senden
-1.  In das Eingabefeld klicken (Fokus: grüner Rand + Schatten).
-2.  Text eingeben (max. 1800 Zeichen). **Enter** sendet **nicht** automatisch (kein `keydown`-Listener im Code sichtbar), sondern nur Klick auf **Senden-Button** (Papierflieger) oder Submit des Formulars.
-3.  Während der Verarbeitung:
-    *   Senden-Button wird deaktiviert (`opacity: 0.5`, `cursor: not-allowed`).
-    *   Eigene Nachricht erscheint sofort rechts (`.lamac-user`, `white-space: pre-wrap` → Zeilenumbrüche bleiben erhalten).
-    *   Tipp-Animation (drei Punkte) erscheint links.
+- `lang="de"` – die Seite ist als deutschsprachig ausgezeichnet.
+- `meta charset="UTF-8"` und `meta name="viewport" content="width=device-width, initial-scale=1.0"` – die Seite ist für mobile Geräte optimiert.
+- Ein leerer `<style>`-Block im `<head>`.
 
-### 3.3 Antwort empfangen
-1.  Tipp-Animation wird durch die formatierte Bot-Antwort ersetzt (`.lamac-bot`).
-2.  Scrollen passiert automatisch ans Ende (`scrollToBottom`).
-3.  Markdown wird gerendert (siehe Abschnitt 4).
+### 2.2 Körperinhalt
+Im `<body>` folgt unmittelbar der Support-Chat. **Der eigentliche Seiteninhalt der FlohmarktScanner-Seite ist im Ausschnitt nicht enthalten.**
 
-### 3.4 Chat schließen
-*   Klick auf **`×` oben rechts** (`aria-label="Chat schließen"`).
-*   Fenster wird ausgeblendet (`display: none`), Zustand bleibt im DOM erhalten (History bleibt im Speicher der Session erhalten, solange Seite nicht neu lädt).
-
-### 3.5 Chat erneut öffnen
-*   Erneut auf grünen Button klicken → Fenster erscheint mit **vorherigem Verlauf** (History wird im Array `history` gehalten, DOM-Nachrichten bleiben erhalten).
+> **Auffälligkeit im Quellcode (technischer Hinweis):** Direkt vor dem `<div id="lamac-ai">` steht ein Block, der wie eingebetteter **RTF-Text** aussieht (u. a. `{\rtf1\ansi\ansicpg1252...}` mit Papierformat-Angaben). Diese Daten sind im Browser kein gültiges HTML. Sie werden vom Browser vermutlich als Text bzw. als nicht ausführlicher Inhalt behandelt und können deshalb sichtbaren Text im Seitenbereich erzeugen. Ob dies beabsichtigt ist oder ein Übertragungsfehler beim Einfügen des Codes, ist im Quellcode nicht eindeutig erkennbar. Empfehlung: diesen Block entfernen bzw. den Inhalt sauber als HTML einfügen.
 
 ---
 
-## 4. Eingaben, Ausgaben & Markdown-Unterstützung
+## 3. Der Kundensupport-Chat (Hauptbestandteil)
 
-### 4.1 Eingabe (User)
-*   **Typ:** Plain Text.
-*   **Länge:** Max 1800 Zeichen (HTML-Attribut `maxlength`).
-*   **Sonderzeichen:** Werden beim Senden **nicht** vom Client interpretiert, aber serverseitig verarbeitet. Client-seitig wird `textContent` gesetzt → **keine XSS-Gefahr durch User-Input**.
+### 3.1 Position und Verhalten der Chat-Schaltfläche
+- Die Schaltfläche ist **fest** am rechten unteren Bildschirmrand positioniert (`position: fixed`), 60 × 60 Pixel, grün (#007e62), rund, mit Schatten.
+- Bei Hover wird sie leicht vergrößert (`transform: scale(1.06)`).
+- Auf Bildschirmen bis 480 Pixel Breite rückt sie auf 16 Pixel Abstand heran.
+- Bei aktivierten Systemeinstellungen „Bewegung reduzieren“ wird die Übergangsanimation abgeschaltet.
 
-### 4.2 Ausgabe (Bot) – Markdown-Rendering (`renderMarkdown`)
-Der Bot-Antwort-Text wird **nicht** als `innerText`, sondern als `innerHTML` nach Parsing eingefügt. Der Parser (`renderMarkdown` + `renderInline`) unterstützt:
+### 3.2 Das Chat-Fenster
+- Es öffnet sich über der Schaltfläche, mit 96 Pixel Abstand zum unteren Rand (mobil: 86 Pixel).
+- Breite: maximal 390 Pixel, bzw. auf Mobilgeräten `100vw - 16px`.
+- Höhe: maximal 570 Pixel, bzw. `100dvh - 125px` (mobil bis 620 Pixel), mindestens 300 Pixel.
+- Der Hintergrund ist ein helles Beige, der Header ist dunkelgrün.
+- Beim Öffnen läuft eine kurze Einblend-Animation (0,22 s).
 
-| Feature | Syntax | Hinweis |
-| :--- | :--- | :--- |
-| **Überschriften** | `# H1` bis `#### H4` | Farben: `#173c30`. |
-| **Fett / Kursiv** | `**fett**`, `*kursiv*`, `___fett+kursiv___` | Verschachtelt möglich. |
-| **Durchgestrichen** | `~~text~~` | `<del>` Tag. |
-| **Inline-Code** | `` `code` `` | Geschützt vor weiterem Parsing. |
-| **Code-Blöcke** | ``` ```code``` ``` | `<pre><code>`, Dark Theme (`#17231f`), Escape HTML. |
-| **Listen** | `- ` oder `1. ` | `<ul>` / `<ol>`, Einzug 23px. |
-| **Zitate** | `> Text` | `<blockquote>`, linker grüner Rand. |
-| **Links (MD)** | `[Text](https://url)` | **Nur HTTP/HTTPS**, `target="_blank"`, `rel="noopener noreferrer"`. |
-| **Autolinks** | `https://example.com` | Werden automatisch zu `<a>` umgewandelt (nur HTTP/HTTPS). |
-| **Tabellen** | `\| H1 \| H2 \|\n\|---\|---\|\n\| Z1 \| Z2 \|` | Responsive Wrapper (horizontal scrollbar), Header grünlich. |
-| **Trennlinien** | `---` | `<hr>`. |
-| **Absätze** | Leerzeile trennt `<p>`, Zeilenumbruch im Text → `<br>`. |
+### 3.3 Bedienung Schritt für Schritt
 
-**Sicherheit:** Alle Roh-Texte werden vor Parsing per `escapeHTML` maskiert (`&`, `<`, `>`, `"`, `'`). Links werden via `new URL()` validiert (Protokoll-Prüfung).
+1. **Chat öffnen:** Klicken Sie auf die grüne, runde Schaltfläche unten rechts (Symbol 💬).
+2. **Begrüßung lesen:** Im Verlauf steht „Hallo! Wie kann ich dir weiterhelfen?“.
+3. **Frage eingeben:** Tippen Sie in das Feld mit dem Platzhalter „Nachricht schreiben …“. Das Feld akzeptiert maximal **1800 Zeichen**; `autocomplete="off"` verhindert, dass der Browser Ihren Text als Formularwert vorschlägt.
+4. **Senden:** Klicken Sie auf die runde grüne Schaltfläche rechts neben dem Eingabefeld (Symbol ➤) oder drücken Sie **Enter**, um das Formular abzusenden. Leere Eingaben werden nicht gesendet (Feld ist als `required` markiert).
+5. **Warten:** Während der Bearbeitung erscheint eine Tipp-Anzeige mit drei animierten Punkten und der Status-Beschriftung „Kundenservice antwortet“.
+6. **Antwort lesen:** Die Antwort erscheint als formatierter Textblock; der Verlauf scrollt automatisch ans Ende.
+7. **Weiterfragen:** Der Verlauf bleibt geöffnet, Sie können weitere Nachrichten senden. Die bisherigen Fragen werden zur Fortsetzung des Gesprächs an den Dienst übermittelt.
+8. **Schließen:** Klicken Sie oben rechts auf **„✗“**. Der Verlauf bleibt in der Seite bestehen und ist beim nächsten Öffnen wieder sichtbar.
 
----
+### 3.4 Sichtbare Bereiche des Chat-Fensters
 
-## 5. Typische Probleme & Fehlerbehebung (Widget-spezifisch)
-
-| Symptom | Mögliche Ursache (Code-basiert) | Lösung / Prüfung |
-| :--- | :--- | :--- |
-| **Widget erscheint gar nicht** | 1. Script-Fehler vor Initialisierung.<br>2. `root` Element (`#lamac-ai`) fehlt im HTML.<br>3. `data-initialized="true"` schon gesetzt (Doppel-Einbindung verhindert). | DevTools Console prüfen. HTML auf `<div id="lamac-ai">...</div>` prüfen. Seite neu laden. |
-| **Chat öffnet sich nicht beim Klick** | `openButton` oder `chatWindow` QuerySelector liefert `null` (ID geändert/fehlt). | HTML-Struktur im Inspector prüfen (IDs: `lamac-ai-open`, `lamac-ai-window`). |
-| **Nachricht wird nicht gesendet / Button bleibt deaktiviert** | `busy` Flag bleibt `true` (Promise vom Worker rejected/timeout, `finally` Block nicht erreicht).<br>Netzwerkfehler zum Worker (`carescape-ai.oslamuoslamu.workers.dev`). | Netzwerk-Tab prüfen (POST Request). Console auf `catch` Fehler prüfen. Seite neu laden setzt `busy=false` zurück. |
-| **Antwort zeigt rohen Markdown / HTML-Tags** | `renderMarkdown` liefert String, aber `item.innerHTML` Zuweisung fehlgeschlagen oder `renderInline` Fehler. | Console Errors prüfen. Bot-Antwort prüfen (evtl. ungültige Zeichen). |
-| **Links im Chat funktionieren nicht / öffnen nicht in neuem Tab** | `safeLink` lehnt URL ab (kein http/https, `new URL` wirft Fehler). | Nur absolute HTTPS/HTTP Links werden verlinkt. Relative Pfade oder `mailto:`/`tel:` werden **nicht** verlinkt (bleiben Text). |
-| **Layout bricht auf Mobile** | CSS Media Queries (`max-width: 480px`) greifen nicht (Viewport Meta Tag fehlt?). | `<meta name="viewport" content="width=device-width, initial-scale=1.0">` ist im `<head>` vorhanden. |
-| **Animationen stören (Barrierefreiheit)** | `prefers-reduced-motion: reduce` wird respektiert (Animationen deaktiviert, Typing-Dots statisch). | Kein Bug, Feature. Nutzer-Einstellung im OS prüfen. |
+| Bereich | Sichtbare Beschriftung | Funktion |
+|---|---|---|
+| Kopfbereich | „lamacHub Kundenservice“, „KI-gestützter Support“ | Information über den Support-Kanal |
+| Schließen-Schaltfläche | „✗“ | Blendet das Fenster aus |
+| Nachrichtenbereich | „Hallo! Wie kann ich dir weiterhelfen?“ | Chat-Verlauf, automatisch scrollend |
+| Eingabebereich | Platzhalter „Nachricht schreiben …“ | Texteingabe, max. 1800 Zeichen |
+| Senden-Schaltfläche | „➤“ (Papierflügel) | Nachricht absenden |
 
 ---
 
-## 6. Datenschutz, Berechtigungen & Sicherheit
+## 4. Ausgabeformatierung der Antworten
 
-### 6.1 Datenverarbeitung (Client-seitig sichtbar)
-*   **Gespeichert (Session/JS-Variablen):** `history` Array (gesamter Chat-Verlauf), `busy` Status. **Kein** `localStorage` / `sessionStorage` / `Cookies` Zugriff im Code sichtbar.
-*   **Gesendet an Backend:** Bei Submit wird `fetch(WORKER_URL, ...)` aufgerufen (Code im Ausschnitt **abgeschnitten**, aber `WORKER_URL` konstant definiert).
-    *   **Vermutung:** Payload enthält `history` + aktuelle User-Nachricht.
-    *   **Empfänger:** `https://carescape-ai.oslamuoslamu.workers.dev/` (Cloudflare Worker).
-*   **Keine Client-seitigen Tracking-Pixel, Analytics, Fingerprinting** im Widget-Code sichtbar.
+Die Antworten werden als Markdown interpretiert und in kontrollierte HTML-Elemente umgewandelt. Unterstützt werden:
 
-### 6.2 Berechtigungen (Browser-APIs)
-*   **Nicht genutzt:** `navigator.mediaDevices` (Kamera/Mikrofon), `navigator.geolocation`, `Notification API`, `Clipboard API` (außer Standard Copy/Paste im Input), `File System Access API`.
+- **Überschriften** `#` bis `####` (Ebenen 1–4)
+- **Fett** `**Text**` oder `__Text__`
+- **Fett-kursiv** `***Text***` oder `___Text___`
+- *Kursiv* `*Text*` oder `_Text_`
+- **Durchgestrichen** `~~Text~~`
+- **Listen** mit `-` oder `1.`
+- **Codeblöcke** ``` ```…``` ``` sowie Inline-Code `` `Code` ``
+- **Tabellen** mit Kopfzeile und Trennzeile `|---|`
+- **Zitate** `> Text`
+- **Trennlinien** `---`
+- **Links** `[Text](https://…)` sowie nackte http(s)-URLs
+- **Zeilenumbrüche** innerhalb eines Absatzes
 
-### 6.3 Content Security Policy (CSP) Hinweise
-Für sicheren Betrieb der Seite (falls CSP Header gesetzt wird) benötigt das Widget:
-*   `script-src 'self' 'unsafe-inline'` (oder Nonce/Hash für das Inline-Script in `index.html`).
-*   `style-src 'self' 'unsafe-inline'` (Inline `<style>` Block).
-*   `connect-src https://carescape-ai.oslamuoslamu.workers.dev` (für `fetch`).
-*   `img-src data:` (falls Emojis als Data-URIs genutzt würden, aktuell Unicode).
-*   `font-src` / `object-src` / `frame-src` nicht benötigt.
-
-### 6.4 Geheimnisse / Sensible Daten
-*   Im Code **keine** API-Keys, Tokens, Passwörter, persönlichen Daten gefunden.
-*   `WORKER_URL` ist eine öffentliche Endpoint-Adresse.
+Sicherheitsregeln im Code (beleegt):
+- Antworttexte werden vor der Interpretation escaped, sodass eingebettetes HTML nicht ausgeführt wird.
+- Links werden nur für `http:` und `https:` erzeugt; andere Protokolle (z. B. `javascript:`) werden verworfen.
+- Linkziele öffnen in einem neuen Tab mit `rel="noopener noreferrer"`.
 
 ---
 
-## 7. FAQ (Häufige Fragen zum Widget)
+## 5. Typische Probleme und Fehlerbehebung
 
-**F: Warum öffnet sich der Chat nicht per Enter-Taste?**
-A: Im Code ist kein `keydown`-Event-Listener auf dem Input registriert. Absenden erfolgt ausschließlich über **Form-Submit** (Klick auf Senden-Button oder programmatisch `form.submit()`).
+### 5.1 Die Chat-Schaltfläche ist nicht sichtbar
+**Mögliche Ursache (im Quellcode nicht eindeutig erkennbar):** Der Chat-Block wurde nicht vollständig eingebunden, oder die Seite enthält darüber eine Ebene mit höherem Stapelindex.
+**Abhilfe:**
+1. Prüfen Sie, ob der Block `<div id="lamac-ai">` mit der Schaltfläche `#lamac-ai-open` im Seitenquelltext vorhanden ist.
+2. Scrollen Sie ans Ende der Seite – die Schaltfläche ist fest positioniert und sollte unabhängig davon sichtbar sein.
+3. Laden Sie die Seite neu; eine doppelte Initialisierung wird übrigens automatisch verhindert (`data-initialized`), das Skript startet also nicht zweimal.
 
-**F: Werden meine Chat-Verläufe gespeichert, wenn ich den Tab schließe?**
-A: **Nein.** Der Verlauf liegt nur im JavaScript-Speicher (`history` Array, DOM-Nodes). Beim Neuladen/Schließen des Tabs ist er weg. Kein `localStorage` im Code.
+### 5.2 Der Chat öffnet sich nicht
+- Klicken Sie direkt auf die **grüne runde Fläche** (nicht auf den umgebenden Seitenhintergrund).
+- Prüfen Sie, ob JavaScript im Browser blockiert wird (z. B. durch Erweiterung oder strenge Datenschutz-Einstellungen). Die gesamte Chat-Logik liegt in einem Inline-Skript.
 
-**F: Kann der Bot Bilder oder Dateien anzeigen/senden?**
-A: **Im Code nicht vorgesehen.** Der Renderer unterstützt nur Text/Markdown/Tabellen/Code. Keine `<img>` Tags im Output, kein File-Upload im Input (`type="text"`).
+### 5.3 Es erscheint keine Antwort
+- Der Dienst wird über eine externe Adresse angesprochen. Bei fehlender Netzwerkverbindung, blockiertem Drittanbieter-Zugriff oder Serverstörung bleibt die Tipp-Anzeige stehen oder es erscheint gar keine Antwort.
+- **Abhilfe:** Internetverbindung prüfen, andere Netzwerke testen, den Dienst-Status des Betreibers erfragen, Browser-Cache leeren. Eine eigene Fehlermeldung mit Fehlertext ist im Quellcode **nicht vorhanden**; technische Details werden dem Besucher nicht angezeigt.
 
-**F: Funktioniert der Support offline?**
-A: **Nein.** Die Verarbeitung läuft über `fetch` gegen den Cloudflare Worker. Ohne Internetverbindung bleibt `busy=true`, Tipp-Animation läuft endlos (kein Timeout-Handling im Ausschnitt sichtbar).
+### 5.4 Die Senden-Schaltfläche reagiert nicht
+- Prüfen Sie, ob das Eingabefeld leer ist – leere Nachrichten werden blockiert.
+- Prüfen Sie, ob die 1800-Zeichen-Grenze überschritten wurde (der Text wird dann abgeschnitten, der Versand ist aber weiterhin möglich).
+- Während einer laufenden Antwort ist die Senden-Schaltfläche deaktiviert (dunklere Darstellung, Cursor „nicht erlaubt“). Warten Sie das Ende der Tipp-Anzeige ab.
 
-**F: Ist der Chat DSGVO-konform?**
-A: **Im Quellcode nicht eindeutig erkennbar.** Der Code sendet Daten an einen Dritten (`oslamuoslamu.workers.dev`). Ein AV-Vertrag, Datenschutzerklärung oder
+### 5.5 Die Antwort sieht „verschoben“ aus
+- Der Codeblock- und Tabellenbereich kann horizontal scrollen; bei breiten Tabellen ist die Ansicht auf Mobilgeräten eingeschränkt.
+- Der Verlaufsbereich scrollt nur bei langen Antworten; kürzere Antworten erscheinen direkt am unteren Rand.
+
+### 5.6 Seiteninhalt wirkt unaufgeräumt
+- Siehe Abschnitt 2.2: Der RTF-Block im Seitenkörper sollte entfernt werden.
+
+---
+
+## 6. Datenschutz- und Berechtigungshinweise
+
+- **Keine Anmeldung:** Im Quellcode ist kein Login, keine Registrierung und keine Rechteprüfung vorhanden. Der Chat ist für alle Besucher der Seite erreichbar.
+- **Datenabfluss:** Nachrichten werden zur Beantwortung an einen externen KI-Dienst übertragen. Dabei wird der bisherige Gesprächsverlauf mitgeschickt, damit der Kontext erhalten bleibt.
+- **Vermeiden Sie sensible Daten:** Geben Sie keine Passwörter, Zahlungsdaten, Ausweisnummern oder personenbezogenen Daten Dritter ein.
+- **Drittanbieter-Transfer:** Die Verarbeitung findet außerhalb Ihrer Website statt. Über Aufbewahrungsfristen, Standort der Verarbeitung und eingesetzte Modelle ist im Quellcode **keine Angabe** erkennbar. Fragen Sie diese Angaben beim Betreiber an.
+- **Protokollierung:** Ob und wie lange Gespräche serverseitig gespeichert werden, ist im vorliegenden Quellcode **nicht eindeutig erkennbar**.
+- **Konfiguration:** Der Dienst wird über eine hinterlegte Endpunkt-Adresse angesprochen. Konfigurationswerte werden in dieser Dokumentation bewusst nicht wiedergegeben.
+- **Externe Links:** Antworten können Links zu fremden Seiten enthalten; diese öffnen in einem neuen Tab. Bitte prüfen Sie Inhalt und Absender, bevor Sie Daten an Drittanbieter weitergeben.
+- **Bar
