@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff7a00">
+<title>StadtLandFluss – Antwortensammlung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --accent:#ff7a00;
+  --bg:#f7f7f8;
+  --surface:#ffffff;
+  --text:#171717;
+  --muted:#858585;
+  --border:#ededed;
+  --soft:#fff1e5;
+  --shadow:0 8px 35px rgba(0,0,0,.045);
+}
+.dark {
+  --bg:#111111;
+  --surface:#1b1b1b;
+  --text:#f5f5f5;
+  --muted:#999;
+  --border:#303030;
+  --soft:#382416;
+  --shadow:0 8px 35px rgba(0,0,0,.2);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  transition:.25s;
+}
+button,input,select {font:inherit}
+header {
+  height:76px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.logo {
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+.logo span {color:var(--accent)}
+.actions {display:flex;gap:10px}
+.btn {
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  padding:11px 16px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.2s;
+}
+.btn:hover {transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary {
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+main {max-width:1450px;margin:auto;padding:65px 5%}
+.hero {text-align:center;margin-bottom:45px}
+.eyebrow {
+  display:inline-block;
+  color:var(--accent);
+  background:var(--soft);
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+h1 {
+  font-size:clamp(36px,6vw,65px);
+  letter-spacing:-3px;
+  line-height:1.08;
+  margin:22px 0 15px;
+  font-weight:900;
+}
+h1 span {color:var(--accent)}
+.hero p {color:var(--muted);font-size:16px;line-height:1.7}
+.stats {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin:35px 0;
+}
+.stat {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:17px 25px;
+  border-radius:17px;
+  min-width:130px;
+  box-shadow:var(--shadow);
+}
+.stat strong {display:block;font-size:25px;font-weight:900}
+.stat small {color:var(--muted)}
+.toolbar {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:35px 0 20px;
+}
+.search {
+  flex:1;
+  min-width:220px;
+  padding:15px 18px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--surface);
+  color:var(--text);
+  outline:none;
+}
+.search:focus {border-color:var(--accent)}
+select {
+  padding:14px;
+  border-radius:13px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  cursor:pointer;
+}
+.alphabet {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:20px 0 30px;
+}
+.letter {
+  width:38px;height:38px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--text);
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+.letter:hover,.letter.active {
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+.table-wrap {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:auto;
+  box-shadow:var(--shadow);
+}
+table {border-collapse:collapse;width:100%;min-width:1500px}
+th {
+  background:var(--soft);
+  color:var(--accent);
+  text-align:left;
+  padding:17px 15px;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  white-space:nowrap;
+}
+td {
+  padding:16px 15px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  white-space:nowrap;
+}
+tr:last-child td {border:0}
+tbody tr:hover {background:var(--soft)}
+td:first-child {
+  font-size:17px;
+  font-weight:900;
+  color:var(--accent);
+}
+.copy {
+  border:0;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  text-align:left;
+  padding:0;
+}
+.copy:hover {color:var(--accent)}
+.empty {color:var(--muted);font-style:italic}
+.result {
+  margin:15px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+footer {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+  font-size:12px;
+}
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  opacity:0;
+  background:var(--text);
+  color:var(--bg);
+  padding:13px 20px;
+  border-radius:12px;
+  transition:.25s;
+  pointer-events:none;
+  font-size:13px;
+  font-weight:600;
+}
+.toast.show {opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px) {
+  header {padding:0 5%;height:65px}
+  .logo {font-size:18px}
+  main {padding:45px 4%}
+  h1 {letter-spacing:-2px}
+  .stat {min-width:100px;padding:13px}
+  .btn {padding:10px 12px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">Stadt<span>Land</span>Fluss.</div>
+  <div class="actions">
+    <button class="btn" onclick="toggleTheme()" id="themeBtn">☾ Dark Mode</button>
+    <button class="btn primary" onclick="randomLetter()">🎲 Zufall</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">DIE GROSSE ANTWORTENSAMMLUNG</div>
+    <h1>Nie wieder<br><span>ratlos spielen.</span></h1>
+    <p>Deine Sammlung für Stadt, Land, Fluss und 14 weitere Kategorien.<br>
+    Alle Buchstaben. Jede Menge Ideen.</p>
+
+    <div class="stats">
+      <div class="stat"><strong>26</strong><small>Buchstaben</small></div>
+      <div class="stat"><strong>15</strong><small>Kategorien</small></div>
+      <div class="stat"><strong>390</strong><small>Antwortfelder</small></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input class="search" id="search" placeholder="⌕  Buchstaben oder Antworten suchen..." oninput="render()">
+    <select id="category" onchange="render()">
+      <option value="">Alle Kategorien</option>
+    </select>
+    <button class="btn" onclick="resetFilters()">Zurücksetzen</button>
+  </div>
+
+  <div class="alphabet" id="alphabet"></div>
+  <div class="result" id="result"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  StadtLandFluss. · Deine Antwortensammlung · Mit ♥ erstellt
+</footer>
+
+<div class="toast" id="toast">Kopiert!</div>
+
+<script>
+const categories = [
+"Stadt","Land","Fluss","Name","Tier","Beruf","Pflanze",
+"Essen","Getränk","Automarke","Promi","Farbe","Sportart",
+"Film / Serie","Gegenstand"
+];
+
+// Ein Eintrag je Buchstabe und Kategorie.
+// Ein Gedankenstrich bedeutet: keine passende Antwort vorhanden.
+const raw = `
+Amsterdam|Argentinien|Amazonas|Anna|Affe|Arzt|Ahorn|Apfel|Apfelsaft|Audi|Adele|Azurblau|Angeln|Avatar|Anker
+Berlin|Brasilien|Brahmaputra|Ben|Bär|Bäcker|Birke|Brot|Bananensaft|BMW|Beyoncé|Blau|Basketball|Batman|Ball
+Chemnitz|Chile|Colorado|Clara|Chamäleon|Chemiker|Chrysantheme|Curry|Cola|Citroën|Cristiano Ronaldo|Cyan|Cricket|Cars|Computer
+Dresden|Dänemark|Donau|David|Delfin|Dachdecker|Dahlie|Döner|Dr Pepper|Dodge|Dwayne Johnson|Dunkelblau|Dart|Die Simpsons|Dose
+Essen|Estland|Elbe|Emma|Elefant|Elektriker|Eiche|Eis|Eistee|Eicher|Ed Sheeran|Elfenbein|Eishockey|Encanto|Eimer
+Frankfurt|Frankreich|Fulda|Felix|Fuchs|Feuerwehrmann|Farn|Fisch|Fanta|Ford|Florian Silbereisen|Flieder|Fußball|Frozen|Fahrrad
+Glasgow|Griechenland|Ganges|Greta|Giraffe|Gärtner|Geranie|Gulasch|Ginger Ale|Genesis|Günther Jauch|Grün|Golf|Game of Thrones|Gabel
+Hamburg|Honduras|Hudson|Hannah|Hund|Handwerker|Hasel|Hamburger|Himbeersaft|Honda|Harry Styles|Hellblau|Handball|Harry Potter|Hammer
+Innsbruck|Indien|Inn|Ida|Igel|Informatiker|Iris|Ingwer|Ingwertee|Infiniti|Idris Elba|Indigo|Inlineskaten|Ice Age|Iglu
+Jerusalem|Japan|Jordan|Jonas|Jaguar|Journalist|Jasmin|Joghurt|Johannisbeersaft|Jaguar|Justin Bieber|Jadegrün|Judo|Jurassic Park|Jacke
+Köln|Kanada|Kongo|Karl|Katze|Koch|Kaktus|Kartoffel|Kakao|Kia|Kim Kardashian|Karminrot|Karate|Kung Fu Panda|Koffer
+London|Luxemburg|Loire|Lisa|Löwe|Lehrer|Lavendel|Lasagne|Limonade|Lamborghini|Lionel Messi|Lila|Leichtathletik|Loki|Lampe
+München|Mexiko|Main|Mia|Maus|Mechaniker|Margerite|Müsli|Milch|Mercedes|Mark Forster|Magenta|Motorsport|Minecraft|Messer
+Nürnberg|Norwegen|Nil|Noah|Nashorn|Notar|Nelke|Nudeln|Nektar|Nissan|Neymar|Navyblau|Nordic Walking|Naruto|Nadel
+Oslo|Oman|Oder|Olivia|Otter|Optiker|Orchidee|Omelett|Orangensaft|Opel|Olivia Rodrigo|Ocker|Orientierungslauf|One Piece|Ordner
+Paris|Portugal|Po|Paul|Panda|Polizist|Palme|Pizza|Pepsi|Porsche|Pamela Anderson|Pink|Polo|Pokémon|Pinsel
+Quito|Katar|Queich|Quentin|Qualle|Qualitätsprüfer|Quendel|Quiche|Quellwasser|Qoros|Quentin Tarantino|Quarzgrau|Quadball|Queen's Gambit|Quirl
+Rom|Rumänien|Rhein|Robin|Reh|Richter|Rose|Reis|Rhabarbersaft|Renault|Rihanna|Rot|Rudern|Ratatouille|Rucksack
+Stuttgart|Schweden|Seine|Sophie|Schlange|Schreiner|Sonnenblume|Schnitzel|Sprite|Škoda|Shakira|Schwarz|Schwimmen|Stranger Things|Schere
+Tokio|Thailand|Themse|Tom|Tiger|Tischler|Tulpe|Torte|Tee|Toyota|Taylor Swift|Türkis|Tennis|Titanic|Tisch
+Ulm|Ungarn|Ural|Uwe|Uhu|Uhrmacher|Ulme|Ungarisches Gulasch|Uludağ|UAZ|Usain Bolt|Ultramarin|Unterwasserrugby|Unsere Erde|Uhr
+Venedig|Venezuela|Vils|Vanessa|Vogel|Verkäufer|Veilchen|Vanilleeis|Vittel|Volvo|Vin Diesel|Violett|Volleyball|Vikings|Vase
+Wien|Weißrussland|Weser|Willi|Wolf|Wissenschaftler|Weide|Waffeln|Wasser|Volkswagen|Will Smith|Weiß|Windsurfen|Wednesday|Wasserflasche
+Xanten|—|Xingu|Xaver|Xerus|Xylophonbauer|Xeranthemum|Xiaolongbao|Xocolatl|XPeng|Xavier Naidoo|Xanadugrün|Xare|X-Men|Xylophon
+Yokohama|Jemen|Yukon|Yara|Yak|Yogalehrer|Yucca|Yakitori|Yerba Mate|Yamaha|Yoko Ono|Yale-Blau|Yachtrennen|Yellowstone|Yacht
+Zürich|Zypern|Sambesi|Zoe|Zebra|Zahnarzt|Zypresse|Zitronenkuchen|Zitronenlimonade|Zastava|Zendaya|Zinnoberrot|Zehnkampf|Zoomania|Zange
+`.trim();
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const data = raw.split("\n").map((line,i) => ({
+  letter:letters[i],
+  values:line.split("|")
+}));
+
+let selectedLetter = "";
+
+const head = document.getElementById("head");
+head.innerHTML = "<th>Buchstabe</th>" +
+  categories.map(c=>`<th>${c}</th>`).join("");
+
+const categorySelect = document.getElementById("category");
+categories.forEach((c,i)=>{
+  categorySelect.innerHTML += `<option value="${i}">${c}</option>`;
+});
+
+function buildAlphabet(){
+  document.getElementById("alphabet").innerHTML =
+    letters.map(l=>`
+      <button class="letter ${selectedLetter===l?'active':''}"
+      onclick="selectLetter('${l}')">${l}</button>
+    `).join("");
+}
+
+function selectLetter(letter){
+  selectedLetter = selectedLetter===letter ? "" : letter;
+  buildAlphabet();
+  render();
+}
+
+function render(){
+  const query = document.getElementById("search").value.toLowerCase();
+  const cat = document.getElementById("category").value;
+
+  let filtered = data.filter(row=>{
+    if(selectedLetter && row.letter!==selectedLetter) return false;
+
+    const matches = row.letter.toLowerCase().includes(query) ||
+      row.values.some(v=>v.toLowerCase().includes(query));
+
+    if(!matches) return false;
+
+    if(cat!=="" && !row.values[Number(cat)].toLowerCase().includes(query))
+      return false;
+
+    return true;
+  });
+
+  document.getElementById("result").textContent =
+    `${filtered.length} von 26 Buchstaben angezeigt`;
+
+  document.getElementById("body").innerHTML = filtered.map(row=>`
+    <tr>
+      <td>${row.letter}</td>
+      ${row.values.map(v=>`
+        <td>
+          ${v==="—"
+            ? '<span class="empty">Keine Antwort</span>'
+            : `<button class="copy" onclick="copyText('${escapeValue(v)}')">${v}</button>`
+          }
+        </td>
+      `).join("")}
+    </tr>
+  `).join("");
+}
+
+function escapeValue(value){
+  return value.replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/"/g,"&quot;");
+}
+
+async function copyText(value){
+  try{
+    await navigator.clipboard.writeText(value);
+    showToast("„"+value+"“ kopiert!");
+  }catch(e){
+    showToast("Kopieren nicht möglich");
+  }
+}
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),1800);
+}
+
+function randomLetter(){
+  const letter = letters[Math.floor(Math.random()*letters.length)];
+  selectedLetter = letter;
+  document.getElementById("search").value = "";
+  document.getElementById("category").value = "";
+  buildAlphabet();
+  render();
+  showToast("Dein Buchstabe: "+letter);
+}
+
+function resetFilters(){
+  selectedLetter = "";
+  document.getElementById("search").value = "";
+  document.getElementById("category").value = "";
+  buildAlphabet();
+  render();
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  const dark = document.body.classList.contains("dark");
+  document.getElementById("themeBtn").textContent =
+    dark ? "☀ Light Mode" : "☾ Dark Mode";
+  localStorage.setItem("slf-theme",dark?"dark":"light");
+}
+
+if(localStorage.getItem("slf-theme")==="dark"){
+  document.body.classList.add("dark");
+  document.getElementById("themeBtn").textContent="☀ Light Mode";
+}
+
+buildAlphabet();
+render();
+</script>
+</body>
+</html>
