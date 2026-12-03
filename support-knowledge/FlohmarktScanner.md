@@ -2,154 +2,208 @@
 <!-- source-path: FlohmarktScanner -->
 <!-- source-files: ["FlohmarktScanner/index.html"] -->
 
-# Support-Dokumentation – FlohmarktScanner
+# FlohmarktScanner – Support-Dokumentation
 
 **Website:** FlohmarktScanner
-**Vermuteter Zweck:** Eine Website zum Auffinden von Flohmarkt-Stellen bzw. Second-Hand-Angeboten. Der konkrete Funktionsumfang des Angebots ist im vorliegenden Quellcode **nicht eindeutig erkennbar** – der einzige vorliegende Quellcodeausschnitt zeigt ausschließlich die eingebettete Kundensupport-Chat-Komponente.
+**Vermuteter Zweck:** Der Name „FlohmarktScanner" und der Repository-Pfad lassen vermuten, dass es sich um eine Website handelt, die Angebote aus Online-Flohmärkten (z. B. Kleinanzeigen, eBay, Facebook Marketplace) automatisiert erfasst, filtert und darstellt. **Diese Vermutung konnte im vorliegenden Quellcode-Auszug nicht bestätigt werden** – siehe Hinweis unten.
 **Quellcode-Pfad:** `FlohmarktScanner/index.html`
-**Datum der Erstellung:** aktueller Dokumentationslauf (genaues Datum nicht Teil des Quellcodes)
-
-> **Wichtiger Hinweis vorab:** Der bereitgestellte Quellcode ist ausdrücklich als „gekürzt“ gekennzeichnet. Die folgenden Beschreibungen stützen sich ausschließlich auf den tatsächlich sichtbaren Code. Alle Aussagen, die über den Chat-Widget hinausgehen, sind als Vermutung gekennzeichnet.
-
----
-
-## 1. Bestätigte Inhalte vs. Vermutungen
-
-### 1.1 Bestätigt durch den Quellcode
-
-- Eine fest positionierte, runde Schaltfläche mit einem **Chat-Symbol (💬)** unten rechts auf der Seite.
-- Ein aufklappbares Chat-Fenster mit der Kopfzeile **„lamacHub Kundenservice“** und dem Untertitel **„KI-gestützter Support“**.
-- Ein Chat-Verlauf mit Begrüßungsnachricht: **„Hallo! Wie kann ich dir weiterhelfen?“**
-- Ein Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“** (maximal 1800 Zeichen) sowie eine Schaltfläche zum **Absenden** (Papierflügel-Symbol).
-- Eine Schaltfläche **„✗“** zum Schließen des Fensters.
-- Anbindung an einen externen KI-Dienst über eine hinterlegte Worker-Adresse (die Adresse selbst wird hier aus Sicherheitsgründen nicht wiedergegeben).
-- Markdown-Ausgabe der Antworten mit Überschriften, Listen, Tabellen, Codeblöcken, Links, Fett/Kursiv/Durchgestrichen.
-- Automatisches Scrollen zum neuesten Eintrag, Tipp-Animation während die Antwort erstellt wird.
-
-### 1.2 Vermutungen (nicht im Quellcode bestätigt)
-
-- dass die Seite selbst eine Flohmarkt-Suche, Filter, Trefferlisten oder Karten darstellt;
-- dass eine Anmeldung, ein Benutzerkonto oder ein Bezahlvorgang existiert;
-- dass der Chat-Backend-Dienst konkrete Fachinformationen zum Flohmarkt-Scanning bereithält (der Code enthält keine Fachlogik, nur die Weiterleitung an ein KI-Modell).
+**Datum der Erstellung:** 24.06.2025
+**Analyzedatei:** `FlohmarktScanner/index.html` (Auszug, Datei ist laut Hinweis gekürzt)
 
 ---
 
-## 2. Aufbau der Seite
+## 1. Wichtiger Hinweis zur Quellcode-Lage
 
-### 2.1 Kopf-/Meta-Bereich
-Der Quellcode setzt:
+Der bereitgestellte Auszug aus `index.html` besteht **ausschließlich aus dem lamacHub-Kundensupport-Chat**, der über einen eingebetteten HTML-/CSS-/JavaScript-Block in die Seite eingefügt wird. Der eigentliche Seiteninhalt der Website FlohmarktScanner (Navigation, Inhaltsbereiche, Filter, Suchlogik, Login-Bereich, Angebotslisten, Datenhaltung) ist im Auszug **nicht enthalten** und wurde deshalb nicht analysiert.
 
-- `lang="de"` – die Seite ist als deutschsprachig ausgezeichnet.
-- `meta charset="UTF-8"` und `meta name="viewport" content="width=device-width, initial-scale=1.0"` – die Seite ist für mobile Geräte optimiert.
-- Ein leerer `<style>`-Block im `<head>`.
+Diese Dokumentation beschreibt daher:
 
-### 2.2 Körperinhalt
-Im `<body>` folgt unmittelbar der Support-Chat. **Der eigentliche Seiteninhalt der FlohmarktScanner-Seite ist im Ausschnitt nicht enthalten.**
+- **bestätigt** – Funktionen, die im Quellcode nachweislich vorhanden sind (der Support-Chat),
+- **nicht eindeutig erkennbar** – alles, was den eigentlichen Flohmarkt-Scanner betrifft.
 
-> **Auffälligkeit im Quellcode (technischer Hinweis):** Direkt vor dem `<div id="lamac-ai">` steht ein Block, der wie eingebetteter **RTF-Text** aussieht (u. a. `{\rtf1\ansi\ansicpg1252...}` mit Papierformat-Angaben). Diese Daten sind im Browser kein gültiges HTML. Sie werden vom Browser vermutlich als Text bzw. als nicht ausführlicher Inhalt behandelt und können deshalb sichtbaren Text im Seitenbereich erzeugen. Ob dies beabsichtigt ist oder ein Übertragungsfehler beim Einfügen des Codes, ist im Quellcode nicht eindeutig erkennbar. Empfehlung: diesen Block entfernen bzw. den Inhalt sauber als HTML einfügen.
+Es wurden keine Menüs, Schaltflächen, Preise, Konten oder Abläufe erfunden.
 
 ---
 
-## 3. Der Kundensupport-Chat (Hauptbestandteil)
+## 2. Zweck und Voraussetzungen
 
-### 3.1 Position und Verhalten der Chat-Schaltfläche
-- Die Schaltfläche ist **fest** am rechten unteren Bildschirmrand positioniert (`position: fixed`), 60 × 60 Pixel, grün (#007e62), rund, mit Schatten.
-- Bei Hover wird sie leicht vergrößert (`transform: scale(1.06)`).
-- Auf Bildschirmen bis 480 Pixel Breite rückt sie auf 16 Pixel Abstand heran.
-- Bei aktivierten Systemeinstellungen „Bewegung reduzieren“ wird die Übergangsanimation abgeschaltet.
+### 2.1 Bestätigt: Kundensupport-Chat
 
-### 3.2 Das Chat-Fenster
-- Es öffnet sich über der Schaltfläche, mit 96 Pixel Abstand zum unteren Rand (mobil: 86 Pixel).
-- Breite: maximal 390 Pixel, bzw. auf Mobilgeräten `100vw - 16px`.
-- Höhe: maximal 570 Pixel, bzw. `100dvh - 125px` (mobil bis 620 Pixel), mindestens 300 Pixel.
-- Der Hintergrund ist ein helles Beige, der Header ist dunkelgrün.
-- Beim Öffnen läuft eine kurze Einblend-Animation (0,22 s).
+Die Website enthält einen fest positionierten Support-Chat mit der Bezeichnung **„lamacHub Kundenservice"** und dem Untertitel **„KI-gestützter Support"**. Er dient dazu, Fragen zu beantworten, die über einen externen KI-Dienst verarbeitet werden.
 
-### 3.3 Bedienung Schritt für Schritt
+### 2.2 Voraussetzungen (bestätigt)
 
-1. **Chat öffnen:** Klicken Sie auf die grüne, runde Schaltfläche unten rechts (Symbol 💬).
-2. **Begrüßung lesen:** Im Verlauf steht „Hallo! Wie kann ich dir weiterhelfen?“.
-3. **Frage eingeben:** Tippen Sie in das Feld mit dem Platzhalter „Nachricht schreiben …“. Das Feld akzeptiert maximal **1800 Zeichen**; `autocomplete="off"` verhindert, dass der Browser Ihren Text als Formularwert vorschlägt.
-4. **Senden:** Klicken Sie auf die runde grüne Schaltfläche rechts neben dem Eingabefeld (Symbol ➤) oder drücken Sie **Enter**, um das Formular abzusenden. Leere Eingaben werden nicht gesendet (Feld ist als `required` markiert).
-5. **Warten:** Während der Bearbeitung erscheint eine Tipp-Anzeige mit drei animierten Punkten und der Status-Beschriftung „Kundenservice antwortet“.
-6. **Antwort lesen:** Die Antwort erscheint als formatierter Textblock; der Verlauf scrollt automatisch ans Ende.
-7. **Weiterfragen:** Der Verlauf bleibt geöffnet, Sie können weitere Nachrichten senden. Die bisherigen Fragen werden zur Fortsetzung des Gesprächs an den Dienst übermittelt.
-8. **Schließen:** Klicken Sie oben rechts auf **„✗“**. Der Verlauf bleibt in der Seite bestehen und ist beim nächsten Öffnen wieder sichtbar.
+1. Ein moderner Browser mit JavaScript-Aktivierung.
+2. Für die Chat-Antworten: eine erreichbare Netzwerkverbindung, da Anfragen an einen externen Dienst gesendet werden.
+3. Für die Chat-Darstellung: die Fähigkeit des Browsers, moderne CSS-Funktionen wie `100dvh` zu unterstützen (ältere Browser können die Fensterhöhe etwas abweichend darstellen).
 
-### 3.4 Sichtbare Bereiche des Chat-Fensters
+### 2.3 Nicht eindeutig erkennbar
 
-| Bereich | Sichtbare Beschriftung | Funktion |
+- Ob FlohmarktScanner eine Anmeldung, ein Benutzerkonto oder eine Speicherung von Suchergebnissen erfordert.
+- Welche Flohmärkte bzw. Datenquellen abgefragt werden.
+- Ob ein JavaScript-Backend, eine Datenbank oder eine Schnittstelle zum Flohmarkt-Scanner eingesetzt wird.
+
+---
+
+## 3. Sichtbare Bereiche der Website
+
+### 3.1 Support-Chat – Einstiegsschaltfläche
+
+Unten rechts auf der Seite befindet sich ein runder, grüner Knopf mit dem Zeichen **💬** und der Beschriftung „Kundensupport öffnen" (Screenreader-Text). Er ist 60 × 60 Pixel groß und überlagert den Seiteninhalt (sehr hoher Stapelwert). Beim Überfahren mit der Maus wird er leicht vergrößert und dunkler dargestellt.
+
+### 3.2 Chat-Fenster
+
+Beim Öffnen erscheint ein Fenster mit:
+
+- **Kopfzeile (dunkelgrün):** „lamacHub Kundenservice", darunter klein „KI-gestützter Support"; rechts oben ein Schließen-Knopf mit **✕** („Chat schließen").
+- **Nachrichtenbereich:** scrollbar, mit der Begrüßung „Hallo! Wie kann ich dir weiterhelfen?".
+- **Eingabezeile:** ein rundes Textfeld mit dem Platzhalter „Nachricht schreiben ✍" und einem runden grünen Senden-Knopf mit **➤** („Nachricht senden").
+
+### 3.3 Nicht eindeutig erkennbar
+
+Der übrige sichtbare Bereich der Seite FlohmarktScanner (Kopfzeile, Inhaltsbereich, etwaige Filter- oder Ergebnislisten) ist im Auszug nicht vorhanden und wird hier bewusst nicht beschrieben.
+
+---
+
+## 4. Bedienung Schritt für Schritt
+
+### 4.1 Chat öffnen
+
+1. Die Website in einem Browser öffnen.
+2. Unten rechts auf die grüne **💬-Schaltfläche** klicken.
+3. Das Chat-Fenster öffnet sich; die Begrüßung „Hallo! Wie kann ich dir weiterhelfen?" erscheint.
+
+### 4.2 Frage stellen
+
+1. Klick in das Eingabefeld „Nachricht schreiben ✍".
+2. Frage oder Nachricht eingeben (maximal **1800 Zeichen**).
+3. Mit dem Knopf **➤** oder der Taste **Enter** absenden. *Hinweis: Im Auszug ist nur das Absenden über den Knopf eindeutig belegt; das Verhalten der Enter-Taste ist aus dem gekürzten Teil nicht zu ersehen.*
+4. Während der Verarbeitung erscheint eine animierte Tipp-Anzeige (drei pulsierende Punkte) mit der Status-Beschriftung „Kundenservice antwortet".
+5. Die Antwort erscheint als eigene Sprechblase; der Verlauf scrollt automatisch ans Ende.
+
+### 4.3 Chat schließen
+
+1. Klick auf **✕** oben rechts im Chat-Fenster.
+2. Das Fenster verschwindet; die **💬-Schaltfläche** bleibt sichtbar und öffnet den Chat erneut.
+
+### 4.4 Antworttext lesen
+
+Antworten werden als Markdown formatiert dargestellt, d. h. unter anderem:
+
+- Überschriften der Ebenen 1–4
+- Fett (`**…**`), kursiv (`*…*`), durchgestrichen (`~~…~~`)
+- Aufzählungen und Nummerierungen
+- Codeblöcke (``` … ```) und Inline-Code (`…`)
+- Tabellen
+- Zitate (`> …`)
+- Links und alleinstehende URLs (werden als klickbarer Link in einem neuen Tab geöffnet)
+- Trennlinien (`---`)
+
+**Sicherheitshinweis:** Antworten können Links enthalten. Öffnen Sie diese nur, wenn Sie dem Ziel vertrauen; unbekannte oder unerwartete Links sind nicht automatisch ein Hinweis auf einen Fehler.
+
+---
+
+## 5. Eingaben und Ausgaben
+
+### 5.1 Eingaben
+
+| Element | Bezeichnung | Eigenschaften |
 |---|---|---|
-| Kopfbereich | „lamacHub Kundenservice“, „KI-gestützter Support“ | Information über den Support-Kanal |
-| Schließen-Schaltfläche | „✗“ | Blendet das Fenster aus |
-| Nachrichtenbereich | „Hallo! Wie kann ich dir weiterhelfen?“ | Chat-Verlauf, automatisch scrollend |
-| Eingabebereich | Platzhalter „Nachricht schreiben …“ | Texteingabe, max. 1800 Zeichen |
-| Senden-Schaltfläche | „➤“ (Papierflügel) | Nachricht absenden |
+| Textfeld | „Nachricht schreiben ✍" | Platzhalter, `maxlength="1800"`, `required`, `autocomplete="off"`, „Deine Nachricht" als Screenreader-Text |
+| Senden-Knopf | „Nachricht senden" | aktiviert sich erst bei Inhalt; während der Anfrage deaktiviert (visuell abgedunkelt) |
+| Öffnen-Knopf | „Kundensupport öffnen" | 🔘 |
+| Schließen-Knopf | „Chat schließen" | ✕ |
+
+### 5.2 Ausgaben
+
+- **Eigene Nachrichten** erscheinen rechts in grüner Sprechblase, wörtlich als Text (keine Formatierung).
+- **Antworten des Supports** erscheinen links in weißer Sprechblase, formatiert als Markdown.
+- **Tipp-Anzeige** während der Wartezeit.
+
+### 5.3 Verhalten bei Fehlern – bestätigt vs. vermutet
+
+- **Bestätigt:** Ist das Eingabefeld leer, wird die Nachricht nicht versendet (der Knopf ist deaktiviert; zusätzlich ist das Feld als Pflichtfeld markiert).
+- **Bestätigt:** Während einer laufenden Anfrage ist der Senden-Knopf deaktiviert, sodass keine doppelten Anfragen entstehen.
+- **Vermutung:** Bei einem Netzwerk- oder Serverfehler erscheint vermutlich eine Fehlermeldung als Support-Bubble. Im gekürzten Auszug ist die Fehlerbehandlung **nicht eindeutig erkennbar**.
 
 ---
 
-## 4. Ausgabeformatierung der Antworten
+## 6. Typische Probleme und Fehlerbehebung
 
-Die Antworten werden als Markdown interpretiert und in kontrollierte HTML-Elemente umgewandelt. Unterstützt werden:
-
-- **Überschriften** `#` bis `####` (Ebenen 1–4)
-- **Fett** `**Text**` oder `__Text__`
-- **Fett-kursiv** `***Text***` oder `___Text___`
-- *Kursiv* `*Text*` oder `_Text_`
-- **Durchgestrichen** `~~Text~~`
-- **Listen** mit `-` oder `1.`
-- **Codeblöcke** ``` ```…``` ``` sowie Inline-Code `` `Code` ``
-- **Tabellen** mit Kopfzeile und Trennzeile `|---|`
-- **Zitate** `> Text`
-- **Trennlinien** `---`
-- **Links** `[Text](https://…)` sowie nackte http(s)-URLs
-- **Zeilenumbrüche** innerhalb eines Absatzes
-
-Sicherheitsregeln im Code (beleegt):
-- Antworttexte werden vor der Interpretation escaped, sodass eingebettetes HTML nicht ausgeführt wird.
-- Links werden nur für `http:` und `https:` erzeugt; andere Protokolle (z. B. `javascript:`) werden verworfen.
-- Linkziele öffnen in einem neuen Tab mit `rel="noopener noreferrer"`.
+| Symptom | Mögliche Ursache | Abhilfe |
+|---|---|---|
+| Der **💬**-Knopf ist nicht sichtbar | Der Einbettungsblock wurde nicht geladen oder die Seite ist noch nicht fertig gerendert | Seite neu laden (F5); falls dauerhaft, Meldung an den Seitenbetreiber – die Einbettung erfolgt serverseitig durch den bereitgestellten Block |
+| Der Chat öffnet sich nicht | JavaScript ist deaktiviert oder ein Inhaltsfilter blockiert den Block | JavaScript aktivieren; Werbe-/Tracking-Blocker für die Seite testweise deaktivieren und neu laden |
+| Der Senden-Knopf ist grau | Eingabefeld ist leer oder es läuft bereits eine Anfrage | Text eingeben bzw. warten, bis die Tipp-Anzeige verschwindet |
+| Der Chat öffnet sich auf dem Smartphone zu klein | Darstellung wird über `100dvh` berechnet | Seite ggf. neu laden oder in den Vollbild wechseln; ältere Browser können die Höhe abweichend berechnen |
+| Keine Antwort kommt | Keine Netzwerkverbindung oder der externe KI-Dienst ist nicht erreichbar | Internetverbindung prüfen; später erneut versuchen; bei dauerhaftem Problem den Seitenbetreiber kontaktieren |
+| Antwort enthält unleserliche Formatierung | Die Antwort verwendet Markdown-Syntax in einer Form, die der Renderer nicht abbildet | Inhalt als Klartext lesen oder Support auf andere Frageformulierung bitten |
+| Nachricht wird nicht abgeschickt | Das Eingabefeld hat die maximale Länge erreicht | Kürzen (max. 1800 Zeichen) |
 
 ---
 
-## 5. Typische Probleme und Fehlerbehebung
+## 7. Datenschutz- und Berechtigungshinweise
 
-### 5.1 Die Chat-Schaltfläche ist nicht sichtbar
-**Mögliche Ursache (im Quellcode nicht eindeutig erkennbar):** Der Chat-Block wurde nicht vollständig eingebunden, oder die Seite enthält darüber eine Ebene mit höherem Stapelindex.
-**Abhilfe:**
-1. Prüfen Sie, ob der Block `<div id="lamac-ai">` mit der Schaltfläche `#lamac-ai-open` im Seitenquelltext vorhanden ist.
-2. Scrollen Sie ans Ende der Seite – die Schaltfläche ist fest positioniert und sollte unabhängig davon sichtbar sein.
-3. Laden Sie die Seite neu; eine doppelte Initialisierung wird übrigens automatisch verhindert (`data-initialized`), das Skript startet also nicht zweimal.
+### 7.1 Bestätigt
 
-### 5.2 Der Chat öffnet sich nicht
-- Klicken Sie direkt auf die **grüne runde Fläche** (nicht auf den umgebenden Seitenhintergrund).
-- Prüfen Sie, ob JavaScript im Browser blockiert wird (z. B. durch Erweiterung oder strenge Datenschutz-Einstellungen). Die gesamte Chat-Logik liegt in einem Inline-Skript.
+- **Übertragung an einen externen Dienst:** Der Chat sendet die eingegebene Nachricht sowie den bisherigen Gesprächsverlauf an eine hinterlegte externe Endpunkt-Adresse (Worker). *Die konkrete Adresse wird hier aus Sicherheitsgründen nicht wiedergegeben.* Die Nachricht verlässt damit die Website.
+- **Keine Speicherung im Quellcode erkennbar:** Es gibt keine Cookies, kein `localStorage`, kein `sessionStorage` und keinen Analytics-/Tracking-Code in der eingebetteten Komponente. Der Gesprächsverlauf lebt nur im Arbeitsspeicher der Seite und ist nach einem Neuladen verloren.
+- **Keine Anmeldung:** Die Chat-Komponente erfordert weder Login noch Berechtigungsprüfung.
+- **HTML-Sicherheit:** Antworten werden vor der Darstellung escaped; eingebettetes HTML wird nicht ungeprüft übernommen. Links sind auf HTTP/HTTPS beschränkt und öffnen mit `rel="noopener noreferrer"`.
 
-### 5.3 Es erscheint keine Antwort
-- Der Dienst wird über eine externe Adresse angesprochen. Bei fehlender Netzwerkverbindung, blockiertem Drittanbieter-Zugriff oder Serverstörung bleibt die Tipp-Anzeige stehen oder es erscheint gar keine Antwort.
-- **Abhilfe:** Internetverbindung prüfen, andere Netzwerke testen, den Dienst-Status des Betreibers erfragen, Browser-Cache leeren. Eine eigene Fehlermeldung mit Fehlertext ist im Quellcode **nicht vorhanden**; technische Details werden dem Besucher nicht angezeigt.
+### 7.2 Nicht eindeutig erkennbar
 
-### 5.4 Die Senden-Schaltfläche reagiert nicht
-- Prüfen Sie, ob das Eingabefeld leer ist – leere Nachrichten werden blockiert.
-- Prüfen Sie, ob die 1800-Zeichen-Grenze überschritten wurde (der Text wird dann abgeschnitten, der Versand ist aber weiterhin möglich).
-- Während einer laufenden Antwort ist die Senden-Schaltfläche deaktiviert (dunklere Darstellung, Cursor „nicht erlaubt“). Warten Sie das Ende der Tipp-Anzeige ab.
+- Ob und wie die Website FlohmarktScanner selbst Daten verarbeitet, speichert oder an Dritte weiterreicht.
+- Welche Datenverarbeitungsrichtlinie und welche Server-Standorte gelten.
 
-### 5.5 Die Antwort sieht „verschoben“ aus
-- Der Codeblock- und Tabellenbereich kann horizontal scrollen; bei breiten Tabellen ist die Ansicht auf Mobilgeräten eingeschränkt.
-- Der Verlaufsbereich scrollt nur bei langen Antworten; kürzere Antworten erscheinen direkt am unteren Rand.
+### 7.3 Empfehlung für Besucher
 
-### 5.6 Seiteninhalt wirkt unaufgeräumt
-- Siehe Abschnitt 2.2: Der RTF-Block im Seitenkörper sollte entfernt werden.
+Geben Sie im Support-Chat **keine** personenbezogenen Daten, Passwörter, Zahlungs- oder Zugangsdaten ein. Der Chat ist für allgemeine Fragen gedacht.
 
 ---
 
-## 6. Datenschutz- und Berechtigungshinweise
+## 8. FAQ
 
-- **Keine Anmeldung:** Im Quellcode ist kein Login, keine Registrierung und keine Rechteprüfung vorhanden. Der Chat ist für alle Besucher der Seite erreichbar.
-- **Datenabfluss:** Nachrichten werden zur Beantwortung an einen externen KI-Dienst übertragen. Dabei wird der bisherige Gesprächsverlauf mitgeschickt, damit der Kontext erhalten bleibt.
-- **Vermeiden Sie sensible Daten:** Geben Sie keine Passwörter, Zahlungsdaten, Ausweisnummern oder personenbezogenen Daten Dritter ein.
-- **Drittanbieter-Transfer:** Die Verarbeitung findet außerhalb Ihrer Website statt. Über Aufbewahrungsfristen, Standort der Verarbeitung und eingesetzte Modelle ist im Quellcode **keine Angabe** erkennbar. Fragen Sie diese Angaben beim Betreiber an.
-- **Protokollierung:** Ob und wie lange Gespräche serverseitig gespeichert werden, ist im vorliegenden Quellcode **nicht eindeutig erkennbar**.
-- **Konfiguration:** Der Dienst wird über eine hinterlegte Endpunkt-Adresse angesprochen. Konfigurationswerte werden in dieser Dokumentation bewusst nicht wiedergegeben.
-- **Externe Links:** Antworten können Links zu fremden Seiten enthalten; diese öffnen in einem neuen Tab. Bitte prüfen Sie Inhalt und Absender, bevor Sie Daten an Drittanbieter weitergeben.
-- **Bar
+**1. Was ist FlohmarktScanner?**
+Im Quellcode-Auszug ist nur der Support-Chat enthalten. Der eigentliche Zweck der Website ist aus dem Name „FlohmarktScanner" nur zu vermuten; weitere Funktionen sind **im Quellcode nicht eindeutig erkennbar**.
+
+**2. Gibt es auf der Seite eine Anmeldung oder ein Benutzerkonto?**
+**Im Quellcode nicht eindeutig erkennbar.** Der eingebettete Support-Chat selbst benötigt kein Konto.
+
+**3. Wie lange darf eine Nachricht sein?**
+Maximal 1800 Zeichen (`maxlength="1800"`). Längere Eingaben werden beim Tippen abgeschnitten.
+
+**4. Was passiert, wenn ich das Fenster schließe?**
+Der Chat wird ausgeblendet; die Verlauf wird beim erneuten Öffnen innerhalb derselben Seiten Sitzung weiterhin angezeigt, da er im Arbeitsspeicher liegt. Nach einem vollständigen Neuladen der Seite ist er nicht mehr vorhanden.
+
+**5. Werden meine Nachrichten gespeichert?**
+Die Chat-Komponente speichert nichts lokal. Die Nachricht wird jedoch zur Beantwortung an einen externen KI-Dienst übertragen. Details zur Verarbeitung dort sind **im Quellcode nicht eindeutig erkennbar**.
+
+**6. Kann ich im Chat Links und Code verwenden?**
+Ja. Antworten können formatierte Textblöcke, Tabellen und Links enthalten. Sie sollten Links nur öffnen, wenn Sie dem Ziel vertrauen.
+
+**7. Der Chat reagiert nicht – was nun?**
+Prüfen Sie in dieser Reihenfolge: JavaScript aktiv? Seite neu laden? Netzwerkverbindung vorhanden? Ad-/Tracking-Blocker testweise deaktivieren? Bleibt es dabei, wenden Sie sich an den Seitenbetreiber.
+
+**8. Ist die Oberfläche auch für Mobilgeräte geeignet?**
+Ja. Für schmale Bildschirme (bis 480 px) sind eigene Größen- und Abstandsregeln hinterlegt; das Chat-Fenster nimmt dann fast die volle Breite und Höhe ein.
+
+**9. Kann ich den Chat mehrfach einbinden?**
+Das Skript prüft, ob der Container bereits initialisiert wurde, und bricht in diesem Fall ab – eine doppelte Initialisierung wird vermieden. Ein zweiter, sichtbarer Chat-Fenster-Bereich entsteht dadurch nicht.
+
+**10. Gibt es eine Speicherung meines Verlaufs für später?**
+Nein. Weder Cookies noch lokale Speicher werden verwendet. Wenn Sie den Verlauf behalten möchten, müssen Sie den Text selbst kopieren.
+
+---
+
+## 9. Zusammenfassung der Bestätigungen
+
+| Element | Status |
+|---|---|
+| Support-Chat „lamacHub Kundenservice" | Bestätigt |
+| Öffnen-/Schließen-Schaltflächen, Eingabefeld, Senden-Knopf | Bestätigt |
+| Markdown-Darstellung von Antworten inkl. Tabellen, Code, Links | Bestätigt |
+| Tipp-Anzeige während der Verarbeitung | Bestätigt |
+| Übertragung an externen KI-Endpunkt | Bestätigt (Adresse ausgelassen) |
+| Maximale Nachrichtenlänge 1800 Zeichen | Bestätigt |
+| Lokale Speicherung
