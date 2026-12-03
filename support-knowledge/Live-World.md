@@ -4,33 +4,29 @@
 
 # Live-World – Support-Dokumentation
 
-**Vermuteter Zweck:** Live-World ist eine webbasierte Dashboard-Seite mit wechselndern Design sowie einem integrierten, KI-gestützten Kundenservice-Chat.  
-**Quellcode-Pfad:** `Live-World`  
-**Datum der Erstellung:** 14. März 2025
+**Vermuteter Zweck:** Dashboard-Ansicht mit Kennzahlen sowie integrierter KI-Kundenservice-Chat  
+**Quellcode-Pfad:** `Live-World/index.html`  
+**Datum der Erstellung:** 8. März 2025
 
-> **Hinweis zur Quellcode-Analyse:** Die bereitgestellten Auszüge aus `Live-World/index.html` sind unvollständig. Der Quellcode enthält umfangreiche Darstellungen für Navigation, Dashboard-Karten und den Kundenservice. Da der mittlere und untere Teil der HTML-Datei sowie das Ende des JavaScripts fehlen, sind nicht alle sichtbaren Inhalte und technischen Abläufe eindeutig überprüfbar. Nicht erkennbare Funktionen werden in dieser Dokumentation ausdrücklich als solche gekennzeichnet.
+> **Hinweis zur Quellcode-Analyse:** Der bereitgestellte Auszug aus `Live-World/index.html` ist gekürzt. Die vollständige Seitenstruktur und das Ende des JavaScripts liegen daher nicht vor. Funktionen, die aus dem sichtbaren Teil eindeutig hervorgehen, sind als **bestätigt** gekennzeichnet. Annahmen werden ausdrücklich als **begründete Vermutung** oder **im Quellcode nicht eindeutig erkennbar** bezeichnet.
 
 ---
 
 ## 1. Überblick
 
-Live-World besteht laut Quellcode aus zwei zusammengehörigen Bereichen:
+Bei **Live-World** handelt es sich um eine responsive Weboberfläche im Stil eines modernen Dashboards.
 
-1. **Dashboard-Oberfläche**
-   - Eine obere Navigationsleiste mit Logo-Bereich.
-   - Ein Dashboard aus mehreren Karten.
-   - Jede Karte besitzt eine Beschriftung und eine hervorgehobene Zahl.
-   - Eine Schaltfläche zum Umschalten zwischen einem hellen und einem dunklen Erscheinungsbild.
+Im Quellcode sind folgende Bestandteile erkennbar:
 
-2. **„lamacHub Kundenservice“**
-   - Eine dauerhaft sichtbare, runde Chat-Schaltfläche mit einem Sprechblasen-Symbol.
-   - Ein aufklappbares Chat-Fenster.
-   - Ein begrüßender Bot-Chat.
-   - Ein Eingabefeld für Nachrichten.
-   - Eine Schaltfläche zum Absenden.
-   - Unterstützung der Antwortdarstellung mit Überschriften, Listen, Tabellen, Zitaten, Links und Codeblöcken.
+- eine feste Navigationsleiste am oberen Seitenrand,
+- ein Bereich für ein Logo und einen Website-Namen,
+- eine Schaltfläche zum Umschalten zwischen einem hellen und einem dunklen Farbschema,
+- ein Dashboard mit mehreren Kennzahlenkarten,
+- ein integrierter Kundenservice-Chat mit dem sichtbaren Namen **„lamacHub Kundenservice“**,
+- eine mobile Darstellung für schmale Bildschirme,
+- Unterstützung für reduzierte Bewegungseinstellungen des Betriebssystems.
 
-Die genaue fachliche Aufgabe des Dashboards – beispielsweise Monitoring, Verwaltung, Auswertung oder Steuerung – ist aus den vorliegenden Auszügen **nicht eindeutig erkennbar**.
+Die Website verwendet laut HTML-Titel die Bezeichnung **„Live Welt“**, während sie in der Anfrage **„Live-World“** genannt wird. Ob es sich um eine offizielle Umbenennung oder lediglich unterschiedliche Schreibweisen handelt, ist **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
@@ -38,285 +34,234 @@ Die genaue fachliche Aufgabe des Dashboards – beispielsweise Monitoring, Verwa
 
 ### 2.1 Technische Voraussetzungen
 
-Für die Nutzung der Website werden ein moderner Webbrowser und eine Internetverbindung benötigt.
+Für die grundlegende Darstellung wird ein aktueller Browser mit Unterstützung für folgende moderne Webfunktionen empfohlen:
 
-Bestätigt im Quellcode sind:
+- CSS Grid,
+- CSS Custom Properties,
+- JavaScript,
+- `fetch` beziehungsweise vergleichbare Netzwerkfunktionen für den Support-Dienst,
+- SVG beziehungsweise ein entsprechendes Bildformat für das Logo.
 
-- HTML5
-- responsives Design mit einer mobilen Darstellung
-- CSS-Variablen für helles und dunkles Design
-- JavaScript für den Kundenservice
-- externe Schriftarten von Google Fonts
-- eine externe Worker-/KI-Schnittstelle für den Kundenservice
+Die Darstellungsgröße wird automatisch an das Browserfenster angepasst. Dadurch kann die Seite auf Desktop-, Tablet- und Mobilgeräten genutzt werden.
 
-Die exakten Mindestversionen der Browser sind **im Quellcode nicht eindeutig erkennbar**.
+### 2.2 Internetverbindung
 
-### 2.2 Zusätzliche Software oder Zugangsdaten
+Für die Darstellung der Oberfläche ist grundsätzlich keine dauerhafte Internetverbindung erforderlich, sofern die verwendete Schriftart lokal verfügbar ist oder zwischengespeichert wurde.
 
-Im sichtbaren Quellcode ist kein Anmeldeformular und keine Anforderung eines Benutzerkontos erkennbar.
+Für den **lamacHub Kundenservice** wird jedoch ein externer KI-Dienst angesprochen. Für das Senden einer Supportanfrage ist daher eine funktionierende Internetverbindung erforderlich.
 
-Ob die Website ohne Anmeldung vollständig nutzbar ist, kann anhand des unvollständigen Quellcodes nicht abschließend bestätigt werden.
+### 2.3 Zugangsberechtigungen
 
-### 2.3 Externe Ressourcen
+Im sichtbaren Quellcode ist **keine Anmeldung**, **kein Benutzerkonto** und **keine Rollen- oder Zugriffsprüfung** erkennbar.
 
-Die Seite lädt die Schriftart **Inter** über Google Fonts. Dadurch wird beim Aufruf der Website grundsätzlich eine Verbindung zu einem externen Schriftarten-Dienst benötigt. Ist diese Ressource nicht erreichbar, sollte die Seite weiterhin nutzbar bleiben und auf eine Ersatzschrift wechseln.
-
-Der Kundenservice ist für seine Antworten an einen externen KI-Dienst gebunden. Ohne erreichbare Verbindung zu diesem Dienst können geöffnete Chatfenster zwar weiterhin dargestellt, die Antworten jedoch möglicherweise nicht geladen werden.
+Die gezeigte Dashboard-Seite ist daher nach dem vorliegenden Code grundsätzlich ohne erkennbare Anmeldung erreichbar. Ob zusätzliche Berechtigungen auf Server- oder Hosting-Ebene bestehen, ist **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
-# 3. Startseite und sichtbare Bereiche
+## 3. Sichtbare Bereiche der Website
 
-## 3.1 Navigationsleiste
+### 3.1 Navigationsleiste
 
-Im oberen Bereich der Seite befindet sich eine feste beziehungsweise mitlaufende Navigationsleiste.
+**Bestätigt:** Die Navigationsleiste ist im Code definiert und wird am oberen Bildschirmrand fest angezeigt. Beim Scrollen bleibt sie sichtbar.
 
-Bestätigte Merkmale:
+Sie enthält optisch:
 
-- links befindet sich ein Logo-Bereich;
-- das Logo umfasst ein Bild mit einer Größe von 32 × 32 Pixeln sowie eine Textmarke;
-- die Navigationsleiste bleibt beim Scrollen sichtbar;
-- rechts befindet sich mindestens eine weitere Bedienoption;
-- im Quellcode ist für diese Option die Klasse `.toggle` vorhanden.
+- links einen Logo-Bereich,
+- rechts einen Bereich für die farbliche Umschaltung.
 
-Die sichtbare Beschriftung der rechten Schaltfläche ist im bereitgestellten Ausschnitt **nicht eindeutig erkennbar**. Es ist daher nicht möglich, die Klickanleitung mit dem tatsächlich angezeigten Text zu benennen.
+Der sichtbare Text neben dem Logo sowie der genaue Zweck weiterer Navigationseinträge sind im gekürzten Quellcode nicht vollständig erkennbar.
 
-### Zweck der Toggle-Schaltfläche
+### 3.2 Logo und Seitenname
 
-Die CSS-Regeln `.dark` ändern die Hintergrund-, Karten-, Text- und Rahmenfarben. Daher ist bestätigt, dass die Website einen hellen und einen dunklen Darstellungsmodus vorsieht.
+**Bestätigt:** Für das Logo ist ein 32 × 32 Pixel großes Bild vorgesehen. Der HTML-Seitentitel lautet `Live Welt`.
 
-Ob die Schaltfläche lediglich die Farben wechseln oder darüber hinaus weitere Funktionen ausführen, ist im vorliegenden Ausschnitt **nicht eindeutig erkennbar**.
+**Im Quellcode nicht eindeutig erkennbar:**
 
----
+- die konkrete Bilddatei,
+- der vollständig sichtbare Text neben dem Logo,
+- ob das Logo anklickbar ist,
+- ob dadurch eine Startseite oder ein Dashboard neu geladen wird.
 
-## 3.2 Dashboard
+### 3.3 Design-Umschaltung
 
-Unterhalb der Navigationsleiste wird ein Dashboard angezeigt.
+**Bestätigt:** Eine Schaltfläche mit der CSS-Klasse `toggle` ist vorgesehen. Die Farbdefinitionen enthalten ein helles und ein dunkles Farbschema.
 
-### Aufbau
+**Vermutung:** Die Schaltfläche wechselt vermutlich zwischen den Modi, indem eine Klasse wie `dark` gesetzt oder entfernt wird.
 
-Das Dashboard besteht aus einem Raster mit:
+**Im Quellcode nicht eindeutig erkennbar:**
 
-- einer maximalen Breite von 1100 Pixeln;
-- automatischer Anpassung an die verfügbare Bildschirmbreite;
-- einzelnen Dashboard-Karten mit einer Mindestbreite von 220 Pixeln;
-- einem Abstand zwischen den Karten;
-- zentriertem Inhalt auf großen Bildschirmen.
+- die sichtbare Beschriftung der Schaltfläche,
+- ob der aktuelle Modus dauerhaft gespeichert wird,
+- ob die Einstellung auch für andere Seiten gilt,
+- ob die vollständige JavaScript-Implementierung der Umschaltung im gekürzten Teil enthalten ist.
 
-### Dashboard-Karten
+Da die Datenlogik für diese Funktion nicht vollständig vorliegt, sollte die exakte Bedienung als **Aktualisieren der Seite und Klicken auf die sichtbare Design-Schaltfläche** beschrieben werden, sofern diese in der vollständigen Seite sichtbar ist.
 
-Jede Karte besitzt:
+### 3.4 Dashboard
 
-- eine helle bzw. dunkle Kartenfläche;
-- einen abgerundeten Rahmen;
-- eine zentrierte Anordnung;
-- eine graue oder hellgraue Beschriftung;
-- eine größere orange hervorgehobene Zahl;
-- eine leichte Aufwärtsbewegung beim Überfahren mit der Maus.
+**Bestätigt:** Das Dashboard verwendet ein responsives Raster. Es wird zentriert dargestellt und erhält innen sowie zwischen den Karten Abstand.
 
-Die konkreten Kartenbezeichnungen, die angezeigten Zahlen und die Bedeutung der Kennzahlen sind im bereitgestellten Quellcode-Auszug **nicht eindeutig erkennbar**. Daher kann keine belastbare Erklärung der einzelnen Messwerte gegeben werden.
+Vorgesehen sind:
 
-### Bedienung der Karten
+- Karten mit einer kurzen Beschriftung,
+- einer hervorgehobenen Zahl,
+- einem hellen oder dunklen Kartenhintergrund,
+- einem abgerundeten Rahmen,
+- einer leichten Anhebung der Karte beim Überfahren mit der Maus.
 
-Im sichtbaren Code ist keine eindeutige Klickfunktion für die Dashboard-Karten erkennbar. Die Karten reagieren sichtbar auf das Überfahren mit der Maus, werden in der gezeigten Definition jedoch nicht ausdrücklich als anklickbar definiert.
+**Vermutung:** Die Karten dienen als Kennzahlen- oder Statistikübersicht. Die im Quellcode vorhandenen CSS-Klassen `label` und `number` unterstützen diese Annahme.
 
-Ein späterer Auszug könnte zusätzliche Funktionen enthalten.
+**Im Quellcode nicht eindeutig erkennbar:**
 
----
+- die tatsächlich angezeigten Kennzahlen,
+- deren aktuelle Werte,
+- die Einheiten,
+- die Datenquelle,
+- ob die Werte statisch, aus einer API oder live berechnet werden,
+- ob Karten anklickbar sind oder Detailansichten öffnen,
+- ob Aktualisierungs- oder Filterfunktionen vorhanden sind.
 
-# 4. Der lamacHub Kundenservice
+Die tatsächliche Body-Struktur liegt im gekürzten Auszug nicht vollständig vor. Die sichtbaren Dashboard-Inhalte sollten daher nicht weiter beschrieben werden, als sie aus dem CSS hervorgehen.
 
-## 4.1 Zweck
+### 3.5 Integrierter Kundenservice
 
-Der Kundenservice ist als **„KI-gestützter Support“** gekennzeichnet. Er soll Besuchern offenbar ermöglichen, Fragen zu stellen und Antworten in einem Chatfenster zu erhalten.
+**Bestätigt:** Unten rechts auf der Seite befindet sich eine feste runde Schaltfläche mit dem Symbol **💬**. Sie besitzt die screenreaderbezogene Beschriftung **„Kundensupport öffnen“**.
 
-Die sichtbaren Bestandteile sind:
+Nach einem Klick wird ein Chat-Fenster mit folgenden Bereichen angezeigt:
 
-- **„lamacHub Kundenservice“**
-- **„KI-gestützter Support“**
-- das Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**
-- eine Schaltfläche mit dem Sendesymbol **„➤“**
-
-Die fachliche Ausrichtung der KI – beispielsweise allgemeiner Website-Support, Produktberatung oder Live-World-spezifische Auskünfte – ist im Quellcode **nicht eindeutig erkennbar**.
-
----
-
-## 4.2 Chat-Schaltfläche öffnen
-
-1. Rufen Sie die Website auf.
-2. Suchen Sie unten rechts auf dem Bildschirm die runde grüne Schaltfläche mit dem Sprechblasen-Symbol **„💬“**.
-3. Klicken Sie diese Schaltfläche an.
-
-Danach öffnet sich rechts unten das Chatfenster.
-
-Alternativ kann der Support über eine Tastatur bedient werden, sofern der Browser die fokussierbare Schaltfläche wie vorgesehen unterstützt. Der Quellcode enthält dafür keine eigene globale Tastenkombination.
+- Kopfzeile mit **„lamacHub Kundenservice“**,
+- Unterzeile **„KI-gestützter Support“**,
+- Schaltfläche **„×“** zum Schließen des Chats,
+- Nachrichtenbereich,
+- Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**,
+- runde Senden-Schaltfläche mit dem Symbol **➤**.
 
 ---
 
-## 4.3 Begrüßung
+## 4. Bedienung des Kundenservice-Chats
 
-Beim Öffnen ist im Nachrichtenbereich folgende Bot-Nachricht sichtbar:
+### 4.1 Chat öffnen
 
-> Hallo! Wie kann ich dir weiterhelfen?
+1. Öffnen Sie die Website **Live-World**.
+2. Suchen Sie unten rechts die grüne runde Schaltfläche mit dem Symbol **💬**.
+3. Klicken Sie auf diese Schaltfläche.
+4. Das Fenster **„lamacHub Kundenservice“** öffnet sich oberhalb der Schaltfläche.
+5. Im Chat erscheint die Begrüßung **„Hallo! Wie kann ich dir weiterhelfen?“**.
 
-Die Nachricht wird in einem weißen Chatblock auf der linken Seite dargestellt.
+### 4.2 Eine Nachricht senden
 
----
+1. Tippen Sie Ihre Frage in das Feld **„Nachricht schreiben …“**.
+2. Die Eingabe ist auf **1.800 Zeichen** begrenzt.
+3. Klicken Sie auf die runde Schaltfläche mit **➤**, oder drücken Sie die Eingabetaste, sofern das Formular den Standardversand unterstützt.
+4. Ihre Nachricht erscheint rechts in einem hellgrünen Feld.
+5. Während die Antwort vorbereitet wird, ist der Senden-Bereich deaktiviert und eine Tipp-Anzeige erscheint.
+6. Nach Eingang der Antwort wird die Antwort als Chatnachricht dargestellt.
+7. Das Chatfenster scrollt automatisch zum Ende der Unterhaltung.
 
-## 4.4 Nachricht schreiben
+### 4.3 Chat schließen
 
-1. Klicken Sie in das Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**.
-2. Geben Sie Ihre Frage oder Beschreibung ein.
-3. Die maximale Länge beträgt **1.800 Zeichen**.
-4. Klicken Sie auf die runde Schaltfläche **„➤“**, um die Nachricht abzusenden.
+1. Klicken Sie oben rechts im Chatfenster auf **„×“**.
+2. Das Chatfenster wird ausgeblendet.
+3. Der bereits eingegebene Text bleibt im Eingabefeld sichtbar.
+4. Die Unterhaltung kann über **💬** erneut geöffnet werden.
 
-Alternativ kann die Eingabe mit der Eingabetaste abgeschickt werden, sofern das verwendete Formular den üblichen Standardbehaviour von Enter im Eingabefeld unterstützt. Diese Tastaturfunktion ist im sichtbaren Ausschnitt **nicht eindeutig geprüft**, da der abschließende Formularcode fehlt.
+**Hinweis:** Der Quellcode enthält keine sichtbare Schaltfläche zum Löschen oder vollständigen Zurücksetzen des Chatverlaufs.
 
-### Eingabevalidierung
+### 4.4 UnterstützteDarstellung in Antworten
 
-Das Eingabefeld ist als `required` gekennzeichnet. Eine leere Nachricht kann daher vom Browser abgewiesen werden.
+Der Kundenservice kann Antworten in verschiedenen Formaten darstellen:
 
-Weitere geprüfte Regeln, etwa eine Mindestlänge, sind im sichtbaren Quellcode nicht erkennbar.
+- Überschriften der Ebenen 1 bis 4,
+- Absätze,
+- fett und kursiv gesetzte Textteile,
+- durchgestrichene Textteile,
+- nummerierte und unnummerierte Listen,
+- Inline-Code,
+- mehrzeilige Codeblöcke,
+- Zitate,
+- Tabellen,
+- Trennlinien,
+- HTTP- und HTTPS-Links.
 
----
+Eingebettete Links öffnen sich in einem neuen Browser-Tab. Der Quellcode setzt dabei `rel="noopener noreferrer"`, um einen direkten Zugriff des neuen Tabs auf das Ausgangsfenster zu vermindern.
 
-## 4.5 Eigene Nachrichten
+### 4.5 Verhalten auf Mobilgeräten
 
-Eingereichte Nachrichten erscheinen:
+Auf Bildschirmen mit höchstens 480 Pixeln Breite:
 
-- rechts im Chatverlauf;
-- in einem hellgrünen Block;
-- mit dem eingegebenen Text;
-- oberhalb des Eingabefelds.
-
-Der Text wird als normaler Text behandelt und nicht als HTML ausgeführt. Dadurch werden HTML-Elemente aus der Eingabe nicht direkt in der Seite ausgeführt.
-
----
-
-## 4.6 Bot-Antwort
-
-Während eine Antwort geladen wird, zeigt der Kundenservice eine Statusanzeige mit drei animierten Punkten an. Für Screenreader ist sie mit **„Kundenservice antwortet“** beschriftet.
-
-Anschließend wird die Antwort im Chatverlauf dargestellt. Unterstützt sind laut Code:
-
-- Absätze
-- Überschriften der Ebenen 1 bis 4
-- fett und kursiv
-- durchgestrichener Text
-- ungeordnete und geordnete Listen
-- Inline-Code
-- mehrzeilige Codeblöcke
-- Zitate
-- Tabellen
-- Links
-- horizontale Linien
-
-Die Darstellung wird automatisch an die verfügbare Breite angepasst. Bei breiten Tabellen ist ein horizontal scrollbarer Bereich vorgesehen.
+- befindet sich die Chat-Schaltfläche näher am unteren rechten Rand,
+- nutzt das Chatfenster fast die gesamte Bildschirmbreite,
+- wird die Höhe an den verfügbaren Viewport angepasst,
+- reduzieren sich die Abstände innerhalb des Nachrichtenbereichs.
 
 ---
 
-## 4.7 Links in Antworten
+## 5. Typische Probleme und Fehlerbehebung
 
-Links in Bot-Antworten öffnen sich in einem neuen Browser-Tab.
+### 5.1 Die Chat-Schaltfläche ist nicht sichtbar
 
-Im Quellcode sind nur HTTP- und HTTPS-Links zugelassen. Andere Protokolle, beispielsweise `javascript:`, werden nicht als Link übernommen.
-
-Zusätzlich gelten für neu geöffnete Links die Attribute `noopener` und `noreferrer`. Dadurch soll verhindert werden, dass die neue Seite auf das Originalfenster zugreifen kann beziehungsweise unnötige Verweisdaten erhält.
-
----
-
-## 4.8 Chat schließen
-
-1. Öffnen Sie den Kundenservice über die Schaltfläche **„💬“**, falls er noch geschlossen ist.
-2. Klicken Sie oben rechts im Chatfenster auf **„×“**.
-3. Das Chatfenster wird ausgeblendet.
-
-Der zuletzt angezeigte Chatverlauf bleibt im Quellcode erhalten. Beim erneuten Öffnen wird er daher voraussichtlich erneut dargestellt. Die genaue Behandlung der Chat-Historie – insbesondere deren Übertragung an den KI-Dienst – ist in den vorliegenden Auszügen **nicht eindeutig vollständig erkennbar**.
-
----
-
-# 5. Darstellung und Bedienbarkeit
-
-## 5.1 Helles und dunkles Design
-
-Die Website besitzt zwei farbliche Hauptzustände:
-
-### Helles Design
-
-- hellgrauer Seitenhintergrund
-- weiße Karten und Navigationsleiste
-- dunkle Texte
-- graue Sekundärtexte
-- orange Kennzahlen
-
-### Dunkles Design
-
-- sehr dunkler Seitenhintergrund
-- dunkelblaue bis schwarze Karten
-- helle Texte
-- hellere graue Sekundärtexte
-- weiterhin orange hervorgehobene Kennzahlen
-
-Der Wechsel wird über die Klasse `.dark` gesteuert.
-
-## 5.2 Mobile Darstellung
-
-Für schmale Bildschirme bis 480 Pixel Breite gelten besondere Regeln:
-
-- Die Chat-Schaltfläche sitzt näher am rechten und unteren Bildschirmrand.
-- Das Chatfenster nimmt fast die gesamte Breite ein.
-- Die Höhe wird an die verfügbare Bildschirmhöhe angepasst.
-- Der Abstand zwischen Nachrichten wird reduziert.
-
-Die Dashboard-Karten passen sich dank des automatischen Rasters automatisch an die verfügbare Breite an.
-
-## 5.3 Reduzierte Bewegung
-
-Wenn im Betriebssystem beziehungsweise Browser die Option „Bewegung reduzieren“ aktiviert ist, werden folgende Animationen deaktiviert:
-
-- Einblenden des Chatfensters
-- Bewegung der drei Typing-Punkte
-- Übergangseffekt der Chat-Schaltfläche
-
----
-
-# 6. Typische Probleme und Fehlerbehebung
-
-## 6.1 Der Kundenservice lässt sich nicht öffnen
-
-### Prüfen
-
-1. Kontrollieren Sie, ob die grüne Schaltfläche **„💬“** sichtbar ist.
-2. Klicken Sie direkt auf das Symbol.
-3. Falls eine Erweiterung die Seite überlagert, deaktivieren Sie diese testweise.
+1. Scrollen Sie zum unteren rechten Bildschirmrand.
+2. Prüfen Sie, ob eine andere Anwendung oder ein Browserfenster die Schaltfläche überdeckt.
+3. Verkleinern Sie den Zoomfaktor des Browsers.
 4. Laden Sie die Seite neu.
+5. Aktualisieren Sie die Website gegebenenfalls auf die neueste Version.
 
-### Mögliche Ursache
+Die Schaltfläche ist im Layout fest positioniert und sollte grundsätzlich auch beim Scrollen sichtbar bleiben.
 
-Eine Überlagerung durch Browser-Erweiterungen, Inhalte anderer Seitenelemente oder eine blockierte Ausführung des JavaScripts ist möglich. Ob eine konkrete Fehlermeldung erzeugt wird, ist im sichtbaren Quellcode **nicht eindeutig erkennbar**.
+### 5.2 Der Chat öffnet sich nicht
+
+1. Klicken Sie direkt auf **💬**.
+2. Prüfen Sie im Browser, ob JavaScript aktiviert ist.
+3. Laden Sie die Seite vollständig neu.
+4. Öffnen Sie die Website in einem anderen aktuellen Browser.
+5. Falls eine Erweiterung die Seite verändert, testen Sie die Seite in einem privaten Fenster.
+
+**Im Quellcode nicht eindeutig erkennbar:** Eine Fehlermeldung für fehlendes JavaScript oder nicht erreichbare Chat-Dienste ist im sichtbaren Ausschnitt nicht vorhanden.
+
+### 5.3 Eine Nachricht wird nicht gesendet
+
+1. Prüfen Sie, ob das Eingabefeld leer ist. Leere Nachrichten werden vom Formular nicht versendet.
+2. Prüfen Sie, ob die Nachricht höchstens 1.800 Zeichen enthält.
+3. Klicken Sie auf **➤**.
+4. Warten Sie, bis die Tipp-Anzeige verschwindet.
+5. Prüfen Sie Ihre Internetverbindung.
+6. Laden Sie die Seite neu und versuchen Sie es erneut.
+
+### 5.4 Der Support antwortet nicht
+
+1. Prüfen Sie die Internetverbindung.
+2. Warten Sie kurz, da die Tipp-Anzeige eine laufende Anfrage anzeigt.
+3. Schließen und öffnen Sie den Chat.
+4. Laden Sie die Seite neu und formulieren Sie die Frage.
+5. Falls das Problem bestehen bleibt, kann im Quellcode kein konkreter technischer Fehlerkanal genannt werden.
+
+Der Dienst wird über eine externe Worker-Adresse angesprochen. Eine mögliche Störung kann daher sowohl bei der Website als auch beim externen Support-Dienst liegen. Der genaue Fehlerstatus des Dienstes ist **im gekürzten Quellcode nicht eindeutig erkennbar**.
+
+### 5.5 Eine Antwort enthält keine formatierte Tabelle oder Liste
+
+Der Kundenservice interpretiert Antworten als Markdown. Die Darstellung hängt daher von der Form der Antwort ab. Eine Tabelle benötigt beispielsweise eine Kopfzeile und eine Trennzeile mit Bindestrichen.
+
+Wenn eine Antwort nur als einfacher Text erscheint, liegt dies im Quellcode nicht eindeutig erkennbar an einer fehlerhaften Seitendarstellung. Es ist möglich, dass der KI-Dienst in dieser Situation kein entsprechend strukturiertes Markdown erzeugt.
+
+### 5.6 Ein Link funktioniert nicht
+
+1. Prüfen Sie, ob die Adresse mit `http://` oder `https://` beginnt.
+2. Andere Protokolle, beispielsweise `javascript:`, werden absichtlich nicht als Links übernommen.
+3. Öffnen Sie HTTP- beziehungsweise HTTPS-Links in einem aktuellen Browser.
+4. Prüfen Sie zusätzlich, ob eine Firewall, ein Virenschutz oder eine Browser-Erweiterung den externen Zugriff blockiert.
+
+### 5.7 Die Seite erscheint nicht im dunklen Design
+
+1. Klicken Sie auf die sichtbare Design-Schaltfläche in der Navigationsleiste.
+2. Warten Sie, bis die Farbübergänge abgeschlossen sind.
+3. Falls die Einstellung nicht bleibt, laden Sie die Seite neu.
+
+Eine dauerhafte Speicherung ist im sichtbaren Quellcode nicht eindeutig erkennbar.
 
 ---
 
-## 6.2 Das Chatfenster öffnet sich, aber es erscheint keine Antwort
+## 6. Datenschutz und Berechtigungen
 
-### Prüfen
+### 6.1 Lokale Verarbeitung im Browser
 
-1. Stellen Sie sicher, dass Ihre Nachricht nicht leer ist.
-2. Versuchen Sie eine kürzere Nachricht.
-3. Prüfen Sie die Internetverbindung.
-4. Laden Sie die Seite neu und senden Sie die Frage erneut.
-5. Öffnen Sie die Entwicklerwerkzeuge des Browsers, um den Status der Anfrage an den externen Supportdienst zu prüfen.
-
-### Mögliche Ursache
-
-Der externe KI-Dienst ist nicht erreichbar, antwortet langsam oder lehnt die Anfrage ab. Die konkrete technische Fehlerbehandlung ist im vorliegenden JavaScript-Auszug nicht vollständig erkennbar.
-
----
-
-## 6.3 Eine Nachricht wird nicht gesendet
-
-### Prüfen
-
-1. Klicken Sie in das Eingabefeld.
-2. Schreiben Sie mindestens ein Zeichen.
-3. Ent
+**
