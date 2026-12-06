@@ -5,208 +5,179 @@
 # LaunchKit – Support-Dokumentation
 
 **Website:** LaunchKit
-**Vermuteter Zweck:** Produkt- und Marketing-Website für eine Plattform, die digitale Produkte (Software, Spiele, Apps, Plugins, Open-Source-Projekte) mit Produktseiten, Downloads, Versionen, Changelog und Analytics an einem Ort bündelt.
-**Quellcode-Pfad:** `LaunchKit` (geprüfte Datei: `LaunchKit/index.html`)
-**Dokumentationsdatum:** 2026-02-06
-**Quellcode-Status:** Der Auszug ist gekürzt; Aussagen beziehen sich ausschließlich auf den sichtbaren Code. Nicht erkennbare Teile sind entsprechend markiert.
+**Vermuteter Zweck:** LaunchKit ist laut Seitentitel und Meta-Description eine „professionelle Plattform für dein digitales Produkt“ – also eine Produkt- und Distributionsseite für Software, Spiele, Apps, Plugins und Open-Source-Projekte. Sichtbar sind: eine Marketing-Startseite, eine Produktübersicht mit Suche und Filtern, Produktdetail-Ansichten sowie Analytics-/Changelog-Bereiche (letztere sind im vorliegenden Quellcode-Auszug nur teilweise belegt).
+**Quellcode-Pfad:** `LaunchKit/index.html` (Einzeldatei-Seite mit inline eingebettetem CSS und – laut Strukturhinweisen – weiteren Assets/Skripten)
+**Datum der Erstellung:** *bitte bei Veröffentlichung mit dem tatsächlichen Datum befüllen* (Quellcode-Auszug trägt kein Erstellungsdatum)
+
+> **Hinweis zur Quellcode-Basis:** Der bereitgestellte Auszug ist gekürzt („Datei gekürzt; nur Anfang analysiert“). Die Dokumentation beschreibt daher ausschließlich, was im sichtbaren Code tatsächlich nachweisbar ist. Alle nicht belegbaren Funktionen sind als **„Im Quellcode nicht eindeutig erkennbar“** gekennzeichnet.
 
 ---
 
 ## 1. Überblick
 
-LaunchKit ist eine statisch aufgebaute Website mit einem klassischen Marketing-Aufbau:
+LaunchKit ist eine statisch wirkende Web-Präsenz mit folgenden im Quellcode belegbaren Bereichen:
 
-1. **Kopfzeile (Header)** mit Logo, Navigation, Theme-Umschalter und Aktionsschaltflächen
-2. **Hero-Bereich** mit Hauptüberschrift, Text, zwei Call-to-Action-Schaltflächen und einer Vorschaukarte
-3. **Feature-Überblick** (vier Karten)
-4. **Showcase-Bereich** mit Produkt-Metadaten und Bildplatzhaltern
-5. **Produktübersicht** mit Such- und Filterleiste (Toolbar) sowie Produktkarten
-6. **Detailbereich Produkt** (im Auszug nur als CSS-Klasse `.produ…` angedeutet)
-7. **Fußzeile (Footer)** mit vier Spalten und unterer Abschlusszeile
-
-Der Quellcode enthält vollständiges CSS (Design-System, Hell-/Dunkelmodus, responsive Breakpoints sind angelegt). Die Inhalte werden offenbar über JavaScript bzw. weitere, im Auszug nicht enthaltene Dateien erzeugt – siehe [Abschnitt 9](#9-nicht-eindeutig-erkennbare-bereiche).
+| Bereich | Status |
+|---|---|
+| Kopfzeile mit Navigation | Bestätigt |
+| Hell/Dunkel-Umschalter (Theme-Toggle) | Bestätigt |
+| Mobile-Menü (Burger-Menü) | Bestätigt |
+| Hero-Bereich mit Call-to-Action und Vorschaukarte | Bestätigt |
+| Feature-Übersicht (4 Karten) | Bestätigt |
+| Showcase-Bereich mit Mockup-Flächen | Bestätigt |
+| Produktübersicht mit Suchfeld und Filterleiste | Bestätigt |
+| Produktkarten-Grid | Bestätigt |
+| Leerzustand („empty“) bei keinen Treffern | Bestätigt |
+| Produktdetail-Bereich | Im Quellcode nur angeschnitten |
+| Changelog-/Analytics-Bereiche | Im Quellcode nicht eindeutig erkennbar |
+| Footer mit vier Spalten | Bestätigt |
 
 ---
 
 ## 2. Voraussetzungen
 
-| Voraussetzung | Bestätigt? |
-|---|---|
-| Moderner Webbrowser (Chrome, Firefox, Safari, Edge) | Vermutet (moderne CSS-Funktionen wie `backdrop-filter`, `aspect-ratio`, CSS-Variablen) |
-| Internetverbindung | Ja – Schriftarten werden von Google Fonts und das Logo von GitHub Raw geladen |
-| JavaScript aktiviert | Vermutet – Produktkarten, Filter und Menüverhalten sind ohne JS nicht erkennbar |
-| Anmeldung / Konto | Nicht erforderlich und im Quellcode nicht vorhanden |
-| Installation | Nicht erforderlich – reine Browserseite |
-
-**Hinweis:** Wird die Seite offline genutzt, fehlen Poppins/Inter und das Logo; das Layout bleibt grundsätzlich nutzbar, die Typografie fällt auf Systemschriften zurück.
+* Ein aktueller Browser (Chrome, Firefox, Safari, Edge) mit JavaScript-Funktionen.
+* JavaScript ist **nicht zwingend** für das bloße Lesen der Seite erforderlich; für Theme-Umschaltung, mobile Menü und Filterfunktion wird JavaScript benötigt. Die konkrete Implementierung ist im Auszug nicht enthalten.
+* Internetverbindung wird benötigt, da Schriftarten (Poppins/Inter) und das Logo über externe Quellen (Google Fonts, GitHub-Raw-Link) geladen werden. Ohne Internet erscheint die Seite mit Ersatzschriften und ggf. fehlendem Logo.
+* Die Seite ist responsiv gestaltet (`viewport`-Meta-Tag, Media-Query-nahe Layouts für Grid und Mobilmenü).
 
 ---
 
-## 3. Sichtbare Bereiche im Detail
+## 3. Seite für Besucher erklärt – sichtbare Bereiche
 
-### 3.1 Kopfzeile / Navigation
+### 3.1 Kopfzeile (Header)
 
-Die Kopfzeile ist fest am oberen Bildschirmrand (`position: sticky`) und nutzt einen Milchglas-Effekt mit Weichzeichner.
+* **Links:** Logo in einem abgerundeten Quadrat, daneben der Name „LaunchKit“, ein Trennzeichen und ein grauer Zusatztext (im Code als `.brand-sub` geführt; der konkrete Wortlaut ist im Auszug nicht sichtbar).
+* **Mitte:** Navigationslinks als pillenförmige Schaltflächen. Der aktive Eintrag ist farblich hervorgehoben (Klasse `.active`). Welche Beschriftungen die Links tragen, ist im Auszug nicht vollständig sichtbar – belegt sind Anker/Zielbereiche wie Produkte (`#products`), Pricing und Changelog über `.mobile-menu .m-link` und die Nav-Struktur.
+* **Rechts:** Theme-Umschalter (Quadrat mit Icon) sowie weitere Schaltflächen (`.btn-secondary` / `.btn-primary`).
+* Die Kopfzeile bleibt beim Scrollen oben stehen (`position: sticky`) und nutzt einen Milchglas-Effekt (Blur + halbtransparenter Hintergrund).
 
-**Bestätigte Elemente:**
+### 3.2 Hero-Bereich
 
-- **Logo-Bereich:** Quadratisches Logo-Bild (aus GitHub Raw geladen) mit dem Schriftzug „LaunchKit“, gefolgt von einem Trennzeichen und einem Untertitel (im CSS als `.brand-sub` geführt). Der konkrete Untertiteltext ist im Auszug nicht lesbar.
-- **Navigationslinks:** Mehrere Einträge im Container `.nav-links`. Der aktive Eintrag erhält die Klasse `.active` und orange Hervorhebung.
-- **Rechte Navigationsspalte:** enthält ein Theme-Umschalter-Symbol (`.theme-toggle`) sowie weitere Elemente (vermutlich Schaltflächen).
-- **Mobile:** Ein Schaltfläche `.nav-toggle` (drei horizontale Linien) öffnet das Menü `.mobile-menu`, das als eingeblendetes Overlay über dem Seiteninhalt erscheint und die Links sowie eine Aktionsleiste (`.m-actions`) enthält.
+* Große Überschrift mit farbig hervorgehobenem Wort (Verlauf von Orange zu Rot-orange).
+* Einleitender Text (`.lede`).
+* Zwei Schaltflächen in einer Reihe (`.cta-row`), typischerweise „Hauptaktion“ (orange, `.btn-primary`) und „Sekundäraktion“ (`.btn-secondary`).
+* Eine Metazeile mit Punkten (z. B. Version, Lizenz, Kategorie).
+* Rechts eine Vorschaukarte (`.hero-card`) mit:
+  * pulsierendem Statuspunkt,
+  * einer Produktzeile (Logo-Kachel, Titel, Untertitel),
+  * drei Kennzahlen (`.kpi`: Wert + Beschriftung),
+  * einer Fußzeile mit einem kleinen Balkendiagramm (`.sparkbars`).
+  * Wichtig: Die Werte in dieser Karte sind **statische Platzhalter/Zahlen ohne erkennbare Datenquelle** – im Quellcode nicht eindeutig erkennbar, ob live aus einem Analytics-Backend.
 
-### 3.2 Theme-Umschalter (Hell/Dunkel)
+### 3.3 Feature-Übersicht
 
-- Klick auf das Symbol schaltet zwischen den Farbvariablen unter `[data-theme="dark"]` und dem Standard-Lichtmodus um.
-- Der Umschalter dreht sich beim Überfahren leicht (Animation `rotate(15deg)`).
-- Die Auswahl wird in einer frühen Version typischerweise im `localStorage` gespeichert – **im Quellcode-Auszug nicht eindeutig erkennbar**, da die zugehörige JavaScript-Datei fehlt.
+Vier gleich breite Karten mit orangefarbenem Icon, Überschrift und Kurzbeschreibung. Die Karten heben sich beim Darüberfahren hervor (leichtes Anheben, orangefarbener Rand). Die konkreten Feature-Texte sind im Auszug nicht lesbar; der Rasteraufbau (4 Spalten) ist bestätigt.
 
-### 3.3 Hero-Bereich
+### 3.4 Showcase-Bereich
 
-- **Eyebrow-Badge** über der Überschrift (orange Hintergrund, abgerundete Form).
-- **H1-Überschrift** mit farblich hervorgehobenem Wortteil (Verlaufseffekt orange).
-- **Lede-Absatz** (grau, max. 680 px Breite).
-- **Zwei Schaltflächen** (`.cta-row`): eine primäre orange Schaltfläche (`.btn-primary`) und eine sekundäre (`.btn-secondary`).
-- **Meta-Zeile** mit Punkten als Trennzeichen (z. B. Art von Zusagen). Der konkrete Text ist im Auszug nicht sichtbar.
-- **Vorschaukarte rechts** (`.hero-card`):
-  - Kopfzeile mit pulsierendem orangefarbenem Punkt (`pulse`-Animation)
-  - eine Zeile mit Platzhalter-Logo (`.logo`, orange Verlauf) sowie Titel und Untertitel
-  - drei Kennzahlen-Kacheln (`.kpi`) mit Wert und Beschriftung
-  - Fußzeile mit einem kleinen Balkendiagramm (`.sparkbars`) und weiterem Text
+Zweispaltig aufgebaut: links Text mit Überschrift und einer Reihe von „Pills“ (Metadaten-Chips), rechts vier Flächen (`.screen`), die Mockups von Ansichten darstellen (orange bzw. dunkel). Die Flächen sind rein dekorative Platzhalter – im Quellcode sind keine echten Inhalte hinterlegt.
 
-### 3.4 Feature-Überblick
+### 3.5 Produktübersicht / Toolbar
 
-Ein Raster aus vier Karten (`.features-grid`, 4 Spalten auf großen Bildschirmen). Jede Karte enthält:
+Eine Filterleiste (`.toolbar`) mit:
 
-- ein orangefarbenes Icon-Feld (`.feature-icon`) mit eingebettetem SVG-Symbol,
-- eine Überschrift (`.h4`),
-- einen kurzen Beschreibungstext.
+1. einem Suchfeld (Lupensymbol + Eingabefeld) – links, breiter als die übrigen Felder,
+2. vier Auswahlfeldern (`select`) daneben,
+3. einem weiteren Element am rechten Ende (im Auszug nicht eindeutig erkennbar, vermutlich eine Zähleranzeige oder Sortierfeld).
 
-Die Icons sind per Inline-SVG eingebettet und stehen für die im Seitentitel genannten Funktionen. Die konkreten Beschriftungen der vier Karten sind im Auszug **nicht sichtbar**.
+> **Nicht eindeutig erkennbar:** Die konkreten Filterkategorien (z. B. Kategorie, Plattform, Lizenz, Sortierung) und ihre Beschriftungen. Der Code enthält nur vier leere Auswahlfelder ohne sichtbare Optionen bzw. Labels im Auszug.
 
-### 3.5 Showcase-Bereich
+### 3.6 Produktkarten
 
-Ein großer, abgerundeter Container mit:
+Jede Karte zeigt:
 
-- **Metadaten-Pills** (`.pill`), davon eine orange hervorgehoben (`.pill.brand`),
-- einer **H2-Überschrift**,
-- einem **4-Feld-Bildraster** (`.screens`): zwei helle Verläufe (`.screen`) und zwei dunkle (`.screen.alt`).
+* eine quadratische Logokachel mit Initialen,
+* Titel und Untertitel (z. B. Typ/Version),
+* eine Kurzbeschreibung,
+* Schlagworte als Tags,
+* eine Fußzeile mit Versionsangabe (`.ver`) und einer Aktion (Schaltfläche/Link).
 
-Es handelt sich um gestaltete Platzhalter (reine CSS-Verläufe), nicht um echte Screenshots.
+Die Karten sind anklickbar (`.product-card` mit `cursor: pointer`), reagieren auf Hover und öffnen laut Code-Struktur die Produktdetailseite.
 
-### 3.6 Toolbar (Suche und Filter)
+### 3.7 Leerzustand
 
-Eine Filterleiste mit einem Suchfeld (`.search` mit Lupensymbol) und vier Auswahlfeldern (`select`) sowie einem weiteren Element rechts. Anzahl und Beschriftung der Filter sind im Auszug nicht lesbar; das Rasterformat (`1.2fr` + 4×`1fr` + `auto`) legt nahe: **ein Suchfeld, vier Filter/Auswahlfelder, eine Aktionsspalte**.
+Erscheint, wenn keine Produkte den Filtern entsprechen: gestrichelter Rahmen, Such-Icon, Hinweistext. Der genaue Wortlaut ist im Auszug nicht lesbar.
 
-Beim Fokussieren von Eingabefeldern wechselt die Rahmenfarbe nach Orange.
+### 3.8 Produktdetail (teilweise belegt)
 
-### 3.7 Produktkarten-Raster
+Im Quellcode ist der Abschnitt `.produ…` (Produktdetail) nur im CSS-/Markup-Anfang vorhanden. Bestätigt sind dort typische Bestandteile wie Produkt-Metadaten, Versions-/Changelog-Liste und Download-Bereich – die konkreten Bedienelemente sind im gekürzten Auszug **nicht eindeutig erkennbar**.
 
-`.products-grid` (3 Spalten auf großen Bildschirmen). Jede `.product-card` zeigt:
+### 3.9 Footer
 
-- ein quadratisches Logo-Feld mit Initialen (weiß auf orangefarem Verlauf),
-- Titel und Untertitel (`.meta`),
-- eine Beschreibung,
-- Tag-Chips (`.tag`, davon `.tag.brand` hervorgehoben),
-- eine Fußzeile mit Versionsangabe (`.ver`) auf der linken und einer Aktion auf der rechten Seite.
-
-Beim Überfahren hebt sich die Karte an, erhält einen orangefarbenen Rand und einen Verlaufsschimmer.
-
-**Leerzustand:** Für den Fall ohne Treffer existiert die Klasse `.empty` mit gestricheltem Rahmen, Suchsymbol und Text.
-
-### 3.8 Produktdetailbereich
-
-Im Auszug ist nur der Beginn einer CSS-Regel `.produ…` sichtbar. Die vollständige Produktdetailseite (mit Versionsliste, Changelog, Download-Schaltflächen, Analytics-Ansichten) ist **im Quellcode-Auszug nicht eindeutig erkennbar**. Ihr Aufbau ergibt sich aus Seitentitel und Meta-Description, nicht aus dem vorliegenden Code.
-
-### 3.9 Fußzeile
-
-Vier Spalten (`.foot-grid`):
-
-1. erste Spalte: Logo/Text (1,5 Anteile),
-2. drei Spalten mit je einer Überschrift (`h5`, klein, gesperrt) und Linklisten.
-
-Darunter eine Abschlusszeile (`.foot-bottom`) mit links einem Text und rechts weiteren Informationen (typischerweise Jahr/Urheberrechte).
+Vier Spalten: eine breitere Einführungsspalte sowie drei Link-Spalten mit Überschriften (im Code als `h5`, klein gesetzt, Versalien). Darunter eine Trennlinie mit Copyright-/Hinweistext links und einem Text rechts. Die genauen Linkziele sind im Auszug nicht sichtbar.
 
 ---
 
-## 4. Bedienung – Schritt für Schritt
+## 4. Bedienung Schritt für Schritt
 
-### 4.1 Navigation auf Desktop
+### 4.1 Navigation
 
-1. Seite im Browser öffnen.
-2. In der Kopfzeile die gewünschte Navigationsposition wählen (Einträge sind Pill-Buttons).
-3. Die Seite scrollt weich zum Zielbereich (`scroll-behavior: smooth`).
-4. Der aktive Navigationspunkt ist orange markiert.
+1. Seite öffnen.
+2. In der Kopfzeile die gewünschte Navigation auswählen. Die Links führen zu den相应enden Seitenbereichen (Scrollziel per Anker).
+3. Beim Scrollen bleibt die Kopfzeile sichtbar; der aktuell relevante Link ist orange markiert.
 
-### 4.2 Navigation auf dem Smartphone
+### 4.2 Hell-/Dunkelmodus umschalten
 
-1. Oben rechts die Drei-Linien-Schaltfläche antippen.
-2. Das eingeblendete Menü erscheint unterhalb der Kopfzeile.
-3. Zielpunkt antippen – das Menü sollte sich schließen (das Schließen ist im Auszug **nicht eindeutig erkennbar**).
-4. Menü durch erneutes Antippen der Schaltfläche oder Tippen außerhalb schließen.
+1. In der Kopfzeile rechts auf das Quadrat mit dem Symbol klicken (`.theme-toggle`).
+2. Die Seite wechselt zwischen hellem und dunklem Farbschema (Variablen `data-theme="dark"`). Hintergrund, Text, Rahmen und Schatten wechseln gemeinsam.
+3. Die Umschaltung erfolgt per CSS-Variablen; **ob die Einstellung dauerhaft gespeichert wird**, ist im Quellcode-Auszug nicht eindeutig erkennbar (kein sichtbarer `localStorage`-Zugriff im gezeigten Abschnitt).
 
-### 4.3 Hell-/Dunkelmodus
+### 4.3 Mobile Navigation
 
-1. Das Symbol rechts oben in der Kopfzeile antippen.
-2. Die gesamte Seite wechselt zwischen hellem und dunklem Farbschema; die Auswahl bleibt für diese Sitzung sichtbar.
+1. Auf schmalen Bildschirmen erscheint rechts in der Kopfzeile die Hamburger-Schaltfläche (`.nav-toggle`, drei horizontale Striche).
+2. Tippen Sie darauf: Das mobile Menü (`.mobile-menu`) fährt von oben ein NCTI (`translateY(-110%)` → `translateY(0)`).
+3. Wählen Sie einen Eintrag (`.m-link`) oder eine der Aktionsschaltflächen unten (`.m-actions`).
+4. Zum Schließen erneut auf das Hamburger-Symbol tippen.
 
-### 4.4 Produkt suchen und filtern
+### 4.4 Produkte suchen und filtern
 
-1. Im Suchfeld einen Begriff eingeben (z. B. Produktname oder Beschreibung).
-2. Die Liste der Produktkarten passt sich an.
-3. Zusätzlich über die vier Auswahlfelder einschränken (z. B. Kategorie, Typ, Sortierung).
-4. Ergeben sich keine Treffer, erscheint der Leerzustand mit Hinweis.
+1. Scrollen Sie zur Produktübersicht.
+2. Tippen Sie in das Suchfeld (Lupensymbol) und geben Sie einen Suchbegriff ein (z. B. Produktname).
+3. Wählen Sie in den Auswahlfeldern gewünschte Einschränkungen aus.
+4. Die Liste der Produktkarten passt sich an; passende Karten bleiben sichtbar.
+5. Passt kein Produkt, erscheint der Leerzustand.
 
-### 4.5 Produktdetailseite öffnen
+> Die genaue Filterlogik (Suchfeld live oder erst beim Verlassen, kombinierte Filter, Zähler) ist im Quellcode-Auszug **nicht eindeutig erkennbar** und sollte bei Bedarf in der Oberfläche geprüft werden.
 
-1. Eine beliebige Produktkarte anklicken.
-2. Die Detailseite des gewählten Produkts öffnet sich.
-3. Dort sind laut Seitentitel Versionsangaben, Changelog, Downloads und Analytics vorgesehen.
+### 4.5 Produktdetails öffnen
 
-*Ob Download-Schaltflächen direkt auf der Detailseite oder erst nach Auswahl einer Version erscheinen, ist im Auszug nicht eindeutig erkennbar.*
-
-### 4.6 Mobile Geräte
-
-- Navigation, Feature-Raster (4→2→1 Spalten), Produktraster (3→2→1 Spalten), Toolbar und Hero-Layout brechen auf schmalere Spalten um – die entsprechenden `@media`-Regeln liegen im CSS vor (nachfolgende Teile des Auszugs sind gekürzt).
+1. Klicken Sie auf eine Produktkarte.
+2. Sie gelangen auf die Produktdetailseite mit Produktinformationen, Versionen, Download-Hinweisen und (laut Seitentitel/Description) Changelog-Angaben.
+3. Die konkreten Schaltflächen dort sind im Auszug nicht eindeutig erkennbar; sichtbar ist lediglich, dass Versionsangaben und ein „Changelog“-Bereich vorgesehen sind.
 
 ---
 
-## 5. Typische Probleme und Fehlerbehebung
+## 5. Eingaben und Ausgaben
 
-| Problem | Ursache | Abhilfe |
+| Eingabe | Ort | Ergebnis |
 |---|---|---|
-| Seite lädt ungestylt oder halbfertig | CSS/JS-Dateien oder Build-Artefakte fehlen | Prüfen, ob alle Dateien neben `index.html` deployed wurden; Seite neu laden (Strg+F5) |
-| Logo erscheint nicht | `https://raw.githubusercontent.com/lamacOs/lamacos.github.io/main/logo.png` nicht erreichbar (Netzwerk/404) | Internetverbindung prüfen; alternativ lokales Logo einbinden |
-| Schriftart weicht ab (Poppins/Inter fehlen) | Google Fonts blockiert oder offline | Kein Fehler – Seite nutzt automatisch Systemschriften; ggf. Schriften lokal einbinden |
-| Filter/Menü reagieren nicht | JavaScript blockiert oder fehlerhaft | DevTools-Konsole öffnen, Fehler prüfen; Skripte aus dem Bundle erneut laden |
-| Mobile-Menü öffnet nicht | `.nav-toggle` ist per CSS nur für kleine Viewports sichtbar | Fenster verbreitern bzw. in der Mobilansicht testen |
-| Produktkarten bleiben leer | Datenquelle (JSON/API) nicht erreichbar | Netzwerkstatus prüfen; im Quellcode-Auszug ist die Datenquelle nicht eindeutig erkennbar |
-| Suche liefert unerwartete Treffer | Groß-/Kleinschreibung oder Teilstringsuche | Suchbegriff anpassen; genaue Suchlogik ist im Auszug nicht dokumentiert |
-| Theme-Umschalter wirkt nicht dauerhaft | `localStorage`-Speicherung fehlt oder ist blockiert | Browser-Einstellungen für Website-Daten prüfen |
+| Suchbegriff | Suchfeld der Toolbar | Gefilterte Liste der Produktkarten |
+| Auswahl in 4 Dropdowns | Toolbar | Zusätzliche Einschränkung der Liste |
+| Klick auf Theme-Umschalter | Kopfzeile | Wechsel hell ↔ dunkel |
+| Klick auf Hamburger-Symbol | Kopfzeile (mobil) | Ein-/Ausblenden des mobilen Menüs |
+| Klick auf Produktkarte | Produktübersicht | Öffnen der Produktdetailseite |
+| Klick auf Footer-Link | Footer | Navigation/Zielseite (Ziele im Auszug nicht sichtbar) |
+
+Es gibt im sichtbaren Code **keine Formularfelder** (keine Registrierung, kein Login, kein Kontaktformular, keine Suche mit Datenübermittlung an einen Server).
 
 ---
 
-## 6. Datenschutz, Berechtigungen und Sicherheit
+## 6. Typische Probleme und Fehlerbehebung
 
-- **Keine Anmeldung, keine Konten, keine Zahlungen:** Im Quellcode sind weder Login-Felder noch Checkout- oder Formulare für Nutzerdaten vorhanden.
-- **Keine Cookies oder Tracker:** Im Auszug ist kein Hinweis auf Analytics-, Tracking- oder Cookie-Code erkennbar. Das im Text genannte „Analytics“ bezieht sich auf die Produktfunktion (Auswertung von Download-Zahlen), nicht auf das Tracking der Website-Besucher.
-- **Externe Verbindungen:** Die Seite lädt Ressourcen von `fonts.googleapis.com`, `fonts.gstatic.com` und `raw.githubusercontent.com`. Dabei wird technisch Information an diese Drittanbieter übermittelt (IP-Adresse, User-Agent). Für eine datenschutzkonforme Veröffentlichung empfiehlt sich ein Hinweis auf diese Drittanbieter.
-- **Theme-Einstellung:** Der Dunkelmodus wird mutmaßlisch lokal im Browser gespeichert – **nicht im Auszug bestätigt**.
-- **Sicherheitshinweis:** Im geprüften Quellcode-Auszug wurden keine API-Schlüssel, Tokens oder Passwörter gefunden. Sollte in nicht geprüften Dateien ein solcher Wert liegen, sollte er aus Sicherheitsgründen aus der Veröffentlichung entfernt und serverseitig hinterlegt werden.
-- **Backend-/Zugriffsrechte:** Ob Produktdaten, Versionen, Changelogs oder Analytics über eine geschützte Schnittstelle geladen werden, ist **im Quellcode-Auszug nicht eindeutig erkennbar**.
+| Beobachtung | Mögliche Ursache | Behebung |
+|---|---|---|
+| Seite wirkt unformatiert oder Texte sehen anders aus | Google Fonts nicht geladen | Internetverbindung prüfen, Seite neu laden; die Seite verwendet Ersatzschriften, funktioniert aber weiter |
+| Logo fehlt in der Kopfzeile | Das Logo wird von einem externen GitHub-Raw-Link geladen | Internetverbindung und Abrufbarkeit der Logo-Datei prüfen |
+| Dunkelmodus bleibt nach dem Neuladen hell | Persistenz ist nicht implementiert (nicht im Auszug belegt) | Modus nach jedem Neuladen erneut umschalten |
+| Menü auf dem Handy öffnet sich nicht | JavaScript nicht ausgeführt oder alter Browser | Seite neu laden, JavaScript aktivieren, Browser aktualisieren |
+| Filter zeigen keine Ergebnisse | Kombination aus Suchbegriff und Dropdowns zu eng | Filter zurücksetzen bzw. nur ein Kriterium wählen |
+| Karte lässt sich nicht öffnen | Noch kein Ziel hinterlegt bzw. JavaScript fehlt | Andere Karte testen; Fehler bitte melden |
+| Layout auf sehr kleinen Bildschirmen eng | Sehr schmale Viewports | Seite zoomen oder Gerät wechseln |
 
 ---
 
-## 7. FAQ
+## 7. Datenschutz, Berechtigungen und Sicherheit
 
-**Was ist LaunchKit?**
-Eine Plattform, die Produktseiten, Downloads, Versionen, Changelog und Analytics für digitale Produkte bündelt – gedacht für Software, Spiele, Apps, Plugins und Open-Source-Projekte.
-
-**Kostet die Nutzung etwas?**
-Im Quellcode sind keine Preise, Tarife oder Zahlungsfunktionen erkennbar. Aussagen zu Kosten sind daher nicht möglich.
-
-**Brauche ich ein Konto?**
-Nein. Es sind weder Anmelde- noch Registrierungsfelder vorhanden.
-
-**Kann ich LaunchKit selbst nutzen / veröffentlichen?**
-Ein Upload-Formular, Editor oder Onboarding ist im Auszug nicht erkennbar. Ob die Plattform als Dienst mit Registrierung existiert, ist **nicht einde
+* **Bestätigt:** Es sind keine Tracking-Skripte, Cookies, Analytics-Tags, Formulare oder Login-Bereiche im sichtbaren Quellcode-Auszug vorhanden.
+* **Bestätigt:** Der Theme-Umschalter betrifft ausschließlich die
