@@ -11,7 +11,6 @@
   --bg:#101114;
   --panel:#1b1d22;
   --text:#f5f5f5;
-  --muted:#a3a3a3;
 }
 * { box-sizing:border-box; }
 body {
@@ -32,7 +31,6 @@ button {
 }
 button:active { transform:scale(.96); }
 button.primary { background:var(--orange); color:#111; }
-button:disabled { opacity:.4; }
 #app {
   width:100%;
   height:100dvh;
@@ -58,6 +56,16 @@ header {
   font-size:13px;
   color:#ddd;
 }
+#tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  justify-content:center;
+  padding:8px;
+  background:#17181c;
+  border-bottom:1px solid #303238;
+}
+#tools button { font-size:12px; padding:9px 11px; }
 #gameArea {
   position:relative;
   flex:1;
@@ -103,46 +111,24 @@ canvas {
   justify-content:center;
   margin-top:20px;
 }
-#controls {
-  flex-shrink:0;
-  min-height:100px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:10px 15px;
-  background:#17181c;
-  border-top:1px solid #303238;
-}
-.controlGroup { display:flex; gap:9px; align-items:center; }
-.moveBtn {
-  width:62px;
-  height:58px;
-  font-size:24px;
-  background:#292c32;
-  touch-action:none;
-}
 #status {
-  text-align:center;
-  font-size:12px;
+  position:absolute;
+  left:50%;
+  bottom:12px;
+  transform:translateX(-50%);
+  padding:7px 12px;
+  border-radius:9px;
+  background:#17181ccc;
   color:#aaa;
-  min-width:90px;
+  font-size:12px;
+  pointer-events:none;
 }
-#tools {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  justify-content:center;
-  padding:8px;
-  background:#17181c;
-}
-#tools button { font-size:12px; padding:9px 11px; }
 #editorPanel {
   display:none;
   position:absolute;
   top:10px;
   left:10px;
-  z-index:3;
+  z-index:6;
   width:min(260px,calc(100% - 20px));
   padding:13px;
   background:#1b1d22ee;
@@ -152,13 +138,22 @@ canvas {
 }
 #editorPanel.open { display:block; }
 #editorPanel p { color:#bbb; line-height:1.4; }
-select { background:#292c32; color:white; padding:8px; border:0; border-radius:8px; }
+select {
+  background:#292c32;
+  color:white;
+  padding:8px;
+  border:0;
+  border-radius:8px;
+  max-width:100%;
+}
+#editorPanel button {
+  margin:3px 2px;
+  font-size:11px;
+}
 @media(max-width:500px) {
   #hud { gap:7px; font-size:11px; }
   header { padding:0 9px; }
-  #controls { padding:8px; }
-  .moveBtn { width:55px; }
-  #tools button { font-size:11px; }
+  #tools button { font-size:11px; padding:8px 9px; }
 }
 </style>
 </head>
@@ -187,6 +182,7 @@ select { background:#292c32; color:white; padding:8px; border:0; border-radius:8
     <div id="editorPanel">
       <b>Level-Editor</b>
       <p>Wähle einen Objekttyp und tippe anschließend auf die Spielfläche, um ihn hinzuzufügen.</p>
+
       <select id="objectType">
         <option value="platform">Plattform</option>
         <option value="moving">Bewegliche Plattform</option>
@@ -194,49 +190,39 @@ select { background:#292c32; color:white; padding:8px; border:0; border-radius:8
         <option value="saw">Säge</option>
         <option value="trampoline">Trampolin</option>
       </select>
+
       <p>Mit „Export“ kannst du dein Level als JSON sichern.</p>
       <button id="exportButton">Export</button>
       <button id="importButton">Import</button>
       <button id="clearButton">Leeren</button>
-      <button id="editorDone">Fertig</button>
+      <button id="editorDone" class="primary">Fertig</button>
     </div>
 
     <div id="overlay">
       <div class="dialog">
         <h1>PlattformJump</h1>
         <p>Springe mit deiner Stimme immer höher! Je höher dein Ton, desto höher springt deine Figur.</p>
-        <p>Du kannst auch die Neigungssteuerung, Tastatur oder Touch-Buttons benutzen.</p>
+        <p>Auf PC und Laptop kannst du dich zusätzlich mit den Pfeiltasten bewegen. Auf dem Handy funktioniert die Neigungssteuerung.</p>
         <div class="actions">
           <button class="primary" id="startButton">Spiel starten</button>
           <button id="menuLevelButton">Level auswählen</button>
         </div>
       </div>
     </div>
-  </div>
 
-  <div id="controls">
-    <div class="controlGroup">
-      <button class="moveBtn" id="leftButton">←</button>
-      <button class="moveBtn" id="rightButton">→</button>
-    </div>
     <div id="status">Bereit</div>
-    <div class="controlGroup">
-      <button class="moveBtn" id="jumpButton">↑</button>
-    </div>
   </div>
 </div>
 
 <script>
 "use strict";
 
-/* -------------------------------------------------------
+/* ======================================================
    PLATTFORMJUMP — SINGING EDITION
-   49 fest definierte Level
-------------------------------------------------------- */
+   ====================================================== */
 
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-
 const $ = id => document.getElementById(id);
 
 let W = 400;
@@ -248,20 +234,16 @@ function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   W = rect.width;
   H = rect.height;
-  canvas.width = Math.round(W * dpr);
-  canvas.height = Math.round(H * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.width = Math.round(W*dpr);
+  canvas.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-window.addEventListener("resize", resize);
+window.addEventListener("resize",resize);
 resize();
 
-/* -------------------------------------------------------
-   FESTE LEVEL-DESIGNS
-
-   Jede Zahl ist eine horizontale Plattformposition.
-   0 = ganz links, 8 = ganz rechts.
-   Die Wege sind bewusst von Hand festgelegt.
-------------------------------------------------------- */
+/* ======================================================
+   FEST DEFINIERTE LEVEL
+   ====================================================== */
 
 const LEVELS = [
 [4,2,5,7,3,1,5,7,4],
@@ -320,35 +302,32 @@ const LEVELS = [
 [4,8,2,5,0,7,3,1,6,4,8,2,5]
 ];
 
-/* -------------------------------------------------------
+/* ======================================================
    SPIELZUSTAND
-------------------------------------------------------- */
+   ====================================================== */
 
 let levelIndex = 0;
 let objects = [];
 let cameraY = 0;
 let worldHeight = 1800;
+
 let running = false;
 let paused = false;
 let gameOver = false;
 let won = false;
 let editing = false;
+
 let score = 0;
-let bestScore = Number(localStorage.getItem("pj_best") || 0);
+let bestScore = Number(localStorage.getItem("pj_best")||0);
 
 const SAVE_PREFIX = "pj_custom_v2_";
 
 const player = {
-  x:0, y:0, vx:0, vy:0,
-  w:24, h:29,
+  x:0,y:0,vx:0,vy:0,
+  w:24,h:29,
   grounded:false,
   alive:true,
   lastPlatform:null
-};
-
-const keys = {
-  left:false,
-  right:false
 };
 
 let orientationX = 0;
@@ -361,15 +340,31 @@ let analyser = null;
 let microphoneStream = null;
 let pitchStrength = 0;
 let lastPitchJump = 0;
-let pitchTimer = 0;
+let pitchFrames = 0;
 
-/* -------------------------------------------------------
-   LEVEL LADEN UND AUFBAUEN
-------------------------------------------------------- */
+/* ======================================================
+   PC-/LAPTOP-ERKENNUNG
+
+   Pfeiltasten werden nur auf Geräten mit typischer
+   Desktop-Eingabe aktiviert. Touchgeräte bekommen
+   keine Tastatursteuerung.
+   ====================================================== */
+
+const isTouchDevice =
+  navigator.maxTouchPoints > 0 ||
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+const desktopKeyboard =
+  !isTouchDevice &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* ======================================================
+   LEVEL ERSTELLEN
+   ====================================================== */
 
 function makePlatform(x,y,width,type="platform") {
   return {
-    type, x, y, w:width, h:12,
+    type,x,y,w:width,h:12,
     baseX:x,
     phase:Math.random()*Math.PI*2,
     speed:1.2,
@@ -379,14 +374,14 @@ function makePlatform(x,y,width,type="platform") {
 
 function buildLevel(index) {
   const layout = LEVELS[index] || LEVELS[0];
-  const difficulty = index / 48;
+  const difficulty = index/48;
 
-  worldHeight = 1750 + layout.length * 112;
+  worldHeight = 1750+layout.length*112;
 
-  const platformWidth = Math.max(49, 91 - difficulty*30);
+  const platformWidth = Math.max(49,91-difficulty*30);
   const margin = 20;
-  const usable = W - margin*2 - platformWidth;
-  const step = usable / 8;
+  const usable = Math.max(20,W-margin*2-platformWidth);
+  const step = usable/8;
 
   const result = [];
 
@@ -396,28 +391,26 @@ function buildLevel(index) {
     Math.max(100,platformWidth+35)
   ));
 
-  for (let i=0; i<layout.length; i++) {
+  for (let i=0;i<layout.length;i++) {
     const col = layout[i];
-    const x = margin + col*step;
-    const y = worldHeight - 100 - (i+1)*112;
+    const x = margin+col*step;
+    const y = worldHeight-100-(i+1)*112;
 
     let type = "platform";
 
-    // Ab Level 5 gibt es bewegliche Plattformen.
-    if (index >= 4 && i > 1 && (i+index)%5===0) {
-      type = "moving";
+    if (index>=4 && i>1 && (i+index)%5===0) {
+      type="moving";
     }
 
-    // Trampoline sind seltene Hilfen.
-    if (index >= 7 && (i+index)%9===0) {
-      type = "trampoline";
+    if (index>=7 && (i+index)%9===0) {
+      type="trampoline";
     }
 
     result.push(makePlatform(x,y,platformWidth,type));
 
-    // Gefahren werden fest und reproduzierbar platziert.
-    if (index >= 2 && i>1 && (i*3+index)%4===0) {
+    if (index>=2 && i>1 && (i*3+index)%4===0) {
       const hazardX = Math.max(12,Math.min(W-45,x+platformWidth/2-14));
+
       result.push({
         type:"spike",
         x:hazardX,
@@ -427,10 +420,10 @@ function buildLevel(index) {
       });
     }
 
-    if (index >= 8 && i>2 && (i*5+index)%7===0) {
+    if (index>=8 && i>2 && (i*5+index)%7===0) {
       result.push({
         type:"saw",
-        x:Math.max(20,Math.min(W-20,x+platformWidth/2)),
+        x:x+platformWidth/2,
         y:y-55,
         r:13,
         baseX:x+platformWidth/2,
@@ -441,7 +434,7 @@ function buildLevel(index) {
     }
   }
 
-  const goalY = worldHeight - 100 - (layout.length+1)*112;
+  const goalY=worldHeight-100-(layout.length+1)*112;
 
   result.push({
     type:"goal",
@@ -451,12 +444,11 @@ function buildLevel(index) {
     h:45
   });
 
-  // Schwierige Level erhalten zusätzliche fest platzierte Gefahren.
-  if (index >= 15) {
-    for (let i=3;i<layout.length;i+=4) {
-      const p = result.filter(o=>o.type==="platform")[i];
-      if (!p) continue;
+  if (index>=15) {
+    const platforms=result.filter(o=>o.type==="platform"||o.type==="moving");
 
+    for (let i=3;i<platforms.length;i+=4) {
+      const p=platforms[i];
       result.push({
         type:"saw",
         x:p.x+p.w/2,
@@ -474,120 +466,134 @@ function buildLevel(index) {
 }
 
 function loadLevel(index) {
-  levelIndex = Math.max(0,Math.min(48,index));
+  levelIndex=Math.max(0,Math.min(48,index));
 
-  const saved = localStorage.getItem(SAVE_PREFIX+levelIndex);
+  const saved=localStorage.getItem(SAVE_PREFIX+levelIndex);
+
   if (saved) {
     try {
-      const parsed = JSON.parse(saved);
-      objects = parsed.objects;
-      worldHeight = parsed.worldHeight || 1800;
+      const parsed=JSON.parse(saved);
+      objects=parsed.objects;
+      worldHeight=parsed.worldHeight||1800;
     } catch {
-      objects = buildLevel(levelIndex);
+      objects=buildLevel(levelIndex);
     }
   } else {
-    objects = buildLevel(levelIndex);
+    objects=buildLevel(levelIndex);
   }
 
   resetPlayer();
-  $("levelLabel").textContent = `Level ${levelIndex+1} / 49`;
+
+  $("levelLabel").textContent=`Level ${levelIndex+1} / 49`;
   $("overlay").classList.add("hidden");
-  running = true;
-  paused = false;
-  gameOver = false;
-  won = false;
-  $("pauseButton").textContent = "Ⅱ Pause";
+  $("editorPanel").classList.remove("open");
+
+  editing=false;
+  running=true;
+  paused=false;
+  gameOver=false;
+  won=false;
+
+  $("editorButton").textContent="🛠 Editor";
+  $("pauseButton").textContent="Ⅱ Pause";
 }
 
 function resetPlayer() {
-  const start = objects.find(o=>o.type==="platform");
-  player.x = start ? start.x+start.w/2-player.w/2 : W/2;
-  player.y = start ? start.y-player.h : worldHeight-150;
-  player.vx = 0;
-  player.vy = 0;
-  player.grounded = true;
-  player.alive = true;
-  player.lastPlatform = start;
-  cameraY = Math.max(0,player.y-H*.65);
+  const start=objects.find(o=>o.type==="platform"||o.type==="moving"||o.type==="trampoline");
+
+  player.x=start?start.x+start.w/2-player.w/2:W/2;
+  player.y=start?start.y-player.h:worldHeight-150;
+  player.vx=0;
+  player.vy=0;
+  player.grounded=true;
+  player.alive=true;
+  player.lastPlatform=start;
+
+  cameraY=Math.max(0,player.y-H*.65);
 }
 
-/* -------------------------------------------------------
-   KOLLISIONEN UND BEWEGUNG
-------------------------------------------------------- */
+/* ======================================================
+   BEWEGUNG UND KOLLISION
+   ====================================================== */
 
 function rectsOverlap(a,b) {
-  return a.x < b.x+b.w &&
-    a.x+a.w > b.x &&
-    a.y < b.y+b.h &&
-    a.y+a.h > b.y;
+  return a.x<b.x+b.w &&
+    a.x+a.w>b.x &&
+    a.y<b.y+b.h &&
+    a.y+a.h>b.y;
 }
 
 function jump(power=1) {
-  if (!running || paused || gameOver || won) return;
+  if (!running||paused||editing||gameOver||won) return;
   if (!player.grounded) return;
 
-  player.vy = -Math.max(380,Math.min(850,440+power*330));
-  player.grounded = false;
-  player.lastPlatform = null;
+  player.vy=-Math.max(380,Math.min(850,440+power*330));
+  player.grounded=false;
+  player.lastPlatform=null;
 }
 
 function update(dt,time) {
-  if (!running || paused || gameOver || won) return;
+  if (!running||paused||editing||gameOver||won) return;
 
-  dt = Math.min(dt,.033);
+  dt=Math.min(dt,.033);
 
-  // Bewegliche Plattformen und Sägen.
   for (const o of objects) {
     if (o.type==="moving") {
-      o.x = o.baseX + Math.sin(time*o.speed+o.phase)*o.range;
+      o.x=o.baseX+Math.sin(time*o.speed+o.phase)*o.range;
     }
+
     if (o.type==="saw") {
-      o.x = o.baseX + Math.sin(time*o.speed+o.phase)*o.range;
+      o.x=o.baseX+Math.sin(time*o.speed+o.phase)*o.range;
     }
   }
 
-  const keyboard = (keys.right?1:0)-(keys.left?1:0);
-  const tilt = tiltEnabled ? orientationX : 0;
-  const direction = Math.max(-1,Math.min(1,keyboard+tilt*.85));
+  // Pfeiltasten ausschließlich auf PC/Laptop.
+  const keyboard=desktopKeyboard
+    ? ((keys.right?1:0)-(keys.left?1:0))
+    : 0;
 
-  player.vx = direction*250;
-  player.x += player.vx*dt;
+  // Neigungssteuerung bleibt für Mobilgeräte erhalten.
+  const tilt=tiltEnabled?orientationX:0;
+  const direction=Math.max(-1,Math.min(1,keyboard+tilt*.85));
 
-  player.vy += 1100*dt;
-  const oldY = player.y;
-  player.y += player.vy*dt;
+  player.vx=direction*250;
+  player.x+=player.vx*dt;
 
-  player.grounded = false;
+  player.vy+=1100*dt;
+  const oldY=player.y;
+  player.y+=player.vy*dt;
 
-  if (player.vy > 0) {
+  player.grounded=false;
+
+  if (player.vy>0) {
     for (const o of objects) {
       if (!["platform","moving","trampoline"].includes(o.type)) continue;
 
-      const horizontal =
-        player.x+player.w > o.x &&
-        player.x < o.x+o.w;
+      const horizontal=
+        player.x+player.w>o.x &&
+        player.x<o.x+o.w;
 
-      const crossed =
-        oldY+player.h <= o.y+4 &&
-        player.y+player.h >= o.y;
+      const crossed=
+        oldY+player.h<=o.y+4 &&
+        player.y+player.h>=o.y;
 
-      if (horizontal && crossed) {
-        player.y = o.y-player.h;
-        player.vy = 0;
-        player.grounded = true;
-        player.lastPlatform = o;
+      if (horizontal&&crossed) {
+        player.y=o.y-player.h;
+        player.vy=0;
+        player.grounded=true;
+        player.lastPlatform=o;
 
         if (o.type==="trampoline") {
-          player.vy = -820;
-          player.grounded = false;
+          player.vy=-820;
+          player.grounded=false;
         }
+
         break;
       }
     }
   }
 
-  // Gefahren prüfen.
-  const playerRect = {
+  const playerRect={
     x:player.x+4,
     y:player.y+4,
     w:player.w-8,
@@ -595,59 +601,62 @@ function update(dt,time) {
   };
 
   for (const o of objects) {
-    if (o.type==="spike") {
-      if (rectsOverlap(playerRect,o)) die();
+    if (o.type==="spike"&&rectsOverlap(playerRect,o)) {
+      die();
     }
+
     if (o.type==="saw") {
-      const dx = player.x+player.w/2-o.x;
-      const dy = player.y+player.h/2-o.y;
-      if (Math.hypot(dx,dy) < o.r+10) die();
+      const dx=player.x+player.w/2-o.x;
+      const dy=player.y+player.h/2-o.y;
+
+      if (Math.hypot(dx,dy)<o.r+10) die();
     }
-    if (o.type==="goal" && rectsOverlap(playerRect,o)) {
+
+    if (o.type==="goal"&&rectsOverlap(playerRect,o)) {
       completeLevel();
     }
   }
 
-  // Nicht von der Spielfläche fallen.
-  if (player.x < -player.w || player.x > W) die();
+  if (player.x<-player.w||player.x>W) die();
 
-  // Kamera folgt der Figur nach oben.
-  const targetCamera = Math.max(0,player.y-H*.58);
-  cameraY += (targetCamera-cameraY)*Math.min(1,dt*5);
+  const targetCamera=Math.max(0,player.y-H*.58);
+  cameraY+=(targetCamera-cameraY)*Math.min(1,dt*5);
 
-  // Mikrofon-Sprung bei anhaltendem Ton.
-  if (microphoneEnabled && player.grounded && pitchStrength>.5) {
-    const now = performance.now();
+  if (microphoneEnabled&&player.grounded&&pitchStrength>.5) {
+    const now=performance.now();
+
     if (now-lastPitchJump>250) {
       jump(pitchStrength);
-      lastPitchJump = now;
+      lastPitchJump=now;
     }
   }
 }
 
 function die() {
-  if (gameOver || won) return;
-  gameOver = true;
-  running = false;
+  if (gameOver||won) return;
+
+  gameOver=true;
+  running=false;
 
   showDialog(
     "Autsch!",
     "Das war knapp. Versuch es noch einmal!",
     "Nochmal",
-    () => loadLevel(levelIndex)
+    ()=>loadLevel(levelIndex)
   );
 }
 
 function completeLevel() {
   if (won) return;
 
-  won = true;
-  running = false;
-  score += 100;
-  $("coinLabel").textContent = "★ "+score;
+  won=true;
+  running=false;
+  score+=100;
 
-  if (levelIndex+1 > bestScore) {
-    bestScore = levelIndex+1;
+  $("coinLabel").textContent="★ "+score;
+
+  if (levelIndex+1>bestScore) {
+    bestScore=levelIndex+1;
     localStorage.setItem("pj_best",bestScore);
   }
 
@@ -656,30 +665,30 @@ function completeLevel() {
       "GESCHAFFT!",
       "Du hast alle 49 Level abgeschlossen. Unglaublich!",
       "Nochmal spielen",
-      () => loadLevel(0)
+      ()=>loadLevel(0)
     );
   } else {
     showDialog(
       "Level geschafft!",
       `Du hast Level ${levelIndex+1} geschafft! Das nächste Level wartet.`,
       "Weiter",
-      () => loadLevel(levelIndex+1)
+      ()=>loadLevel(levelIndex+1)
     );
   }
 }
 
-/* -------------------------------------------------------
+/* ======================================================
    ZEICHNEN
-------------------------------------------------------- */
+   ====================================================== */
 
 function drawBackground() {
-  const gradient = ctx.createLinearGradient(0,0,0,H);
+  const gradient=ctx.createLinearGradient(0,0,0,H);
   gradient.addColorStop(0,"#171a25");
   gradient.addColorStop(1,"#101114");
-  ctx.fillStyle = gradient;
+
+  ctx.fillStyle=gradient;
   ctx.fillRect(0,0,W,H);
 
-  // Dezentes Raster.
   ctx.strokeStyle="#ffffff09";
   ctx.lineWidth=1;
 
@@ -697,8 +706,8 @@ function drawBackground() {
     ctx.stroke();
   }
 
-  // Sterne.
   ctx.fillStyle="#ffffff55";
+
   for (let i=0;i<35;i++) {
     const x=(i*83)%W;
     const y=((i*137-cameraY*.2)%H+H)%H;
@@ -707,12 +716,12 @@ function drawBackground() {
 }
 
 function drawPlatform(o) {
-  const y = H-(o.y-cameraY);
+  const y=H-(o.y-cameraY);
 
-  if (y < -30 || y > H+30) return;
+  if (y<-40||y>H+40) return;
 
-  if (o.type==="platform" || o.type==="moving") {
-    ctx.fillStyle = o.type==="moving" ? "#ff9d36" : "#ff7a00";
+  if (o.type==="platform"||o.type==="moving") {
+    ctx.fillStyle=o.type==="moving"?"#ff9d36":"#ff7a00";
     ctx.beginPath();
     ctx.roundRect(o.x,y,o.w,o.h,5);
     ctx.fill();
@@ -726,6 +735,7 @@ function drawPlatform(o) {
     ctx.beginPath();
     ctx.roundRect(o.x,y,o.w,o.h,6);
     ctx.fill();
+
     ctx.fillStyle="#b4ffe4";
     ctx.fillRect(o.x+5,y+2,o.w-10,3);
   }
@@ -744,20 +754,23 @@ function drawPlatform(o) {
     ctx.save();
     ctx.translate(o.x,H-(o.y-cameraY));
     ctx.rotate(performance.now()*.003);
+
     ctx.fillStyle="#d9dce2";
     ctx.beginPath();
 
     for (let i=0;i<16;i++) {
       const angle=i*Math.PI/8;
       const r=i%2===0?o.r+5:o.r-2;
-      const x=Math.cos(angle)*r;
-      const yy=Math.sin(angle)*r;
-      if (i===0) ctx.moveTo(x,yy);
-      else ctx.lineTo(x,yy);
+      const px=Math.cos(angle)*r;
+      const py=Math.sin(angle)*r;
+
+      if (i===0) ctx.moveTo(px,py);
+      else ctx.lineTo(px,py);
     }
 
     ctx.closePath();
     ctx.fill();
+
     ctx.fillStyle="#5c606b";
     ctx.beginPath();
     ctx.arc(0,0,o.r*.4,0,Math.PI*2);
@@ -770,6 +783,7 @@ function drawPlatform(o) {
     ctx.beginPath();
     ctx.roundRect(o.x,y,o.w,o.h,10);
     ctx.fill();
+
     ctx.fillStyle="#10251e";
     ctx.font="bold 22px sans-serif";
     ctx.textAlign="center";
@@ -802,35 +816,52 @@ function draw() {
 
   drawPlayer();
 
-  // Fortschrittsanzeige.
-  const goal = objects.find(o=>o.type==="goal");
+  const goal=objects.find(o=>o.type==="goal");
+
   if (goal) {
-    const total = Math.max(1,worldHeight-100);
-    const progress = Math.max(0,Math.min(1,(worldHeight-100-player.y)/total));
+    const total=Math.max(1,worldHeight-100);
+    const progress=Math.max(0,Math.min(1,(worldHeight-100-player.y)/total));
 
     ctx.fillStyle="#ffffff22";
     ctx.fillRect(W-8,20,3,H-40);
+
     ctx.fillStyle="#ff7a00";
-    ctx.fillRect(W-8,20+(H-40)*(1-progress),3,(H-40)*progress);
+    ctx.fillRect(
+      W-8,
+      20+(H-40)*(1-progress),
+      3,
+      (H-40)*progress
+    );
   }
 
   if (paused) {
     ctx.fillStyle="#0009";
     ctx.fillRect(0,0,W,H);
+
     ctx.fillStyle="white";
     ctx.font="bold 32px sans-serif";
     ctx.textAlign="center";
     ctx.fillText("PAUSE",W/2,H/2);
   }
+
+  if (editing) {
+    ctx.fillStyle="#ff7a00";
+    ctx.font="bold 13px sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText("EDITOR-MODUS — Objekt auswählen und auf die Spielfläche tippen",W/2,H-15);
+  }
 }
 
-/* -------------------------------------------------------
+/* ======================================================
    MENÜ UND DIALOGE
-------------------------------------------------------- */
+   ====================================================== */
 
 function showDialog(title,message,buttonText,callback) {
   const overlay=$("overlay");
+
   overlay.classList.remove("hidden");
+  $("editorPanel").classList.remove("open");
+  editing=false;
 
   overlay.innerHTML=`
     <div class="dialog">
@@ -850,8 +881,11 @@ function showDialog(title,message,buttonText,callback) {
 function showMainMenu() {
   running=false;
   paused=false;
+  editing=false;
 
+  $("editorPanel").classList.remove("open");
   $("overlay").classList.remove("hidden");
+
   $("overlay").innerHTML=`
     <div class="dialog">
       <h1>PlattformJump</h1>
@@ -870,7 +904,10 @@ function showMainMenu() {
 
 function showLevelSelect() {
   const overlay=$("overlay");
+
   overlay.classList.remove("hidden");
+  $("editorPanel").classList.remove("open");
+  editing=false;
 
   let html=`
     <div class="dialog">
@@ -880,12 +917,19 @@ function showLevelSelect() {
   `;
 
   for (let i=0;i<49;i++) {
-    html+=`<button data-level="${i}" style="padding:10px 2px;background:${i<=bestScore?"#ff7a00":"#34363c"};color:${i<=bestScore?"#111":"white"}">${i+1}</button>`;
+    html+=`
+      <button data-level="${i}"
+        style="padding:10px 2px;background:${i<=bestScore?"#ff7a00":"#34363c"};color:${i<=bestScore?"#111":"white"}">
+        ${i+1}
+      </button>
+    `;
   }
 
   html+=`
       </div>
-      <div class="actions"><button id="backMenu">Zurück</button></div>
+      <div class="actions">
+        <button id="backMenu">Zurück</button>
+      </div>
     </div>
   `;
 
@@ -898,18 +942,20 @@ function showLevelSelect() {
   $("backMenu").onclick=showMainMenu;
 }
 
-/* -------------------------------------------------------
+/* ======================================================
    MIKROFON UND TONHÖHENERKENNUNG
-------------------------------------------------------- */
+   ====================================================== */
 
 async function startMicrophone() {
   try {
     microphoneStream=await navigator.mediaDevices.getUserMedia({audio:true});
+
     audioContext=new (window.AudioContext||window.webkitAudioContext)();
 
     const source=audioContext.createMediaStreamSource(microphoneStream);
     analyser=audioContext.createAnalyser();
     analyser.fftSize=4096;
+
     source.connect(analyser);
 
     microphoneEnabled=true;
@@ -921,15 +967,17 @@ async function startMicrophone() {
 }
 
 function detectPitch() {
-  if (!microphoneEnabled || !analyser) return;
+  if (!microphoneEnabled||!analyser) return;
 
   const buffer=new Float32Array(analyser.fftSize);
   analyser.getFloatTimeDomainData(buffer);
 
   let rms=0;
+
   for (let i=0;i<buffer.length;i++) {
     rms+=buffer[i]*buffer[i];
   }
+
   rms=Math.sqrt(rms/buffer.length);
 
   if (rms<.012) {
@@ -937,7 +985,6 @@ function detectPitch() {
     return;
   }
 
-  // Autokorrelation.
   let bestLag=-1;
   let bestCorrelation=0;
 
@@ -959,23 +1006,22 @@ function detectPitch() {
     }
   }
 
-  if (bestLag<0 || bestCorrelation<.005) {
+  if (bestLag<0||bestCorrelation<.005) {
     pitchStrength=0;
     return;
   }
 
   const frequency=audioContext.sampleRate/bestLag;
-
-  // Die Tonhöhe wird in eine Sprungstärke umgerechnet.
   const normalized=(frequency-100)/650;
+
   pitchStrength=Math.max(0,Math.min(1,normalized));
 
   $("status").textContent=`Tonhöhe: ${Math.round(frequency)} Hz`;
 }
 
-/* -------------------------------------------------------
+/* ======================================================
    NEIGUNGSSTEUERUNG
-------------------------------------------------------- */
+   ====================================================== */
 
 async function enableTilt() {
   try {
@@ -992,6 +1038,7 @@ async function enableTilt() {
     }
 
     window.addEventListener("deviceorientation",handleTilt);
+
     tiltEnabled=true;
     $("tiltButton").textContent="📱 Neigung aktiv";
     $("status").textContent="Neigung aktiv";
@@ -1002,6 +1049,7 @@ async function enableTilt() {
 
 function handleTilt(event) {
   if (event.gamma===null) return;
+
   orientationX=Math.max(-1,Math.min(1,(event.gamma-tiltCenter)/35));
 }
 
@@ -1011,61 +1059,46 @@ function calibrateTilt() {
   $("status").textContent="Gerät gerade halten!";
 }
 
-/* -------------------------------------------------------
-   TASTATUR UND TOUCH
-------------------------------------------------------- */
+/* ======================================================
+   PC-TASTATURSTEUERUNG
+   ====================================================== */
 
-window.addEventListener("keydown",event=>{
-  if (event.key==="ArrowLeft" || event.key.toLowerCase()==="a") keys.left=true;
-  if (event.key==="ArrowRight" || event.key.toLowerCase()==="d") keys.right=true;
+const keys={
+  left:false,
+  right:false
+};
 
-  if (
-    event.key==="ArrowUp" ||
-    event.key===" " ||
-    event.key.toLowerCase()==="w"
-  ) {
-    event.preventDefault();
-    jump(.65);
-  }
+if (desktopKeyboard) {
+  window.addEventListener("keydown",event=>{
+    if (event.key==="ArrowLeft") {
+      keys.left=true;
+      event.preventDefault();
+    }
 
-  if (event.key==="Escape") togglePause();
-});
+    if (event.key==="ArrowRight") {
+      keys.right=true;
+      event.preventDefault();
+    }
 
-window.addEventListener("keyup",event=>{
-  if (event.key==="ArrowLeft" || event.key.toLowerCase()==="a") keys.left=false;
-  if (event.key==="ArrowRight" || event.key.toLowerCase()==="d") keys.right=false;
-});
+    if (event.key==="Escape") {
+      togglePause();
+    }
+  });
 
-function bindHoldButton(id,key) {
-  const button=$(id);
+  window.addEventListener("keyup",event=>{
+    if (event.key==="ArrowLeft") keys.left=false;
+    if (event.key==="ArrowRight") keys.right=false;
+  });
 
-  const down=e=>{
-    e.preventDefault();
-    keys[key]=true;
-  };
-
-  const up=e=>{
-    e.preventDefault();
-    keys[key]=false;
-  };
-
-  button.addEventListener("pointerdown",down);
-  button.addEventListener("pointerup",up);
-  button.addEventListener("pointerleave",up);
-  button.addEventListener("pointercancel",up);
+  window.addEventListener("blur",()=>{
+    keys.left=false;
+    keys.right=false;
+  });
 }
 
-bindHoldButton("leftButton","left");
-bindHoldButton("rightButton","right");
-
-$("jumpButton").addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  jump(.7);
-});
-
-/* -------------------------------------------------------
-   LEVEL-EDITOR
-------------------------------------------------------- */
+/* ======================================================
+   EDITOR
+   ====================================================== */
 
 function saveCurrentLevel() {
   localStorage.setItem(
@@ -1075,9 +1108,35 @@ function saveCurrentLevel() {
 }
 
 function toggleEditor() {
-  editing=!editing;
-  $("editorPanel").classList.toggle("open",editing);
-  $("editorButton").textContent=editing?"🛠 Editor aktiv":"🛠 Editor";
+  if (!editing) {
+    // Wichtig: Das bisherige Menüfenster schließen.
+    $("overlay").classList.add("hidden");
+
+    // Editor nicht hinter dem Menü verstecken.
+    $("editorPanel").classList.add("open");
+
+    // Falls der Editor vom Startmenü aus geöffnet wird:
+    running=true;
+    paused=false;
+    gameOver=false;
+    won=false;
+
+    editing=true;
+
+    $("editorButton").textContent="🛠 Editor aktiv";
+    $("pauseButton").textContent="Ⅱ Pause";
+    $("status").textContent="Editor geöffnet";
+  } else {
+    editing=false;
+
+    $("editorPanel").classList.remove("open");
+    $("editorButton").textContent="🛠 Editor";
+
+    saveCurrentLevel();
+
+    running=true;
+    $("status").textContent="Spiel läuft";
+  }
 }
 
 canvas.addEventListener("pointerdown",event=>{
@@ -1090,14 +1149,26 @@ canvas.addEventListener("pointerdown",event=>{
 
   const type=$("objectType").value;
 
-  if (type==="platform" || type==="moving" || type==="trampoline") {
+  if (type==="platform"||type==="moving"||type==="trampoline") {
     objects.push(makePlatform(x-40,y,80,type));
   } else if (type==="spike") {
-    objects.push({type,x:x-15,y:y-18,w:30,h:18});
+    objects.push({
+      type,
+      x:x-15,
+      y:y-18,
+      w:30,
+      h:18
+    });
   } else if (type==="saw") {
     objects.push({
-      type,x,y,r:14,baseX:x,
-      phase:0,range:35,speed:1.5
+      type,
+      x,
+      y,
+      r:14,
+      baseX:x,
+      phase:0,
+      range:35,
+      speed:1.5
     });
   }
 
@@ -1108,15 +1179,18 @@ $("exportButton").onclick=()=>{
   const data=JSON.stringify({objects,worldHeight},null,2);
   const blob=new Blob([data],{type:"application/json"});
   const url=URL.createObjectURL(blob);
+
   const a=document.createElement("a");
   a.href=url;
   a.download=`plattformjump-level-${levelIndex+1}.json`;
   a.click();
+
   URL.revokeObjectURL(url);
 };
 
 $("importButton").onclick=()=>{
   const input=document.createElement("input");
+
   input.type="file";
   input.accept=".json,application/json";
 
@@ -1133,8 +1207,10 @@ $("importButton").onclick=()=>{
 
       objects=data.objects;
       worldHeight=data.worldHeight||1800;
+
       saveCurrentLevel();
       resetPlayer();
+
       alert("Level importiert!");
     } catch {
       alert("Die JSON-Datei ist ungültig.");
@@ -1146,20 +1222,26 @@ $("importButton").onclick=()=>{
 
 $("clearButton").onclick=()=>{
   if (!confirm("Möchtest du wirklich alle Objekte entfernen?")) return;
+
   objects=[];
   saveCurrentLevel();
 };
 
 $("editorDone").onclick=()=>{
   editing=false;
+
   $("editorPanel").classList.remove("open");
   $("editorButton").textContent="🛠 Editor";
+
   saveCurrentLevel();
+
+  running=true;
+  $("status").textContent="Spiel läuft";
 };
 
-/* -------------------------------------------------------
-   BUTTONS
-------------------------------------------------------- */
+/* ======================================================
+   BUTTONS UND MENÜAKTIONEN
+   ====================================================== */
 
 $("startButton").onclick=()=>loadLevel(0);
 $("menuLevelButton").onclick=showLevelSelect;
@@ -1169,33 +1251,34 @@ $("micButton").onclick=startMicrophone;
 $("tiltButton").onclick=enableTilt;
 $("calibrateButton").onclick=calibrateTilt;
 $("editorButton").onclick=toggleEditor;
-
 $("pauseButton").onclick=togglePause;
 
 function togglePause() {
-  if (!running && !paused) return;
+  if (editing) return;
+  if (!running&&!paused) return;
 
   paused=!paused;
+
   $("pauseButton").textContent=paused?"▶ Weiter":"Ⅱ Pause";
 }
 
-/* -------------------------------------------------------
+/* ======================================================
    SPIELSCHLEIFE
-------------------------------------------------------- */
+   ====================================================== */
 
 let lastTime=0;
 let gameTime=0;
-let pitchFrames=0;
 
 function loop(timestamp) {
-  const dt=lastTime ? (timestamp-lastTime)/1000 : 0;
+  const dt=lastTime?(timestamp-lastTime)/1000:0;
   lastTime=timestamp;
   gameTime+=dt;
 
-  if (running && !paused) {
+  if (running&&!paused&&!editing) {
     update(dt,gameTime);
 
     pitchFrames++;
+
     if (pitchFrames>=3) {
       detectPitch();
       pitchFrames=0;
@@ -1208,13 +1291,17 @@ function loop(timestamp) {
 
 requestAnimationFrame(loop);
 
-/* -------------------------------------------------------
+/* ======================================================
    INITIALISIERUNG
-------------------------------------------------------- */
+   ====================================================== */
 
 objects=buildLevel(0);
 resetPlayer();
 $("coinLabel").textContent="★ "+score;
+
+if (!desktopKeyboard) {
+  $("status").textContent="Stimme oder Neigung verwenden";
+}
 
 </script>
 </body>
