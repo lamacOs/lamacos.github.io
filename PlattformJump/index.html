@@ -3,1584 +3,1108 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f7f8fa">
-<title>PlattformJump — Singing Edition by lamacOs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PlattformJump — Singing Edition</title>
 <style>
-:root{
- --bg:#f7f8fa;--surface:#fff;--text:#17191d;
- --muted:#858b96;--accent:#ff7a00;--border:#e9ebef;
+:root {
+  --orange:#ff7a00;
+  --bg:#f5f6f8;
+  --panel:#ffffff;
+  --text:#17191d;
+  --muted:#777d87;
+  --border:#e7e9ed;
 }
-*{
- box-sizing:border-box;
- user-select:none;-webkit-user-select:none;
- -webkit-touch-callout:none;
- -webkit-tap-highlight-color:transparent;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow:hidden;user-select:none;-webkit-user-select:none;
 }
-html,body{
- margin:0;width:100%;height:100%;overflow:hidden;
- background:var(--bg);color:var(--text);
- font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- touch-action:none;overscroll-behavior:none;
+button,input,select{font:inherit}
+button{
+  border:0;border-radius:12px;padding:11px 16px;
+  background:#eceef1;color:var(--text);font-weight:700;
+  cursor:pointer;transition:.15s;
 }
-input,textarea,select{
- font:inherit;user-select:text;-webkit-user-select:text;
+button:active{transform:scale(.97)}
+button.primary{background:var(--orange);color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+#app{height:100dvh;display:flex;flex-direction:column}
+header{
+  height:58px;flex-shrink:0;background:white;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;
 }
-button{font:inherit;cursor:pointer;touch-action:manipulation}
-#app{position:fixed;inset:0;overflow:hidden}
-#game{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.hidden{display:none!important}
-.screen{
- position:absolute;inset:0;z-index:10;
- display:flex;align-items:center;justify-content:center;
- padding:20px;background:#f7f8faed;backdrop-filter:blur(16px);
+.logo{font-size:18px;font-weight:900;letter-spacing:-.7px}
+.logo span{color:var(--orange)}
+.headerRight{display:flex;align-items:center;gap:8px}
+.pill{
+  background:#f0f1f3;border-radius:30px;padding:7px 11px;
+  font-size:12px;font-weight:800;white-space:nowrap;
 }
-.panel{
- width:min(460px,100%);max-height:92%;overflow:auto;
- background:white;border:1px solid var(--border);
- border-radius:25px;padding:27px;
- box-shadow:0 12px 40px #0000000c;text-align:center;
-}
-.logo{font-size:37px;font-weight:950;letter-spacing:-2px}
-.logo span{color:var(--accent)}
-.byline{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1.5px}
-.subtitle{font-size:14px;color:var(--muted);line-height:1.65;margin:19px 0}
-.btn{
- display:block;width:100%;padding:14px;border:0;border-radius:12px;
- margin-top:10px;background:var(--accent);color:white;font-weight:800;
-}
-.btn.secondary{background:#f0f1f3;color:#20242a}
-.btn.ghost{background:white;border:1px solid var(--border);color:#666}
-.stats{display:flex;gap:8px;margin:20px 0}
-.stat{flex:1;background:#f6f7f9;border-radius:12px;padding:12px 5px}
-.stat strong{display:block;font-size:23px}
-.stat small{color:var(--muted);font-size:10px}
-.footer{font-size:10px;color:#a0a5ae;margin-top:18px}
-
+main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+#gameArea{flex:1;min-height:0;position:relative;background:#dcecff;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none}
 #hud{
- position:absolute;top:env(safe-area-inset-top,10px);left:0;right:0;
- display:none;justify-content:space-between;align-items:center;
- padding:12px;z-index:4;pointer-events:none;
+  position:absolute;top:12px;left:12px;right:12px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  pointer-events:none;gap:8px;
 }
-.hudbox{
- background:#ffffffed;border:1px solid var(--border);
- border-radius:12px;padding:10px 13px;font-size:12px;font-weight:800;
- box-shadow:0 3px 15px #0000000a;
+.hudGroup{display:flex;gap:7px;flex-wrap:wrap}
+.hudCard{
+  background:#ffffffed;border:1px solid #ffffff;border-radius:12px;
+  padding:8px 11px;box-shadow:0 3px 14px #0000000c;
+  font-size:12px;font-weight:800;
 }
-.hudbox span{color:var(--accent)}
-#hudRight{display:flex;gap:6px;pointer-events:auto}
-.smallbtn{
- background:white;border:1px solid var(--border);
- padding:10px 13px;border-radius:11px;font-weight:800;
+#pitchValue{font-size:18px;color:var(--orange)}
+#micStatus{color:#777}
+#bottomBar{
+  flex-shrink:0;background:white;border-top:1px solid var(--border);
+  padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;
 }
-#voiceHUD{
- position:absolute;top:76px;left:50%;transform:translateX(-50%);
- width:min(310px,85vw);z-index:4;display:none;
- background:#ffffffed;border:1px solid var(--border);
- border-radius:15px;padding:10px 13px;text-align:center;
- box-shadow:0 3px 15px #0000000a;
+#bottomBar .left,#bottomBar .right{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}
+.overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:#10172255;z-index:5;
 }
-#pitchLabel{font-size:12px;font-weight:900}
-#pitchHz{color:var(--accent)}
-#voiceMeter{
- height:7px;background:#eceef1;border-radius:20px;
- overflow:hidden;margin-top:8px;
+.modal{
+  background:white;border-radius:22px;padding:24px;width:min(460px,100%);
+  max-height:90%;overflow:auto;box-shadow:0 20px 70px #0003;
 }
-#voiceFill{
- width:0;height:100%;background:var(--accent);
- border-radius:20px;transition:width .08s;
-}
-#voiceStatus{font-size:10px;color:var(--muted);margin-top:5px}
-#toast{
- position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
- background:#20242a;color:white;border-radius:25px;
- padding:11px 18px;font-size:12px;opacity:0;
- pointer-events:none;z-index:30;transition:opacity .2s;
- white-space:nowrap;
-}
-
-/* Levelauswahl */
-#levelGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:20px 0}
-.level{
- border:1px solid var(--border);border-radius:9px;
- padding:10px 0;background:#f6f7f9;font-weight:800;
-}
-.level.open{background:#fff0e4;color:var(--accent);border-color:#ffd0a6}
-.level:disabled{opacity:.3}
-
-/* Editor */
-#editorBar{
- position:absolute;z-index:7;top:0;left:0;right:0;
- background:#ffffffed;backdrop-filter:blur(14px);
- border-bottom:1px solid var(--border);padding:8px;display:none;
-}
-.editorTop{display:flex;gap:6px;align-items:center;overflow-x:auto}
-.editorTop button,.editorTop select{
- flex-shrink:0;border:1px solid var(--border);
- background:white;padding:9px 11px;border-radius:9px;
- font-size:11px;font-weight:800;
-}
-.editorTop button.active{background:var(--accent);color:white}
-#editorInfo{font-size:10px;color:var(--muted);margin:7px 3px 0}
+.modal h1{font-size:30px;letter-spacing:-1.5px;margin:0 0 7px}
+.modal h1 span{color:var(--orange)}
+.modal p{color:var(--muted);line-height:1.5;font-size:14px}
+.modalActions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.modalActions button{flex:1;min-width:120px}
+.hidden{display:none!important}
 #editorPanel{
- position:absolute;z-index:8;bottom:0;left:0;right:0;
- max-height:47%;overflow:auto;background:white;
- border-top:1px solid var(--border);padding:13px;display:none;
+  position:absolute;z-index:4;right:10px;top:72px;bottom:10px;
+  width:min(300px,calc(100% - 20px));background:white;border:1px solid var(--border);
+  border-radius:16px;padding:13px;overflow:auto;box-shadow:0 8px 30px #0002;
 }
-.editorGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.field{display:flex;flex-direction:column;gap:4px;text-align:left}
-.field label{font-size:10px;font-weight:800;color:#777}
+#editorPanel h3{margin:2px 0 12px}
+.field{display:flex;flex-direction:column;gap:4px;margin:9px 0}
+.field label{font-size:11px;color:var(--muted);font-weight:800}
 .field input,.field select{
- width:100%;min-width:0;border:1px solid var(--border);
- border-radius:8px;padding:9px;background:#f8f9fa;font-size:12px;
+  border:1px solid var(--border);border-radius:9px;padding:9px;width:100%;background:#fafafa;
 }
-.editorActions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
-.editorActions button{
- border:0;background:#f0f1f3;border-radius:9px;
- padding:10px 13px;font-size:11px;font-weight:800;
+.editorGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.editorGrid button{font-size:12px;padding:9px 5px}
+#toast{
+  position:absolute;bottom:75px;left:50%;transform:translateX(-50%);
+  background:#17191d;color:white;padding:10px 15px;border-radius:12px;
+  font-size:13px;font-weight:700;z-index:10;pointer-events:none;
+  opacity:0;transition:opacity .2s;
 }
-.editorActions button.primary{background:var(--accent);color:white}
-#jsonArea{
- width:100%;height:110px;margin-top:10px;
- border:1px solid var(--border);border-radius:10px;
- padding:10px;font-family:monospace;font-size:11px;
- background:#f8f9fa;resize:vertical;
-}
-#sensitivity{
- width:100%;accent-color:var(--accent);
-}
-@media(max-width:500px){
- .panel{padding:23px 18px}
- .logo{font-size:33px}
- #editorPanel{max-height:55%}
+#toast.show{opacity:1}
+@media(max-width:600px){
+  header{height:52px;padding:0 10px}
+  .logo{font-size:16px}
+  #bottomBar{align-items:flex-start}
+  #bottomBar button{padding:9px 11px;font-size:12px}
+  .hudCard{padding:7px 9px}
 }
 </style>
 </head>
 <body>
 <div id="app">
-<canvas id="game"></canvas>
-
-<div id="hud">
- <div class="hudbox">LEVEL <span id="levelText">1 / 49</span></div>
- <div id="hudRight">
-  <div class="hudbox">Tode <span id="deathText">0</span></div>
-  <button class="smallbtn" id="muteBtn">♫</button>
-  <button class="smallbtn" id="pauseBtn">Ⅱ</button>
- </div>
-</div>
-
-<div id="voiceHUD">
- <div id="pitchLabel">🎤 DEINE STIMME: <span id="pitchHz">-- Hz</span></div>
- <div id="voiceMeter"><div id="voiceFill"></div></div>
- <div id="voiceStatus">Warte auf deinen Gesang ...</div>
-</div>
-
-<div id="toast"></div>
-
-<!-- EDITOR -->
-<div id="editorBar">
- <div class="editorTop">
-  <button id="editorBack">← Menü</button>
-  <select id="objectType">
-   <option value="platform">Plattform</option>
-   <option value="moving">Bewegliche Plattform</option>
-   <option value="spike">Stacheln</option>
-   <option value="saw">Säge</option>
-   <option value="trampoline">Trampolin</option>
-   <option value="goal">Zielportal</option>
-  </select>
-  <button id="placeMode" class="active">+ Platzieren</button>
-  <button id="editMode">✥ Verschieben</button>
-  <button id="deleteMode">⌫ Löschen</button>
-  <button id="editorTest">▶ Testen</button>
- </div>
- <div id="editorInfo">Tippe auf die Spielfläche, um ein Objekt zu platzieren.</div>
-</div>
-
-<div id="editorPanel">
- <div style="font-size:13px;font-weight:900;margin-bottom:10px">OBJEKT-EIGENSCHAFTEN</div>
- <div class="editorGrid">
-  <div class="field"><label>X</label><input id="propX" type="number"></div>
-  <div class="field"><label>Y</label><input id="propY" type="number"></div>
-  <div class="field"><label>Breite</label><input id="propW" type="number"></div>
-  <div class="field"><label>Höhe</label><input id="propH" type="number"></div>
-  <div class="field"><label>Ausrichtung</label>
-   <select id="propRotation">
-    <option value="0">0°</option><option value="90">90°</option>
-    <option value="180">180°</option><option value="270">270°</option>
-   </select>
+<header>
+  <div class="logo">PLATTFORM<span>JUMP</span></div>
+  <div class="headerRight">
+    <div class="pill" id="levelLabel">LEVEL 1 / 49</div>
+    <button id="menuButton">Menü</button>
   </div>
-  <div class="field"><label>Bewegung</label>
-   <select id="propMovement">
-    <option value="none">Keine</option>
-    <option value="horizontal">Horizontal</option>
-    <option value="vertical">Vertikal</option>
-   </select>
+</header>
+
+<main>
+  <div id="gameArea">
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+      <div class="hudGroup">
+        <div class="hudCard">🎤 <span id="micStatus">Mikrofon aus</span></div>
+        <div class="hudCard">Tonhöhe <span id="pitchValue">—</span></div>
+      </div>
+      <div class="hudGroup">
+        <div class="hudCard">🏆 <span id="progressLabel">0 / 49</span></div>
+      </div>
+    </div>
+
+    <div id="editorPanel" class="hidden">
+      <h3>Level-Editor</h3>
+      <div class="small">Objekt auswählen und anschließend im Spielfeld platzieren.</div>
+      <div class="editorGrid" style="margin-top:12px">
+        <button data-type="platform">Plattform</button>
+        <button data-type="moving">Bewegt</button>
+        <button data-type="spike">Stacheln</button>
+        <button data-type="saw">Säge</button>
+        <button data-type="trampoline">Trampolin</button>
+        <button data-type="goal">Ziel</button>
+      </div>
+      <div class="field">
+        <label>Ausgewählter Objekttyp</label>
+        <input id="objectType" value="platform" readonly>
+      </div>
+      <div class="field"><label>X</label><input id="objX" type="number" value="200"></div>
+      <div class="field"><label>Y</label><input id="objY" type="number" value="400"></div>
+      <div class="field"><label>Breite</label><input id="objW" type="number" value="120"></div>
+      <div class="field"><label>Höhe</label><input id="objH" type="number" value="18"></div>
+      <div class="field"><label>Rotation (Grad)</label><input id="objR" type="number" value="0"></div>
+      <div class="field"><label>Bewegungsweite</label><input id="objRange" type="number" value="100"></div>
+      <div class="field"><label>Bewegungsgeschwindigkeit</label><input id="objSpeed" type="number" value="1"></div>
+      <div class="field"><label>Trampolinkraft</label><input id="objPower" type="number" value="19"></div>
+      <div class="modalActions">
+        <button class="primary" id="placeObject">Objekt platzieren</button>
+        <button id="deleteObject">Letztes löschen</button>
+      </div>
+      <div class="modalActions">
+        <button id="exportLevel">JSON exportieren</button>
+        <button id="importLevel">JSON importieren</button>
+      </div>
+      <input id="jsonFile" type="file" accept=".json,application/json" class="hidden">
+      <div class="modalActions">
+        <button id="closeEditor">Editor schließen</button>
+      </div>
+      <p class="small">Tipp: Du kannst Objekte auch direkt im Spielfeld anklicken, um sie auszuwählen und zu verschieben.</p>
+    </div>
+
+    <div class="overlay" id="startScreen">
+      <div class="modal">
+        <h1>PLATTFORM<span>JUMP</span></h1>
+        <p><b>SINGING EDITION</b> · by lamacOs</p>
+        <p>Steuere deine Spielfigur mit deiner Stimme! Je höher du singst, desto stärker wird dein Sprung.</p>
+        <div class="modalActions">
+          <button class="primary" id="startButton">Spiel starten</button>
+          <button id="levelSelectButton">Level auswählen</button>
+        </div>
+        <div class="modalActions">
+          <button id="editorButton">Level-Editor</button>
+          <button id="howButton">So funktioniert's</button>
+        </div>
+        <p class="small">Das Mikrofon wird erst nach deiner Zustimmung aktiviert. Am besten funktioniert das Spiel über HTTPS oder localhost.</p>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="levelScreen">
+      <div class="modal">
+        <h1>Level auswählen</h1>
+        <p>Wähle eines der 49 Level aus.</p>
+        <div id="levelGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:7px"></div>
+        <div class="modalActions"><button id="levelBack">Zurück</button></div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="helpScreen">
+      <div class="modal">
+        <h1>So funktioniert's</h1>
+        <p>🎤 <b>Tiefe Stimme:</b> kleiner Sprung.</p>
+        <p>🎵 <b>Hohe Stimme:</b> kräftiger und schneller Sprung.</p>
+        <p>🗣️ <b>Länger singen:</b> Bei gehaltenem Ton kann die Figur erneut springen, sobald sie wieder auf einer Plattform landet.</p>
+        <p>↔️ <b>Bewegen:</b> Nutze A/D, die Pfeiltasten oder die Neigung deines Geräts.</p>
+        <p>⚠️ Berührst du Stacheln, Sägen oder die seitlichen Grenzen, musst du von vorne beginnen.</p>
+        <div class="modalActions"><button id="helpBack">Zurück</button></div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="winScreen">
+      <div class="modal">
+        <h1>Level geschafft! 🎉</h1>
+        <p id="winText">Du hast das Level geschafft!</p>
+        <div class="modalActions">
+          <button class="primary" id="nextLevel">Nächstes Level</button>
+          <button id="winMenu">Menü</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
   </div>
-  <div class="field"><label>Bewegungsweite</label><input id="propRange" type="number"></div>
-  <div class="field"><label>Geschwindigkeit</label><input id="propSpeed" type="number" step=".1"></div>
-  <div class="field"><label>Trampolin-Kraft</label><input id="propPower" type="number"></div>
- </div>
- <div class="editorActions">
-  <button class="primary" id="applyProps">Anwenden</button>
-  <button id="deleteSelected">Löschen</button>
-  <button id="addFloor">Startplattform</button>
-  <button id="exportBtn">JSON exportieren</button>
-  <button id="importBtn">JSON importieren</button>
- </div>
- <textarea id="jsonArea" placeholder="JSON hier einfügen oder exportieren ..."></textarea>
-</div>
 
-<!-- START -->
-<div class="screen" id="startScreen">
- <div class="panel">
-  <div class="logo">PLATTFORM<span>JUMP.</span></div>
-  <div class="byline">SINGING EDITION · BY lamacOs</div>
-  <p class="subtitle">
-   Dein Mund ist dein Controller.<br>
-   Singe dich durch 49 verrückte Level!
-  </p>
-  <div class="stats">
-   <div class="stat"><strong>49</strong><small>LEVEL</small></div>
-   <div class="stat"><strong id="savedStat">1</strong><small>FREI</small></div>
-   <div class="stat"><strong id="bestStat">0</strong><small>TODE</small></div>
+  <div id="bottomBar">
+    <div class="left">
+      <button class="primary" id="micButton">🎤 Mikrofon starten</button>
+      <button id="leftButton">◀</button>
+      <button id="rightButton">▶</button>
+    </div>
+    <div class="right">
+      <span class="small" id="voiceInfo">Warte auf Stimme …</span>
+      <button id="restartButton">↻ Neustart</button>
+    </div>
   </div>
-  <button class="btn" id="playBtn">🎤 MIKROFON STARTEN</button>
-  <button class="btn secondary" id="selectBtn">Level auswählen</button>
-  <button class="btn secondary" id="editorBtn">Level-Editor öffnen</button>
-  <button class="btn ghost" id="helpBtn">Spielanleitung</button>
-  <div class="footer">PLATTFORMJUMP · by lamacOs</div>
- </div>
-</div>
-
-<!-- LEVELAUSWAHL -->
-<div class="screen hidden" id="selectScreen">
- <div class="panel">
-  <div class="logo" style="font-size:30px">LEVEL <span>SELECT</span></div>
-  <p class="subtitle">Wähle ein freigeschaltetes Level.</p>
-  <div id="levelGrid"></div>
-  <button class="btn secondary" id="backSelect">Zurück</button>
- </div>
-</div>
-
-<!-- HILFE -->
-<div class="screen hidden" id="helpScreen">
- <div class="panel">
-  <div class="logo" style="font-size:30px">HOW TO <span>SING</span></div>
-  <p class="subtitle" style="text-align:left">
-   🎤 <b>Singen:</b> Das Mikrofon erkennt die Tonhöhe deiner Stimme.<br><br>
-   🔉 <b>Tiefer Ton:</b> Kleinerer Sprung und geringere Geschwindigkeit.<br><br>
-   🔊 <b>Hoher Ton:</b> Höherer Sprung und mehr Geschwindigkeit.<br><br>
-   🚀 <b>Weiter singen:</b> Wenn du einen Ton hältst, kannst du nach kurzer Zeit erneut springen. Eine Tonhöhenänderung beeinflusst den nächsten Sprung.<br><br>
-   ↔ <b>Richtung:</b> Neige dein Gerät nach links oder rechts. Am PC helfen A/D oder die Pfeiltasten.<br><br>
-   🧱 <b>Wände:</b> Berühren bedeutet Neustart.<br><br>
-   🟢 <b>Trampoline:</b> Geben dir einen starken Extrasprung.
-  </p>
-  <div class="field">
-   <label>Mikrofon-Empfindlichkeit</label>
-   <input id="sensitivity" type="range" min="0.005" max="0.08" step="0.005" value="0.018">
-  </div>
-  <button class="btn" id="backHelp">Verstanden</button>
- </div>
-</div>
-
-<!-- PAUSE -->
-<div class="screen hidden" id="pauseScreen">
- <div class="panel">
-  <div class="logo">PAUSE<span>.</span></div>
-  <button class="btn" id="resumeBtn">Weiter spielen</button>
-  <button class="btn secondary" id="restartBtn">Level neu starten</button>
-  <button class="btn ghost" id="menuBtn">Hauptmenü</button>
- </div>
-</div>
-
-<!-- SIEG -->
-<div class="screen hidden" id="winScreen">
- <div class="panel">
-  <div class="logo">LEVEL <span>CLEAR!</span></div>
-  <p class="subtitle" id="winDescription">Geschafft!</p>
-  <div class="stats">
-   <div class="stat"><strong id="winLevel">1</strong><small>LEVEL</small></div>
-   <div class="stat"><strong id="winDeaths">0</strong><small>TODE</small></div>
-  </div>
-  <button class="btn" id="nextBtn">Nächstes Level →</button>
-  <button class="btn secondary" id="winMenuBtn">Hauptmenü</button>
- </div>
-</div>
+</main>
 </div>
 
 <script>
 "use strict";
 
-/* =====================================================
+/* =========================================================
    PLATTFORMJUMP — SINGING EDITION
-   by lamacOs
-   ===================================================== */
+   Vollständiges Spiel in einer HTML-Datei
+========================================================= */
 
-const $=id=>document.getElementById(id);
-const canvas=$("game");
-const ctx=canvas.getContext("2d");
+const $ = id => document.getElementById(id);
+const canvas = $("game");
+const ctx = canvas.getContext("2d");
 
-const W=900,H=1500;
-let scale=1,ox=0,oy=0;
+let W = 900, H = 600;
+let dpr = 1;
+let running = false;
+let gameStarted = false;
+let editorMode = false;
+let selectedType = "platform";
+let selectedObject = null;
+let cameraY = 0;
+let levelIndex = 0;
+let completed = new Set();
+let lastTime = 0;
+let toastTimer = null;
 
-let running=false,paused=false,dead=false,won=false;
-let editor=false,editorMode="place",selected=-1,dragging=false;
-let currentLevel=1,unlocked=1,deaths=0;
-let worldHeight=3000,camera=0,shake=0;
-
-let direction=1;
-let tiltStrength=0;
-let particles=[],platforms=[],hazards=[],saws=[],trampolines=[];
-let goal={x:400,y:100,w:100,h:100};
-
-let player={
- x:430,y:1300,w:34,h:38,
- vx:0,vy:0,sx:1,sy:1,landed:false
+const player = {
+  x:80,y:300,w:25,h:31,vx:0,vy:0,
+  grounded:false,dead:false,color:"#ff7a00"
 };
 
-let deathTimer=0,lastTime=0;
-let audio=null,muted=false;
-let editorObjects=[],customLevels={};
+let level = {objects:[],height:1400};
+let keys = {};
+let touchLeft = false;
+let touchRight = false;
+let orientationX = 0;
 
-/* Mikrofon */
-let micStream=null,micContext=null,analyser=null;
-let micData=null,micEnabled=false;
-let currentPitch=0,voiceVolume=0;
-let lastVoiceJump=0,lastVoiced=0;
-let lastPitch=0;
-let sensitivity=.018;
-let pitchHistory=[];
-let microphoneStarting=false;
-
-const themes=[
- ["#f7f8fa","#333b48","#ff7a00","#ef4d4d"],
- ["#f0f5ff","#344d70","#ff7a00","#e84d67"],
- ["#f5f0ff","#514477","#ff7a00","#e65375"],
- ["#effaf7","#315c55","#ff7a00","#ed5961"],
- ["#fff7ef","#655044","#ff7a00","#ed4d4d"],
- ["#f2f3f8","#30354c","#ff7a00","#e54c69"],
- ["#eff8fc","#34556b","#ff7a00","#ef5050"]
-];
-
-let theme={
- bg:themes[0][0],platform:themes[0][1],
- accent:themes[0][2],hazard:themes[0][3],grid:"#e6e9ed"
-};
-
-/* 49 Levelkonfigurationen */
-const configs=[
-[6,150,3,0,0,120],[6,170,4,0,0,110],
-[7,180,4,0,0,105],[7,190,5,0,0,100],
-[8,200,5,1,0,95],[8,210,6,1,0,90],
-[9,215,6,1,1,90],[9,220,7,1,1,85],
-[10,225,7,2,1,80],[10,230,8,2,1,75],
-[10,235,8,2,1,75],[11,240,8,3,2,72],
-[11,245,9,3,2,70],[12,250,9,3,2,68],
-[12,250,10,4,2,68],[12,255,10,4,2,65],
-[13,260,10,4,3,65],[13,260,11,5,3,62],
-[13,265,11,5,3,60],[14,270,11,5,3,60],
-[14,270,12,6,3,58],[14,275,12,6,4,58],
-[15,280,12,6,4,55],[15,280,13,7,4,55],
-[15,285,13,7,4,53],[15,290,13,7,4,52],
-[16,290,14,8,5,52],[16,295,14,8,5,50],
-[16,300,14,8,5,48],[17,300,15,9,5,48],
-[17,305,15,9,5,46],[17,310,15,9,6,45],
-[18,310,16,10,6,45],[18,315,16,10,6,43],
-[18,320,16,10,6,42],[19,320,17,11,6,42],
-[19,325,17,11,7,40],[19,330,17,11,7,40],
-[20,330,18,12,7,38],[20,335,18,12,7,38],
-[20,340,18,12,8,36],[21,340,19,13,8,36],
-[21,345,19,13,8,35],[21,350,19,13,8,34],
-[22,350,20,14,9,34],[22,355,20,14,9,32],
-[22,360,21,15,9,30],[23,360,21,15,10,28],
-[24,365,22,16,10,26]
-];
+const gravity = 0.48;
+let currentPitch = 0;
+let pitchStrength = 0;
+let lastJumpTime = 0;
+let micEnabled = false;
+let audioContext = null;
+let analyser = null;
+let micStream = null;
+let audioData = null;
+let pitchTimer = 0;
+let lastVoiceDetected = 0;
+let micStarting = false;
 
 function resize(){
- const dpr=Math.min(devicePixelRatio||1,2);
- canvas.width=Math.round(innerWidth*dpr);
- canvas.height=Math.round(innerHeight*dpr);
- canvas.style.width=innerWidth+"px";
- canvas.style.height=innerHeight+"px";
- scale=Math.min(innerWidth/W,innerHeight/H);
- ox=(innerWidth-W*scale)/2;
- oy=(innerHeight-H*scale)/2;
- ctx.setTransform(dpr,0,0,dpr,0,0);
+  const rect = $("gameArea").getBoundingClientRect();
+  W = Math.max(320,rect.width);
+  H = Math.max(300,rect.height);
+  dpr = Math.min(window.devicePixelRatio || 1,2);
+  canvas.width = Math.round(W*dpr);
+  canvas.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-addEventListener("resize",resize);
+window.addEventListener("resize",resize);
 resize();
 
-/* Browser-Schutz */
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("selectstart",e=>{
- if(!e.target.matches("input,textarea"))e.preventDefault();
+/* ---------------- LEVEL GENERATION ---------------- */
+
+function makeObject(type,x,y,w,h,extra={}){
+  return {
+    type,x,y,w,h,
+    rotation:extra.rotation || 0,
+    range:extra.range ?? 100,
+    speed:extra.speed ?? 1,
+    power:extra.power ?? 19,
+    phase:extra.phase || 0,
+    baseX:x,baseY:y,
+    selected:false
+  };
+}
+
+function generateLevel(index){
+  const objects=[];
+  const difficulty=index+1;
+  const height=1500+difficulty*105;
+
+  objects.push(makeObject("platform",20,height-50,210,22));
+  objects.push(makeObject("platform",W-230,height-50,210,22));
+
+  let y=height-190;
+  let x=80;
+
+  for(let i=0;i<9+difficulty;i++){
+    const gap=125+Math.min(difficulty*3,85);
+    x += (i%2===0 ? gap : -gap);
+    x=Math.max(30,Math.min(W-180,x));
+
+    let type="platform";
+    if(difficulty>2 && i%5===3) type="moving";
+    if(difficulty>4 && i%7===4) type="trampoline";
+
+    const width=Math.max(65,145-difficulty*1.1);
+    const obj=makeObject(type,x,y,width,18,{
+      range:65+difficulty*2,
+      speed:0.7+difficulty*.035,
+      power:20+difficulty*.25
+    });
+    objects.push(obj);
+
+    if(difficulty>1 && i%4===2){
+      objects.push(makeObject("spike",x+width+20,y-25,35,25));
+    }
+    if(difficulty>5 && i%8===5){
+      objects.push(makeObject("saw",x+width/2,y-55,34,34,{
+        range:45+difficulty,speed:1+difficulty*.04
+      }));
+    }
+    y-=gap+35;
+  }
+
+  objects.push(makeObject("goal",W/2-24,Math.max(70,y-100),48,65));
+  return {objects,height};
+}
+
+function loadLevel(index){
+  levelIndex=Math.max(0,Math.min(48,index));
+  const saved=localStorage.getItem("pj_level_"+levelIndex);
+  if(saved){
+    try{
+      const parsed=JSON.parse(saved);
+      if(parsed && Array.isArray(parsed.objects) && parsed.height){
+        level=parsed;
+      }else{
+        level=generateLevel(levelIndex);
+      }
+    }catch{
+      level=generateLevel(levelIndex);
+    }
+  }else{
+    level=generateLevel(levelIndex);
+  }
+  resetPlayer();
+  $("levelLabel").textContent=`LEVEL ${levelIndex+1} / 49`;
+  $("progressLabel").textContent=`${completed.size} / 49`;
+  $("levelGrid").innerHTML="";
+  for(let i=0;i<49;i++){
+    const b=document.createElement("button");
+    b.textContent=i+1;
+    b.style.padding="9px 0";
+    b.style.fontSize="12px";
+    if(completed.has(i)) b.style.background="#d8f6df";
+    if(i===levelIndex) b.style.background="var(--orange)",b.style.color="white";
+    b.addEventListener("click",()=>{
+      loadLevel(i);
+      hideScreens();
+      gameStarted=true;
+      running=true;
+    });
+    $("levelGrid").appendChild(b);
+  }
+  saveCurrentLevel();
+}
+
+function saveCurrentLevel(){
+  try{
+    localStorage.setItem("pj_level_"+levelIndex,JSON.stringify(level));
+  }catch(e){}
+}
+
+function resetPlayer(){
+  player.x=75;
+  player.y=level.height-125;
+  player.vx=0;
+  player.vy=0;
+  player.grounded=false;
+  player.dead=false;
+  cameraY=Math.max(0,level.height-H);
+}
+
+function restartLevel(){
+  resetPlayer();
+  showToast("Level neu gestartet");
+}
+
+/* ---------------- SCREENS ---------------- */
+
+function hideScreens(){
+  ["startScreen","levelScreen","helpScreen","winScreen"].forEach(id=>{
+    $(id).classList.add("hidden");
+  });
+}
+
+function showMenu(){
+  running=false;
+  gameStarted=false;
+  hideScreens();
+  $("startScreen").classList.remove("hidden");
+}
+
+$("startButton").addEventListener("click",()=>{
+  loadLevel(levelIndex);
+  hideScreens();
+  gameStarted=true;
+  running=true;
+  toast("Viel Erfolg! 🎤");
 });
-document.addEventListener("dragstart",e=>e.preventDefault());
-document.addEventListener("dblclick",e=>e.preventDefault());
-document.addEventListener("gesturestart",e=>e.preventDefault());
-document.addEventListener("gesturechange",e=>e.preventDefault());
-document.addEventListener("gestureend",e=>e.preventDefault());
 
-let lastTouchEnd=0;
-document.addEventListener("touchend",e=>{
- const now=Date.now();
- if(now-lastTouchEnd<=350)e.preventDefault();
- lastTouchEnd=now;
-},{passive:false});
+$("menuButton").addEventListener("click",showMenu);
+$("restartButton").addEventListener("click",restartLevel);
 
-/* Audioeffekte */
-function initAudio(){
- if(audio)return;
- try{
-  audio=new(window.AudioContext||window.webkitAudioContext)();
-  if(audio.state==="suspended")audio.resume();
- }catch(e){}
-}
-function tone(f,d=.12,type="sine",vol=.05){
- if(!audio||muted)return;
- const o=audio.createOscillator(),g=audio.createGain();
- o.type=type;o.frequency.value=f;
- g.gain.setValueAtTime(vol,audio.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
- o.connect(g);g.connect(audio.destination);
- o.start();o.stop(audio.currentTime+d);
-}
-function soundJump(pitch){
- tone(200+pitch*.45,.13,"sine",.065);
-}
-function soundDeath(){tone(170,.3,"sawtooth",.07)}
-function soundWin(){
- [440,550,660,880].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*110));
-}
-function soundTrampoline(){tone(650,.18,"triangle",.09)}
+$("levelSelectButton").addEventListener("click",()=>{
+  $("startScreen").classList.add("hidden");
+  $("levelScreen").classList.remove("hidden");
+});
 
-/* =====================================================
-   MIKROFON UND TONERKENNUNG
-   ===================================================== */
+$("levelBack").addEventListener("click",()=>{
+  $("levelScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+});
 
-/*
- Autokorrelation erkennt die Grundfrequenz einer Stimme.
- Das ist keine Spracherkennung: Es werden nur Tonhöhe und
- Lautstärke ausgewertet. Die Audiodaten bleiben lokal.
-*/
+$("howButton").addEventListener("click",()=>{
+  $("startScreen").classList.add("hidden");
+  $("helpScreen").classList.remove("hidden");
+});
+
+$("helpBack").addEventListener("click",()=>{
+  $("helpScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+});
+
+$("winMenu").addEventListener("click",showMenu);
+
+$("nextLevel").addEventListener("click",()=>{
+  if(levelIndex<48){
+    loadLevel(levelIndex+1);
+    hideScreens();
+    running=true;
+    gameStarted=true;
+  }else{
+    showToast("Du hast alle 49 Level geschafft! 🏆");
+    showMenu();
+  }
+});
+
+/* ---------------- MICROPHONE / PITCH ---------------- */
 
 async function startMicrophone(){
- if(micEnabled)return true;
- if(microphoneStarting)return false;
- microphoneStarting=true;
+  if(micStarting || micEnabled) return;
+  micStarting=true;
+  $("micButton").disabled=true;
+  $("micButton").textContent="Mikrofon wird gestartet …";
 
- try{
-  if(!navigator.mediaDevices?.getUserMedia){
-   throw new Error("Mikrofonzugriff benötigt HTTPS oder localhost.");
+  try{
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      throw new Error("Dein Browser unterstützt den Mikrofonzugriff hier nicht. Öffne das Spiel über HTTPS oder localhost.");
+    }
+
+    micStream=await navigator.mediaDevices.getUserMedia({
+      audio:{
+        echoCancellation:false,
+        noiseSuppression:false,
+        autoGainControl:false
+      }
+    });
+
+    const AudioCtx=window.AudioContext || window.webkitAudioContext;
+    audioContext=new AudioCtx();
+    if(audioContext.state==="suspended") await audioContext.resume();
+
+    const source=audioContext.createMediaStreamSource(micStream);
+    analyser=audioContext.createAnalyser();
+    analyser.fftSize=4096;
+    analyser.smoothingTimeConstant=0;
+    source.connect(analyser);
+    audioData=new Float32Array(analyser.fftSize);
+
+    micEnabled=true;
+    $("micStatus").textContent="Mikrofon aktiv";
+    $("micStatus").style.color="#159447";
+    $("micButton").textContent="🎤 Mikrofon aktiv";
+    $("voiceInfo").textContent="Sing einen Ton!";
+    toast("Mikrofon erfolgreich aktiviert!");
+  }catch(err){
+    console.error(err);
+    $("micStatus").textContent="Mikrofonfehler";
+    $("voiceInfo").textContent=err.message || "Mikrofon konnte nicht gestartet werden";
+    $("micButton").textContent="🎤 Erneut versuchen";
+    toast("Mikrofon konnte nicht gestartet werden");
+  }finally{
+    micStarting=false;
+    $("micButton").disabled=false;
   }
-
-  micStream=await navigator.mediaDevices.getUserMedia({
-   audio:{
-    echoCancellation:false,
-    noiseSuppression:false,
-    autoGainControl:false
-   }
-  });
-
-  micContext=new(window.AudioContext||window.webkitAudioContext)();
-  await micContext.resume();
-
-  const source=micContext.createMediaStreamSource(micStream);
-  analyser=micContext.createAnalyser();
-  analyser.fftSize=4096;
-  analyser.smoothingTimeConstant=.15;
-  source.connect(analyser);
-
-  micData=new Float32Array(analyser.fftSize);
-  micEnabled=true;
-  $("voiceStatus").textContent="🎤 Mikrofon bereit – sing los!";
-  microphoneStarting=false;
-  return true;
-
- }catch(e){
-  microphoneStarting=false;
-  showToast("Mikrofonfehler: "+e.message);
-  return false;
- }
 }
 
-function stopMicrophone(){
- if(micStream){
-  micStream.getTracks().forEach(t=>t.stop());
- }
- if(micContext){
-  micContext.close().catch(()=>{});
- }
- micStream=null;micContext=null;analyser=null;
- micData=null;micEnabled=false;
- currentPitch=0;voiceVolume=0;
-}
+$("micButton").addEventListener("click",startMicrophone);
 
 function detectPitch(){
- if(!analyser||!micData)return 0;
+  if(!micEnabled || !analyser || !audioData || !audioContext) return;
 
- analyser.getFloatTimeDomainData(micData);
+  analyser.getFloatTimeDomainData(audioData);
 
- let rms=0;
- for(let i=0;i<micData.length;i++){
-  rms+=micData[i]*micData[i];
- }
- rms=Math.sqrt(rms/micData.length);
- voiceVolume=rms;
-
- $("voiceFill").style.width=Math.min(100,rms*1800)+"%";
-
- if(rms<sensitivity){
-  currentPitch=0;
-  $("pitchHz").textContent="-- Hz";
-  $("voiceStatus").textContent="Warte auf deinen Gesang ...";
-  return 0;
- }
-
- const pitch=autoCorrelate(micData,micContext.sampleRate);
-
- if(pitch<65||pitch>1200){
-  $("voiceStatus").textContent="Ton nicht eindeutig erkannt";
-  return 0;
- }
-
- currentPitch=pitch;
- $("pitchHz").textContent=Math.round(pitch)+" Hz";
-
- const name=pitchName(pitch);
- $("voiceStatus").textContent=name+" · "+pitchCategory(pitch);
-
- return pitch;
-}
-
-function autoCorrelate(buffer,sampleRate){
- const SIZE=buffer.length;
- let rms=0;
- for(let i=0;i<SIZE;i++)rms+=buffer[i]*buffer[i];
- rms=Math.sqrt(rms/SIZE);
- if(rms<.01)return 0;
-
- // Anfang und Ende mit niedriger Amplitude überspringen
- let r1=0,r2=SIZE-1;
- const threshold=.15;
- for(let i=0;i<SIZE/2;i++){
-  if(Math.abs(buffer[i])<threshold){r1=i;break;}
- }
- for(let i=1;i<SIZE/2;i++){
-  if(Math.abs(buffer[SIZE-i])<threshold){r2=SIZE-i;break;}
- }
-
- const data=buffer.slice(r1,r2);
- const length=data.length;
- if(length<100)return 0;
-
- // Autokorrelationsverfahren
- const correlations=new Float32Array(length);
- for(let lag=0;lag<length;lag++){
+  // Lautstärke prüfen
   let sum=0;
-  for(let i=0;i<length-lag;i++){
-   sum+=data[i]*data[i+lag];
+  for(let i=0;i<audioData.length;i++){
+    sum+=audioData[i]*audioData[i];
   }
-  correlations[lag]=sum;
- }
+  const rms=Math.sqrt(sum/audioData.length);
 
- let d=0;
- while(d<length-1&&correlations[d]>correlations[d+1])d++;
-
- let maxValue=-1,maxPosition=-1;
- for(let i=d;i<length;i++){
-  if(correlations[i]>maxValue){
-   maxValue=correlations[i];
-   maxPosition=i;
-  }
- }
-
- if(maxPosition<=0)return 0;
-
- // Parabolische Interpolation für genauere Frequenz
- const x1=correlations[maxPosition-1]||0;
- const x2=correlations[maxPosition];
- const x3=correlations[maxPosition+1]||0;
- const a=(x1+x3-2*x2)/2;
- const b=(x3-x1)/2;
- let shift=0;
- if(a!==0)shift=-b/(2*a);
-
- const period=maxPosition+shift;
- return sampleRate/period;
-}
-
-function pitchName(freq){
- const notes=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
- const midi=69+12*Math.log2(freq/440);
- const rounded=Math.round(midi);
- const octave=Math.floor(rounded/12)-1;
- return notes[(rounded%12+12)%12]+octave;
-}
-function pitchCategory(p){
- if(p<150)return "TIEFER TON";
- if(p<250)return "MITTLERER TON";
- if(p<400)return "HOHER TON";
- return "TURBO-TON!";
-}
-
-/* Tonhöhe in Sprungkraft umwandeln */
-function pitchToPower(pitch){
- const min=85,max=700;
- const normalized=Math.max(0,Math.min(1,(pitch-min)/(max-min)));
- return {
-  normalized,
-  jump:7.5+normalized*8.5,
-  speed:2.5+normalized*8.5
- };
-}
-
-/* Sprachsprünge */
-function voiceJump(pitch){
- if(!running||paused||dead||won||editor)return;
- if(!pitch)return;
-
- const now=performance.now();
- if(now-lastVoiceJump<260)return;
-
- const power=pitchToPower(pitch);
- player.vy=-power.jump;
- player.vx=direction*power.speed;
- player.sx=1.2;
- player.sy=.75;
- player.landed=false;
-
- lastVoiceJump=now;
- soundJump(pitch);
-
- burst(player.x+player.w/2,player.y+player.h,5);
-}
-
-/* Mikrofon während des Spiels auswerten */
-function updateVoice(){
- if(!micEnabled||!running||paused||dead||won||editor)return;
-
- const pitch=detectPitch();
- if(pitch>0){
-  lastVoiced=performance.now();
-  voiceJump(pitch);
- }
-}
-
-/* Richtung durch Neigung */
-async function requestTilt(){
- if(typeof DeviceOrientationEvent==="undefined")return;
- try{
-  if(typeof DeviceOrientationEvent.requestPermission==="function"){
-   const permission=await DeviceOrientationEvent.requestPermission();
-   if(permission!=="granted")return;
-  }
-  addEventListener("deviceorientation",onOrientation);
- }catch(e){}
-}
-function onOrientation(e){
- let angle=0;
- const a=screen.orientation?.angle||window.orientation||0;
- if(a===90||a===-270)angle=e.beta||0;
- else if(a===270||a===-90)angle=-(e.beta||0);
- else angle=e.gamma||0;
-
- if(Math.abs(angle)<5){
-  tiltStrength=0;
-  return;
- }
- tiltStrength=Math.min(35,Math.abs(angle)-5);
- direction=angle>0?1:-1;
-}
-
-/* Tastatur */
-addEventListener("keydown",e=>{
- if(["ArrowLeft","ArrowRight"].includes(e.key))e.preventDefault();
- if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a"){
-  direction=-1;tiltStrength=35;
- }
- if(e.key==="ArrowRight"||e.key.toLowerCase()==="d"){
-  direction=1;tiltStrength=35;
- }
- if(e.key==="Escape"&&running&&!editor)pauseGame();
-});
-
-/* =====================================================
-   LEVELGENERATOR
-   ===================================================== */
-
-function rng(seed){
- let x=seed;
- return ()=>{
-  x=(x*1664525+1013904223)>>>0;
-  return x/4294967296;
- };
-}
-function object(type,x,y,w,h,extra={}){
- return {
-  type,x,y,w,h,rotation:0,movement:"none",
-  range:0,speed:1,power:15,phase:Math.random()*6,
-  baseX:x,baseY:y,...extra
- };
-}
-
-function generateLevel(n){
- const [count,spread,hazardCount,sawCount,moveCount,width]=configs[n-1];
- const random=rng(n*7919+55);
- const bottom=2500+count*160;
- const objects=[];
- objects.push(object("platform",300,bottom-100,300,22));
-
- let lastX=450;
-
- for(let i=0;i<count;i++){
-  const y=bottom-270-i*165;
-  let x=450+(random()-.5)*spread*2;
-  x=Math.max(55,Math.min(845-width,x));
-
-  if(Math.abs(x-lastX)>spread*1.3){
-   x=lastX+(x>lastX?1:-1)*spread*1.1;
-  }
-  x=Math.max(55,Math.min(845-width,x));
-
-  objects.push(object("platform",x,y,
-   Math.max(58,width+(random()-.5)*20),20));
-  lastX=x;
-
-  if(random()<.55+n/100){
-   objects.push(object("spike",60+random()*760,y-25,35+random()*30,24));
+  if(rms<0.012){
+    currentPitch=0;
+    pitchStrength=0;
+    $("pitchValue").textContent="—";
+    $("voiceInfo").textContent="Warte auf Stimme …";
+    return;
   }
 
-  if(i%3===1&&random()<.7){
-   objects.push(object("trampoline",x+20,y-12,65,13,{
-    power:14+n*.07
-   }));
+  const sampleRate=audioContext.sampleRate;
+  const minFreq=75;
+  const maxFreq=1000;
+  const minLag=Math.floor(sampleRate/maxFreq);
+  const maxLag=Math.min(Math.floor(sampleRate/minFreq),audioData.length/2);
+
+  // Autokorrelation mit begrenztem Frequenzbereich
+  let bestLag=-1;
+  let bestCorrelation=0;
+
+  for(let lag=minLag;lag<=maxLag;lag++){
+    let correlation=0;
+    let count=0;
+    for(let i=0;i<audioData.length-lag;i+=2){
+      correlation+=audioData[i]*audioData[i+lag];
+      count++;
+    }
+    correlation/=Math.max(1,count);
+
+    if(correlation>bestCorrelation){
+      bestCorrelation=correlation;
+      bestLag=lag;
+    }
   }
- }
 
- for(let i=0;i<hazardCount;i++){
-  const y=bottom-350-i*(count*160/(hazardCount+1));
-  objects.push(object("spike",70+random()*760,y-25,35+random()*25,25));
- }
+  if(bestLag>0 && bestCorrelation>0.00002){
+    const hz=sampleRate/bestLag;
+    if(hz>=minFreq && hz<=maxFreq){
+      currentPitch=hz;
+      pitchStrength=Math.max(0,Math.min(1,(hz-100)/650));
+      lastVoiceDetected=performance.now();
+      $("pitchValue").textContent=Math.round(hz)+" Hz";
+      $("voiceInfo").textContent=hz<180?"Tiefer Ton":hz<350?"Mittlerer Ton":"Hoher Ton";
+      return;
+    }
+  }
 
- for(let i=0;i<sawCount;i++){
-  const y=bottom-400-i*(count*160/(sawCount+1));
-  const x=150+random()*600;
-  objects.push(object("saw",x,y,32,32,{
-   movement:"horizontal",range:40+random()*70,
-   speed:.7+random()*1.5
-  }));
- }
-
- for(let i=0;i<moveCount;i++){
-  const y=bottom-450-i*(count*160/(moveCount+1));
-  const x=200+random()*400;
-  objects.push(object("moving",x,y,90,18,{
-   movement:"horizontal",range:80+random()*70,
-   speed:.7+random()
-  }));
- }
-
- const goalY=bottom-280-count*165;
- objects.push(object("goal",400,goalY,100,100));
-
- return {objects,height:bottom+200};
+  currentPitch=0;
+  pitchStrength=0;
+  $("pitchValue").textContent="—";
 }
 
-function applyObjects(list,height){
- editorObjects=list.map(o=>({...o}));
- worldHeight=height||Math.max(2500,...list.map(o=>o.y+500));
- platforms=[];hazards=[];saws=[];trampolines=[];
- goal={x:400,y:100,w:100,h:100};
+/* ---------------- PLAYER MOVEMENT ---------------- */
 
- for(const o of editorObjects){
-  if(o.type==="platform"||o.type==="moving")platforms.push(o);
-  if(o.type==="spike")hazards.push(o);
-  if(o.type==="saw")saws.push(o);
-  if(o.type==="trampoline")trampolines.push(o);
-  if(o.type==="goal")goal=o;
- }
+function jumpFromVoice(){
+  if(!gameStarted || !running || player.dead) return;
+  if(!player.grounded) return;
+
+  const now=performance.now();
+  if(now-lastJumpTime<180) return;
+
+  let strength=pitchStrength;
+  if(!micEnabled) strength=0.25;
+
+  const jumpPower=10.5+strength*12;
+  player.vy=-jumpPower;
+  player.grounded=false;
+  lastJumpTime=now;
 }
 
-function buildLevel(n){
- currentLevel=n;
- const colors=themes[Math.floor((n-1)/7)%themes.length];
- theme={
-  bg:colors[0],platform:colors[1],
-  accent:colors[2],hazard:colors[3],grid:"#e6e9ed"
- };
+function updatePlayer(dt){
+  if(player.dead || !gameStarted) return;
 
- const data=customLevels[n]||generateLevel(n);
- applyObjects(data.objects,data.height);
+  const left=keys.ArrowLeft || keys.a || touchLeft;
+  const right=keys.ArrowRight || keys.d || touchRight;
 
- const start=editorObjects.find(o=>o.type==="platform");
- player={
-  x:430,y:(start?.y||worldHeight-150)-40,
-  w:34,h:38,vx:0,vy:0,sx:1,sy:1,landed:false
- };
- camera=0;dead=false;won=false;
- particles=[];
- updateHUD();
+  let move=0;
+  if(left) move-=1;
+  if(right) move+=1;
+
+  move+=orientationX*.7;
+  move=Math.max(-1,Math.min(1,move));
+
+  player.vx+=move*.55*dt;
+  player.vx*=Math.pow(.86,dt);
+  player.vx=Math.max(-6,Math.min(6,player.vx));
+
+  player.x+=player.vx*dt;
+
+  if(player.x<0 || player.x+player.w>W){
+    killPlayer();
+    return;
+  }
+
+  const oldBottom=player.y+player.h;
+  player.vy+=gravity*dt;
+  player.vy=Math.min(15,player.vy);
+  player.y+=player.vy*dt;
+
+  player.grounded=false;
+
+  for(const obj of level.objects){
+    if(obj.type==="platform" || obj.type==="moving" || obj.type==="trampoline"){
+      const ox=getObjectX(obj);
+      const oy=getObjectY(obj);
+      const overlapX=player.x+player.w>ox && player.x<ox+obj.w;
+      const newBottom=player.y+player.h;
+      if(overlapX && player.vy>=0 && oldBottom<=oy+8 && newBottom>=oy){
+        player.y=oy-player.h;
+        player.vy=0;
+        player.grounded=true;
+        if(obj.type==="trampoline"){
+          player.vy=-obj.power;
+          player.grounded=false;
+          playTone(440,.08);
+        }
+      }
+    }
+  }
+
+  if(player.grounded && micEnabled && currentPitch>0 && performance.now()-lastJumpTime>220){
+    jumpFromVoice();
+  }
+
+  // Gefährliche Objekte
+  for(const obj of level.objects){
+    if(obj.type==="spike" || obj.type==="saw"){
+      const ox=getObjectX(obj),oy=getObjectY(obj);
+      if(rectsOverlap(player.x,player.y,player.w,player.h,ox,oy,obj.w,obj.h)){
+        killPlayer();
+        return;
+      }
+    }
+
+    if(obj.type==="goal"){
+      const ox=getObjectX(obj),oy=getObjectY(obj);
+      if(rectsOverlap(player.x,player.y,player.w,player.h,ox,oy,obj.w,obj.h)){
+        winLevel();
+        return;
+      }
+    }
+  }
+
+  if(player.y>level.height+100){
+    killPlayer();
+    return;
+  }
+
+  // Kamera folgt der Figur nach oben
+  const target=player.y-H*.55;
+  cameraY=Math.max(0,Math.min(level.height-H,target));
 }
 
-/* =====================================================
-   SPIELPHYSIK
-   ===================================================== */
-
-function hit(a,b){
- return a.x<b.x+b.w&&a.x+a.w>b.x&&
-        a.y<b.y+b.h&&a.y+a.h>b.y;
-}
-function circleHit(x,y,r,b){
- const cx=Math.max(b.x,Math.min(x,b.x+b.w));
- const cy=Math.max(b.y,Math.min(y,b.y+b.h));
- return Math.hypot(x-cx,y-cy)<r;
+function rectsOverlap(x1,y1,w1,h1,x2,y2,w2,h2){
+  return x1<x2+w2 && x1+w1>x2 && y1<y2+h2 && y1+h1>y2;
 }
 
-function burst(x,y,count){
- for(let i=0;i<count;i++){
-  const a=Math.random()*Math.PI*2,s=1+Math.random()*7;
-  particles.push({
-   x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
-   life:25+Math.random()*30,size:2+Math.random()*5,
-   color:[theme.accent,"#ffb36b","#f14d4d","#303b4c","#fff"][Math.floor(Math.random()*5)]
-  });
- }
-}
-function updateParticles(dt){
- for(const p of particles){
-  p.x+=p.vx*dt;p.y+=p.vy*dt;
-  p.vy+=.12*dt;p.life-=dt;
- }
- particles=particles.filter(p=>p.life>0);
+function killPlayer(){
+  if(player.dead) return;
+  player.dead=true;
+  playTone(120,.18);
+  toast("Ups! Nochmal versuchen …");
+  setTimeout(()=>{
+    if(gameStarted) resetPlayer();
+  },650);
 }
 
-function kill(){
- if(dead||won)return;
- dead=true;
- deaths++;
- saveProgress();
- updateHUD();
- soundDeath();
- shake=20;
- burst(player.x+player.w/2,player.y+player.h/2,45);
- deathTimer=.3;
-}
-function respawn(){
- buildLevel(currentLevel);
- dead=false;
-}
 function winLevel(){
- if(won)return;
- won=true;running=false;
- unlocked=Math.max(unlocked,Math.min(49,currentLevel+1));
- saveProgress();
- soundWin();
-
- $("winLevel").textContent=currentLevel;
- $("winDeaths").textContent=deaths;
- $("winDescription").textContent=currentLevel===49?
-  "Du hast alle 49 Level gemeistert!":
-  "Geschafft! Das nächste Level wartet bereits.";
- $("nextBtn").textContent=currentLevel===49?"Erneut spielen →":"Nächstes Level →";
- $("winScreen").classList.remove("hidden");
+  if(!running) return;
+  running=false;
+  completed.add(levelIndex);
+  $("progressLabel").textContent=`${completed.size} / 49`;
+  $("winText").textContent=`Level ${levelIndex+1} geschafft!`;
+  $("winScreen").classList.remove("hidden");
+  playTone(660,.12);
+  setTimeout(()=>playTone(880,.16),130);
 }
 
-function update(dt){
- if(!running||paused||editor)return;
+/* ---------------- OBJECT MOVEMENT ---------------- */
 
- if(dead){
-  deathTimer-=dt/60;
-  updateParticles(dt);
-  if(deathTimer<=0)respawn();
-  return;
- }
-
- const p=player;
- const oldY=p.y;
-
- p.vy+=.43*dt;
- p.vy=Math.min(p.vy,12);
- p.x+=p.vx*dt;
- p.y+=p.vy*dt;
-
- // Wände sind tödlich
- if(p.x<0||p.x+p.w>W){
-  kill();return;
- }
-
- if(p.y<0){p.y=0;p.vy=0;}
-
- // Bewegliche Plattformen
- for(const o of editorObjects){
-  if(o.movement==="horizontal"){
-   o.x=o.baseX+Math.sin(performance.now()/1000*o.speed+o.phase)*o.range;
-  }else if(o.movement==="vertical"){
-   o.y=o.baseY+Math.sin(performance.now()/1000*o.speed+o.phase)*o.range;
+function getObjectX(obj){
+  if(obj.type==="moving" || obj.type==="saw"){
+    return obj.baseX+Math.sin(performance.now()/1000*obj.speed+obj.phase)*obj.range;
   }
- }
-
- // Plattformkollisionen
- p.landed=false;
- for(const platform of platforms){
-  if(p.vy>=0&&oldY+p.h<=platform.y+7&&
-     p.y+p.h>=platform.y&&
-     p.x+p.w>platform.x&&p.x<platform.x+platform.w){
-   p.y=platform.y-p.h;
-   p.vy=0;p.landed=true;
-   p.sy=1.2;p.sx=.82;
-  }
-
-  if(p.vy<0&&oldY>=platform.y+platform.h-3&&
-     p.y<=platform.y+platform.h&&
-     p.x+p.w>platform.x&&p.x<platform.x+platform.w){
-   p.y=platform.y+platform.h;
-   p.vy=0;
-  }
- }
-
- // Trampoline
- for(const t of trampolines){
-  if(p.vy>=0&&oldY+p.h<=t.y+5&&
-     p.y+p.h>=t.y&&p.x+p.w>t.x&&p.x<t.x+t.w){
-   p.y=t.y-p.h;
-   p.vy=-Math.max(12,t.power||15);
-   p.sx=.8;p.sy=1.3;
-   soundTrampoline();
-   burst(p.x+p.w/2,p.y+p.h,12);
-  }
- }
-
- // Stacheln
- for(const s of hazards){
-  if(hit(p,{x:s.x+3,y:s.y+3,w:s.w-6,h:s.h-4})){
-   kill();return;
-  }
- }
-
- // Sägen
- for(const s of saws){
-  if(circleHit(s.x+s.w/2,s.y+s.h/2,s.w*.48,p)){
-   kill();return;
-  }
- }
-
- if(hit(p,goal)){winLevel();return;}
-
- p.vx*=Math.pow(.985,dt);
- p.sx+=(1-p.sx)*.17*dt;
- p.sy+=(1-p.sy)*.17*dt;
-
- if(Math.random()<.22){
-  particles.push({
-   x:p.x+p.w/2,y:p.y+p.h,
-   vx:(Math.random()-.5)*1.5,vy:1,
-   life:15,size:2,color:theme.accent
-  });
- }
- updateParticles(dt);
-
- const target=Math.max(0,Math.min(worldHeight-H,p.y-H*.55));
- camera+=(target-camera)*.09*dt;
- if(p.y>worldHeight+100)kill();
+  return obj.x;
 }
 
-/* =====================================================
-   ZEICHNEN
-   ===================================================== */
-
-function background(){
- ctx.fillStyle=theme.bg;
- ctx.fillRect(0,0,W,H);
- ctx.strokeStyle=theme.grid;
- ctx.lineWidth=1;
- for(let x=0;x<W;x+=50){
-  ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
- }
- for(let y=0;y<H;y+=50){
-  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
- }
+function getObjectY(obj){
+  if(obj.type==="saw"){
+    return obj.baseY+Math.cos(performance.now()/1000*obj.speed+obj.phase)*obj.range*.5;
+  }
+  return obj.y;
 }
 
-function drawPlatform(o){
- ctx.save();
- ctx.translate(o.x+o.w/2,o.y+o.h/2);
- ctx.rotate((o.rotation||0)*Math.PI/180);
- ctx.fillStyle=theme.platform;
- ctx.beginPath();
- ctx.roundRect(-o.w/2,-o.h/2,o.w,o.h,5);
- ctx.fill();
- ctx.fillStyle=theme.accent;
- ctx.fillRect(-o.w/2,-o.h/2,o.w,3);
- ctx.restore();
+/* ---------------- RENDER ---------------- */
+
+function drawBackground(){
+  const gradient=ctx.createLinearGradient(0,0,0,H);
+  gradient.addColorStop(0,"#dcecff");
+  gradient.addColorStop(1,"#f7faff");
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,W,H);
+
+  ctx.save();
+  ctx.globalAlpha=.35;
+  for(let i=0;i<18;i++){
+    const x=(i*173+40)%W;
+    const y=((i*197-cameraY*.25)%(H+100)+H+100)%(H+100);
+    ctx.fillStyle="white";
+    ctx.beginPath();
+    ctx.arc(x,y,18+(i%4)*5,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.restore();
 }
 
-function drawSpike(o){
- ctx.save();
- ctx.translate(o.x+o.w/2,o.y+o.h/2);
- ctx.rotate((o.rotation||0)*Math.PI/180);
- const count=Math.max(2,Math.floor(o.w/16));
- ctx.fillStyle=theme.hazard;
- for(let i=0;i<count;i++){
-  const x=-o.w/2+i*o.w/count;
+function roundedRect(x,y,w,h,r,color){
+  ctx.fillStyle=color;
   ctx.beginPath();
-  ctx.moveTo(x,o.h/2);
-  ctx.lineTo(x+o.w/count/2,-o.h/2);
-  ctx.lineTo(x+o.w/count,o.h/2);
-  ctx.closePath();ctx.fill();
- }
- ctx.restore();
-}
-
-function drawSaw(o){
- ctx.save();
- ctx.translate(o.x+o.w/2,o.y+o.h/2);
- ctx.rotate(performance.now()/300);
- ctx.fillStyle=theme.hazard;
- for(let i=0;i<12;i++){
-  ctx.rotate(Math.PI/6);
-  ctx.beginPath();
-  ctx.moveTo(-4,-o.w/2);
-  ctx.lineTo(0,-o.w/2-9);
-  ctx.lineTo(4,-o.w/2);
+  ctx.roundRect(x,y,w,h,r);
   ctx.fill();
- }
- ctx.beginPath();
- ctx.arc(0,0,o.w/2,0,Math.PI*2);
- ctx.fillStyle="#59616d";ctx.fill();
- ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);
- ctx.fillStyle="white";ctx.fill();
- ctx.restore();
 }
 
-function drawTrampoline(o){
- ctx.fillStyle="#34495e";
- ctx.fillRect(o.x,o.y+o.h-4,o.w,o.h);
- ctx.fillStyle="#19b9a2";
- ctx.beginPath();
- ctx.roundRect(o.x,o.y,o.w,o.h-4,6);
- ctx.fill();
- ctx.fillStyle="#a5fff0";
- ctx.fillRect(o.x+5,o.y+2,o.w-10,3);
-}
+function drawObject(obj){
+  const x=getObjectX(obj);
+  const y=getObjectY(obj)-cameraY;
 
-function drawGoal(){
- ctx.save();
- ctx.strokeStyle=theme.accent;ctx.lineWidth=6;
- ctx.shadowColor=theme.accent;ctx.shadowBlur=20;
- ctx.beginPath();
- ctx.roundRect(goal.x,goal.y,goal.w,goal.h,22);
- ctx.stroke();
- ctx.shadowBlur=0;
- ctx.fillStyle=theme.accent;
- ctx.globalAlpha=.16;ctx.fill();ctx.globalAlpha=1;
- ctx.beginPath();
- ctx.arc(goal.x+goal.w/2,goal.y+goal.h/2,12,0,Math.PI*2);
- ctx.fillStyle=theme.accent;ctx.fill();
- ctx.restore();
+  ctx.save();
+  ctx.translate(x+obj.w/2,y+obj.h/2);
+  ctx.rotate((obj.rotation||0)*Math.PI/180);
+
+  if(obj.type==="platform"){
+    roundedRect(-obj.w/2,-obj.h/2,obj.w,obj.h,6,"#263343");
+    roundedRect(-obj.w/2,-obj.h/2,obj.w,5,4,"#ff9b37");
+  }
+
+  if(obj.type==="moving"){
+    roundedRect(-obj.w/2,-obj.h/2,obj.w,obj.h,6,"#5365d8");
+    roundedRect(-obj.w/2,-obj.h/2,obj.w,5,4,"#9eabff");
+  }
+
+  if(obj.type==="trampoline"){
+    roundedRect(-obj.w/2,-obj.h/2,obj.w,obj.h,7,"#19a974");
+    ctx.fillStyle="#a5f5ce";
+    ctx.fillRect(-obj.w/2+7,-obj.h/2+3,obj.w-14,4);
+  }
+
+  if(obj.type==="spike"){
+    ctx.fillStyle="#ed4557";
+    ctx.beginPath();
+    const count=Math.max(2,Math.floor(obj.w/15));
+    for(let i=0;i<count;i++){
+      const sx=-obj.w/2+i*obj.w/count;
+      ctx.moveTo(sx,obj.h/2);
+      ctx.lineTo(sx+obj.w/count/2,-obj.h/2);
+      ctx.lineTo(sx+obj.w/count,obj.h/2);
+    }
+    ctx.fill();
+  }
+
+  if(obj.type==="saw"){
+    ctx.fillStyle="#515966";
+    ctx.beginPath();
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8;
+      const r=i%2===0?obj.w/2:obj.w*.37;
+      const px=Math.cos(a)*r,py=Math.sin(a)*r;
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    }
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#dce1e8";
+    ctx.beginPath();ctx.arc(0,0,obj.w*.17,0,Math.PI*2);ctx.fill();
+  }
+
+  if(obj.type==="goal"){
+    ctx.strokeStyle="#ff9b00";
+    ctx.lineWidth=5;
+    ctx.beginPath();ctx.roundRect(-obj.w/2,-obj.h/2,obj.w,obj.h,15);ctx.stroke();
+    ctx.fillStyle="#ffb02e";
+    ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();
+  }
+
+  ctx.restore();
+
+  if(editorMode && selectedObject===obj){
+    ctx.save();
+    ctx.strokeStyle="#ff7a00";
+    ctx.lineWidth=2;
+    ctx.setLineDash([5,4]);
+    ctx.strokeRect(x-4,y-4,obj.w+8,obj.h+8);
+    ctx.restore();
+  }
 }
 
 function drawPlayer(){
- if(dead)return;
- const p=player;
- ctx.save();
- ctx.translate(p.x+p.w/2,p.y+p.h/2);
- ctx.scale(p.sx||1,p.sy||1);
- ctx.fillStyle="#202a37";
- ctx.shadowColor="#00000022";ctx.shadowBlur=10;
- ctx.beginPath();
- ctx.roundRect(-p.w/2,-p.h/2,p.w,p.h,9);
- ctx.fill();
- ctx.shadowBlur=0;
+  const x=player.x;
+  const y=player.y-cameraY;
+  ctx.save();
 
- ctx.fillStyle="white";
- ctx.beginPath();
- ctx.arc(direction*5-5,-5,4,0,Math.PI*2);
- ctx.arc(direction*5+5,-5,4,0,Math.PI*2);
- ctx.fill();
+  // Schatten
+  ctx.globalAlpha=.16;
+  ctx.fillStyle="#000";
+  ctx.beginPath();ctx.ellipse(x+player.w/2,y+player.h+4,15,4,0,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=1;
 
- ctx.fillStyle=theme.accent;
- ctx.beginPath();
- ctx.arc(direction*5-3,-5,2,0,Math.PI*2);
- ctx.arc(direction*5+7,-5,2,0,Math.PI*2);
- ctx.fill();
- ctx.restore();
-}
+  roundedRect(x,y,player.w,player.h,8,player.color);
 
-function drawParticles(){
- for(const p of particles){
-  ctx.globalAlpha=Math.max(0,p.life/35);
-  ctx.fillStyle=p.color;
-  ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size);
- }
- ctx.globalAlpha=1;
-}
+  ctx.fillStyle="white";
+  ctx.beginPath();ctx.arc(x+8,y+10,3.5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(x+18,y+10,3.5,0,Math.PI*2);ctx.fill();
 
-function drawEditorSelection(){
- if(!editor||selected<0)return;
- const o=editorObjects[selected];
- if(!o)return;
- ctx.strokeStyle="#ff7a00";ctx.lineWidth=3;
- ctx.setLineDash([8,5]);
- ctx.strokeRect(o.x-5,o.y-5,o.w+10,o.h+10);
- ctx.setLineDash([]);
+  ctx.fillStyle="#252525";
+  ctx.beginPath();ctx.arc(x+9,y+10,1.5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(x+19,y+10,1.5,0,Math.PI*2);ctx.fill();
+
+  ctx.restore();
 }
 
 function render(){
- const dpr=Math.min(devicePixelRatio||1,2);
- ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.clearRect(0,0,innerWidth,innerHeight);
- ctx.save();
- ctx.translate(ox,oy);
- ctx.scale(scale,scale);
+  drawBackground();
 
- if(shake>0){
-  ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
-  shake*=.86;
-  if(shake<.3)shake=0;
- }
-
- background();
- ctx.save();
- ctx.translate(0,-camera);
-
- for(const p of platforms)drawPlatform(p);
- for(const s of hazards)drawSpike(s);
- for(const s of saws)drawSaw(s);
- for(const t of trampolines)drawTrampoline(t);
-
- drawGoal();
- drawParticles();
- drawPlayer();
- drawEditorSelection();
-
- ctx.restore();
- ctx.restore();
-}
-
-/* =====================================================
-   LEVEL-EDITOR
-   ===================================================== */
-
-function setEditorMode(mode){
- editorMode=mode;
- $("placeMode").classList.toggle("active",mode==="place");
- $("editMode").classList.toggle("active",mode==="move");
- $("deleteMode").classList.toggle("active",mode==="delete");
-
- $("editorInfo").textContent={
-  place:"Tippe auf die Spielfläche, um ein Objekt zu platzieren.",
-  move:"Ziehe ein Objekt, um es zu verschieben.",
-  delete:"Tippe ein Objekt an, um es zu löschen."
- }[mode];
-}
-
-function screenToWorld(x,y){
- return {x:(x-ox)/scale,y:(y-oy)/scale+camera};
-}
-
-function findObject(pos){
- for(let i=editorObjects.length-1;i>=0;i--){
-  const o=editorObjects[i];
-  if(pos.x>=o.x-10&&pos.x<=o.x+o.w+10&&
-     pos.y>=o.y-10&&pos.y<=o.y+o.h+10)return i;
- }
- return -1;
-}
-
-function handleEditorPointer(pos){
- if(editorMode==="place"){
-  const type=$("objectType").value;
-  const sizes={
-   platform:[130,20],moving:[100,18],spike:[45,25],
-   saw:[35,35],trampoline:[75,15],goal:[100,100]
-  };
-  const [w,h]=sizes[type];
-  const o=object(type,pos.x-w/2,pos.y-h/2,w,h);
-
-  if(type==="moving"){
-   o.movement="horizontal";o.range=80;o.speed=1;
+  // Weltobjekte
+  for(const obj of level.objects){
+    if(getObjectY(obj)-cameraY>-100 && getObjectY(obj)-cameraY<H+100){
+      drawObject(obj);
+    }
   }
-  editorObjects.push(o);
-  selected=editorObjects.length-1;
-  applyObjects(editorObjects,Math.max(worldHeight,o.y+500));
-  updateProperties();
-  return;
- }
 
- const index=findObject(pos);
- if(index<0)return;
- selected=index;
+  if(gameStarted) drawPlayer();
 
- if(editorMode==="delete"){
-  editorObjects.splice(index,1);
-  selected=-1;
-  applyObjects(editorObjects,worldHeight);
-  return;
- }
-
- if(editorMode==="move"){
-  dragging=true;
-  const o=editorObjects[selected];
-  o.x=pos.x-o.w/2;
-  o.y=pos.y-o.h/2;
-  updateProperties();
- }
+  if(editorMode){
+    ctx.fillStyle="#ff7a00";
+    ctx.font="bold 13px sans-serif";
+    ctx.fillText("EDITOR-MODUS · Objekt im Spielfeld platzieren",15,H-18);
+  }
 }
+
+/* ---------------- AUDIO EFFECTS ---------------- */
+
+function playTone(freq,duration){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!audioContext) audioContext=new AudioCtx();
+    if(audioContext.state==="suspended") audioContext.resume();
+    const osc=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    osc.frequency.value=freq;
+    osc.type="sine";
+    gain.gain.setValueAtTime(.08,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+    osc.connect(gain);gain.connect(audioContext.destination);
+    osc.start();osc.stop(audioContext.currentTime+duration);
+  }catch(e){}
+}
+
+/* ---------------- EDITOR ---------------- */
+
+function openEditor(){
+  editorMode=true;
+  running=false;
+  gameStarted=true;
+  $("editorPanel").classList.remove("hidden");
+  $("startScreen").classList.add("hidden");
+  resetPlayer();
+  toast("Editor aktiviert");
+}
+
+$("editorButton").addEventListener("click",openEditor);
+
+$("closeEditor").addEventListener("click",()=>{
+  editorMode=false;
+  $("editorPanel").classList.add("hidden");
+  running=true;
+  gameStarted=true;
+  saveCurrentLevel();
+});
+
+document.querySelectorAll("[data-type]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedType=button.dataset.type;
+    $("objectType").value=selectedType;
+  });
+});
+
+function editorObjectFromFields(){
+  const x=Number($("objX").value)||0;
+  const y=Number($("objY").value)||0;
+  const w=Math.max(10,Number($("objW").value)||100);
+  const h=Math.max(8,Number($("objH").value)||18);
+  return makeObject(selectedType,x,y,w,h,{
+    rotation:Number($("objR").value)||0,
+    range:Number($("objRange").value)||0,
+    speed:Number($("objSpeed").value)||1,
+    power:Number($("objPower").value)||19
+  });
+}
+
+$("placeObject").addEventListener("click",()=>{
+  const obj=editorObjectFromFields();
+  level.objects.push(obj);
+  selectedObject=obj;
+  level.height=Math.max(level.height,obj.y+250);
+  saveCurrentLevel();
+  toast("Objekt platziert");
+});
+
+$("deleteObject").addEventListener("click",()=>{
+  if(selectedObject){
+    level.objects=level.objects.filter(o=>o!==selectedObject);
+    selectedObject=null;
+  }else{
+    level.objects.pop();
+  }
+  saveCurrentLevel();
+  toast("Objekt gelöscht");
+});
 
 canvas.addEventListener("pointerdown",e=>{
- e.preventDefault();
- if(editor){
-  handleEditorPointer(screenToWorld(e.clientX,e.clientY));
- }
-},{passive:false});
+  if(!editorMode) return;
+  const rect=canvas.getBoundingClientRect();
+  const x=(e.clientX-rect.left)*W/rect.width;
+  const y=(e.clientY-rect.top)*H/rect.height+cameraY;
 
-canvas.addEventListener("pointermove",e=>{
- if(!editor||!dragging||selected<0)return;
- const pos=screenToWorld(e.clientX,e.clientY);
- const o=editorObjects[selected];
- if(!o)return;
- o.x=pos.x-o.w/2;
- o.y=pos.y-o.h/2;
- applyObjects(editorObjects,worldHeight);
- updateProperties();
-},{passive:false});
-
-canvas.addEventListener("pointerup",()=>dragging=false);
-
-function updateProperties(){
- const o=editorObjects[selected];
- if(!o)return;
- $("propX").value=Math.round(o.x);
- $("propY").value=Math.round(o.y);
- $("propW").value=o.w;
- $("propH").value=o.h;
- $("propRotation").value=o.rotation||0;
- $("propMovement").value=o.movement||"none";
- $("propRange").value=o.range||0;
- $("propSpeed").value=o.speed||1;
- $("propPower").value=o.power||15;
-}
-
-function applyProperties(){
- const o=editorObjects[selected];
- if(!o)return;
- o.x=Number($("propX").value);
- o.y=Number($("propY").value);
- o.w=Math.max(5,Number($("propW").value));
- o.h=Math.max(5,Number($("propH").value));
- o.rotation=Number($("propRotation").value);
- o.movement=$("propMovement").value;
- o.range=Math.max(0,Number($("propRange").value));
- o.speed=Math.max(0,Number($("propSpeed").value));
- o.power=Math.max(1,Number($("propPower").value));
- o.baseX=o.x;o.baseY=o.y;
- applyObjects(editorObjects,Math.max(worldHeight,o.y+500));
- showToast("Eigenschaften angewendet");
-}
-
-function exportLevel(){
- const data={
-  format:"PlattformJump-Level",
-  version:2,
-  name:"Singing Level",
-  width:W,
-  height:worldHeight,
-  objects:editorObjects.map(o=>({
-   type:o.type,x:o.x,y:o.y,w:o.w,h:o.h,
-   rotation:o.rotation||0,
-   movement:o.movement||"none",
-   range:o.range||0,
-   speed:o.speed||1,
-   power:o.power||15
-  }))
- };
- $("jsonArea").value=JSON.stringify(data,null,2);
- $("jsonArea").focus();
- $("jsonArea").select();
-
- try{
-  if(navigator.clipboard?.writeText){
-   navigator.clipboard.writeText($("jsonArea").value)
-    .then(()=>showToast("JSON exportiert und kopiert"))
-    .catch(()=>showToast("JSON ist bereit zum Kopieren"));
-  }else showToast("JSON ist bereit zum Kopieren");
- }catch(e){showToast("JSON ist bereit zum Kopieren");}
-}
-
-function importLevel(){
- try{
-  const data=JSON.parse($("jsonArea").value);
-  if(data.format!=="PlattformJump-Level"||!Array.isArray(data.objects))
-   throw new Error("Ungültiges Level-Format");
-  if(data.objects.length>500)throw new Error("Zu viele Objekte");
-
-  const valid=["platform","moving","spike","saw","trampoline","goal"];
-  for(const o of data.objects){
-   if(!valid.includes(o.type))throw new Error("Unbekannter Objekttyp");
-   for(const k of ["x","y","w","h"]){
-    if(!Number.isFinite(o[k]))throw new Error("Ungültige Koordinaten");
-   }
-   if(o.w<=0||o.h<=0||o.w>2000||o.h>2000)
-    throw new Error("Ungültige Objektgröße");
+  let found=null;
+  for(let i=level.objects.length-1;i>=0;i--){
+    const o=level.objects[i];
+    if(x>=o.x-10 && x<=o.x+o.w+10 && y>=o.y-10 && y<=o.y+o.h+10){
+      found=o;break;
+    }
   }
 
-  editorObjects=data.objects.map(o=>object(o.type,o.x,o.y,o.w,o.h,{
-   rotation:o.rotation||0,
-   movement:o.movement||"none",
-   range:o.range||0,
-   speed:o.speed||1,
-   power:o.power||15,
-   baseX:o.x,baseY:o.y
-  }));
+  if(found){
+    selectedObject=found;
+    $("objX").value=Math.round(found.x);
+    $("objY").value=Math.round(found.y);
+    $("objW").value=found.w;
+    $("objH").value=found.h;
+    $("objR").value=found.rotation||0;
+    $("objRange").value=found.range||0;
+    $("objSpeed").value=found.speed||1;
+    $("objPower").value=found.power||19;
+    selectedType=found.type;
+    $("objectType").value=selectedType;
+  }else{
+    const obj=editorObjectFromFields();
+    obj.x=x-obj.w/2;
+    obj.y=y-obj.h/2;
+    obj.baseX=obj.x;
+    obj.baseY=obj.y;
+    level.objects.push(obj);
+    selectedObject=obj;
+    $("objX").value=Math.round(obj.x);
+    $("objY").value=Math.round(obj.y);
+  }
+  saveCurrentLevel();
+});
 
-  worldHeight=data.height||3000;
-  selected=-1;
-  applyObjects(editorObjects,worldHeight);
-  saveCustomLevel();
-  showToast("Level importiert!");
- }catch(e){
-  showToast("Importfehler: "+e.message);
- }
+$("exportLevel").addEventListener("click",()=>{
+  const data=JSON.stringify(level,null,2);
+  const blob=new Blob([data],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=`plattformjump-level-${levelIndex+1}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("JSON exportiert");
+});
+
+$("importLevel").addEventListener("click",()=>$("jsonFile").click());
+
+$("jsonFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    if(!parsed || !Array.isArray(parsed.objects)) throw new Error("Ungültiges Level-Format");
+
+    parsed.objects=parsed.objects.map(o=>{
+      const obj=makeObject(
+        ["platform","moving","spike","saw","trampoline","goal"].includes(o.type)?o.type:"platform",
+        Number(o.x)||0,Number(o.y)||0,
+        Math.max(10,Number(o.w)||100),Math.max(8,Number(o.h)||18),
+        {
+          rotation:Number(o.rotation)||0,
+          range:Number(o.range)||0,
+          speed:Number(o.speed)||1,
+          power:Number(o.power)||19
+        }
+      );
+      obj.baseX=obj.x;
+      obj.baseY=obj.y;
+      return obj;
+    });
+
+    parsed.height=Math.max(800,Number(parsed.height)||1500);
+    level=parsed;
+    resetPlayer();
+    saveCurrentLevel();
+    toast("Level erfolgreich importiert!");
+  }catch(err){
+    toast("Fehler beim Import: "+err.message);
+  }
+  e.target.value="";
+});
+
+/* ---------------- INPUT ---------------- */
+
+window.addEventListener("keydown",e=>{
+  keys[e.key]=true;
+  if(["ArrowLeft","ArrowRight"," "].includes(e.key)) e.preventDefault();
+  if(e.key==="r" || e.key==="R") restartLevel();
+});
+window.addEventListener("keyup",e=>keys[e.key]=false);
+
+function bindHold(id,side){
+  const el=$(id);
+  const start=e=>{e.preventDefault();if(side==="left")touchLeft=true;else touchRight=true;};
+  const end=e=>{e.preventDefault();if(side==="left")touchLeft=false;else touchRight=false;};
+  el.addEventListener("pointerdown",start);
+  el.addEventListener("pointerup",end);
+  el.addEventListener("pointercancel",end);
+  el.addEventListener("pointerleave",end);
+}
+bindHold("leftButton","left");
+bindHold("rightButton","right");
+
+window.addEventListener("deviceorientation",e=>{
+  if(e.gamma!==null){
+    orientationX=Math.max(-1,Math.min(1,e.gamma/25));
+  }
+});
+
+/* ---------------- MAIN LOOP ---------------- */
+
+function frame(time){
+  const dt=Math.min(2,(time-lastTime)/16.67 || 1);
+  lastTime=time;
+
+  // Audioanalyse nur etwa 25 Mal pro Sekunde
+  pitchTimer+=dt;
+  if(pitchTimer>=2.4){
+    pitchTimer=0;
+    detectPitch();
+  }
+
+  if(running && gameStarted && !editorMode){
+    updatePlayer(dt);
+  }
+
+  render();
+  requestAnimationFrame(frame);
 }
 
-function saveCustomLevel(){
- customLevels[currentLevel]={
-  objects:editorObjects.map(o=>({...o})),
-  height:worldHeight
- };
- try{
-  localStorage.setItem("plattformJumpCustom",JSON.stringify(customLevels));
- }catch(e){}
+/* ---------------- UTILITIES ---------------- */
+
+function toast(message){
+  const el=$("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
 }
+function showToast(message){toast(message)}
 
-function enterEditor(){
- editor=true;running=false;paused=false;
- currentLevel=1;
- buildLevel(1);
- camera=Math.max(0,player.y-H*.5);
- $("startScreen").classList.add("hidden");
- $("editorBar").style.display="block";
- $("editorPanel").style.display="block";
- $("hud").style.display="none";
- $("voiceHUD").style.display="none";
- setEditorMode("place");
-}
+/* ---------------- INIT ---------------- */
 
-function leaveEditor(){
- saveCustomLevel();
- editor=false;
- $("editorBar").style.display="none";
- $("editorPanel").style.display="none";
- $("startScreen").classList.remove("hidden");
-}
-
-async function testEditor(){
- saveCustomLevel();
- editor=false;
- $("editorBar").style.display="none";
- $("editorPanel").style.display="none";
- await startGame(currentLevel);
-}
-
-/* =====================================================
-   SPEICHER
-   ===================================================== */
-
-function saveProgress(){
- try{
-  localStorage.setItem("plattformJumpSave",JSON.stringify({unlocked,deaths}));
- }catch(e){}
-}
-function loadProgress(){
- try{
-  const d=JSON.parse(localStorage.getItem("plattformJumpSave")||"{}");
-  unlocked=Math.max(1,Math.min(49,d.unlocked||1));
-  deaths=d.deaths||0;
- }catch(e){}
-}
-function loadCustomLevels(){
- try{
-  customLevels=JSON.parse(localStorage.getItem("plattformJumpCustom")||"{}");
- }catch(e){customLevels={};}
-}
-
-/* =====================================================
-   MENÜS
-   ===================================================== */
-
-function updateHUD(){
- $("levelText").textContent=currentLevel+" / 49";
- $("deathText").textContent=deaths;
-}
-function hideScreens(){
- document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
-}
-function showToast(message){
- const t=$("toast");
- t.textContent=message;
- t.style.opacity=1;
- clearTimeout(t._timer);
- t._timer=setTimeout(()=>t.style.opacity=0,2400);
-}
-
-async function startGame(n){
- initAudio();
-
- const micOK=await startMicrophone();
- if(!micOK)return;
-
- await requestTilt();
- buildLevel(n);
- hideScreens();
-
- editor=false;
- $("hud").style.display="flex";
- $("voiceHUD").style.display="block";
- $("direction").style.display="block";
- running=true;paused=false;
- $("voiceStatus").textContent="🎤 Sing los!";
-}
-
-function pauseGame(){
- if(!running)return;
- running=false;paused=true;
- $("pauseScreen").classList.remove("hidden");
-}
-function makeLevelGrid(){
- const grid=$("levelGrid");
- grid.innerHTML="";
- for(let i=1;i<=49;i++){
-  const b=document.createElement("button");
-  b.className="level"+(i<=unlocked?" open":"");
-  b.textContent=i;
-  b.disabled=i>unlocked;
-  b.onclick=()=>startGame(i);
-  grid.appendChild(b);
- }
-}
-
-/* =====================================================
-   BUTTONS
-   ===================================================== */
-
-$("playBtn").onclick=()=>startGame(1);
-
-$("selectBtn").onclick=()=>{
- makeLevelGrid();
- hideScreens();
- $("selectScreen").classList.remove("hidden");
-};
-
-$("backSelect").onclick=()=>{
- hideScreens();
- $("startScreen").classList.remove("hidden");
-};
-
-$("helpBtn").onclick=()=>{
- hideScreens();
- $("helpScreen").classList.remove("hidden");
-};
-
-$("backHelp").onclick=()=>{
- sensitivity=Number($("sensitivity").value);
- hideScreens();
- $("startScreen").classList.remove("hidden");
-};
-
-$("editorBtn").onclick=enterEditor;
-$("editorBack").onclick=leaveEditor;
-
-$("placeMode").onclick=()=>setEditorMode("place");
-$("editMode").onclick=()=>setEditorMode("move");
-$("deleteMode").onclick=()=>setEditorMode("delete");
-
-$("applyProps").onclick=applyProperties;
-
-$("deleteSelected").onclick=()=>{
- if(selected>=0){
-  editorObjects.splice(selected,1);
-  selected=-1;
-  applyObjects(editorObjects,worldHeight);
-  showToast("Objekt gelöscht");
- }
-};
-
-$("addFloor").onclick=()=>{
- editorObjects.push(object("platform",300,worldHeight-100,300,22));
- applyObjects(editorObjects,worldHeight);
- showToast("Startplattform hinzugefügt");
-};
-
-$("exportBtn").onclick=exportLevel;
-$("importBtn").onclick=importLevel;
-$("editorTest").onclick=testEditor;
-
-$("pauseBtn").onclick=pauseGame;
-
-$("resumeBtn").onclick=()=>{
- paused=false;running=true;
- hideScreens();
-};
-
-$("restartBtn").onclick=()=>startGame(currentLevel);
-
-$("menuBtn").onclick=()=>{
- running=false;paused=false;
- $("hud").style.display="none";
- $("voiceHUD").style.display="none";
- $("direction").style.display="none";
- hideScreens();
- $("startScreen").classList.remove("hidden");
-};
-
-$("nextBtn").onclick=()=>{
- startGame(currentLevel===49?1:currentLevel+1);
-};
-
-$("winMenuBtn").onclick=()=>{
- running=false;
- $("hud").style.display="none";
- $("voiceHUD").style.display="none";
- $("direction").style.display="none";
- hideScreens();
- $("startScreen").classList.remove("hidden");
-};
-
-$("muteBtn").onclick=()=>{
- muted=!muted;
- $("muteBtn").textContent=muted?"♪̸":"♫";
- if(!muted)initAudio();
-};
-
-/* =====================================================
-   HAUPTSCHLEIFE
-   ===================================================== */
-
-function loop(time){
- const dt=Math.min((time-lastTime)/16.67,2.5)||1;
- lastTime=time;
-
- updateVoice();
- update(dt);
- render();
-
- requestAnimationFrame(loop);
-}
-
-/* =====================================================
-   INITIALISIERUNG
-   ===================================================== */
-
-loadProgress();
-loadCustomLevels();
-
-$("savedStat").textContent=unlocked;
-$("bestStat").textContent=deaths;
-
-buildLevel(1);
-requestAnimationFrame(loop);
+loadLevel(0);
+render();
+requestAnimationFrame(frame);
 
 </script>
 </body>
