@@ -4,35 +4,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>PlattformJump — Singing Edition</title>
+<title>PlattformJump — Singing Edition by lamacOs</title>
+
 <style>
 :root {
   --orange:#ff7a00;
   --bg:#101114;
   --panel:#1b1d22;
+  --text:#f5f5f5;
+  --muted:#a9abb3;
 }
-* { box-sizing:border-box; }
+
+* {
+  box-sizing:border-box;
+}
+
 body {
   margin:0;
   background:var(--bg);
-  color:#f5f5f5;
+  color:var(--text);
   font-family:Inter,system-ui,-apple-system,sans-serif;
   overflow:hidden;
 }
+
+button,select,input {
+  font:inherit;
+}
+
 button {
   border:0;
-  border-radius:12px;
-  padding:11px 15px;
-  background:#292c32;
+  border-radius:11px;
+  padding:10px 14px;
+  background:#30333a;
   color:white;
   font-weight:700;
   cursor:pointer;
+  transition:background .15s,transform .15s;
 }
-button:active { transform:scale(.96); }
-button.primary { background:var(--orange); color:#111; }
-#app { width:100%; height:100dvh; display:flex; flex-direction:column; }
+
+button:hover {
+  background:#41444d;
+}
+
+button:active {
+  transform:scale(.97);
+}
+
+button.primary {
+  background:var(--orange);
+  color:#171717;
+}
+
+button.danger {
+  background:#8d3038;
+}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+#app {
+  width:100%;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+
 header {
-  height:56px;
+  height:54px;
   flex-shrink:0;
   display:flex;
   align-items:center;
@@ -40,10 +80,25 @@ header {
   padding:0 15px;
   border-bottom:1px solid #303238;
   background:#17181c;
+  z-index:2;
 }
-.logo { font-weight:900; }
-.logo span { color:var(--orange); }
-#hud { display:flex; gap:12px; font-size:13px; color:#ddd; }
+
+.logo {
+  font-weight:900;
+  font-size:15px;
+}
+
+.logo span {
+  color:var(--orange);
+}
+
+#hud {
+  display:flex;
+  gap:12px;
+  font-size:12px;
+  color:#ddd;
+}
+
 #tools {
   display:flex;
   flex-wrap:wrap;
@@ -51,15 +106,23 @@ header {
   justify-content:center;
   padding:8px;
   background:#17181c;
+  z-index:2;
 }
-#tools button { font-size:12px; padding:9px 11px; }
+
+#tools button {
+  font-size:12px;
+  padding:9px 11px;
+}
+
 #gameArea {
   position:relative;
   flex:1;
   min-height:0;
   display:flex;
   justify-content:center;
+  overflow:hidden;
 }
+
 canvas {
   display:block;
   width:100%;
@@ -67,29 +130,45 @@ canvas {
   max-width:650px;
   touch-action:none;
 }
+
 #overlay {
   position:absolute;
   inset:0;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px;
-  background:#101114dd;
+  padding:16px;
+  background:#101114c9;
+  backdrop-filter:blur(7px);
   z-index:5;
 }
-#overlay.hidden { display:none; }
+
+#overlay.hidden {
+  display:none;
+}
+
 .dialog {
   width:min(440px,100%);
-  max-height:90%;
+  max-height:92%;
   overflow:auto;
-  padding:25px;
-  border:1px solid #34363c;
+  padding:24px;
+  border:1px solid #3a3c44;
   border-radius:22px;
   background:#1b1d22;
   text-align:center;
+  box-shadow:0 20px 70px #0008;
 }
-.dialog h1 { margin:0 0 8px; font-size:27px; }
-.dialog p { color:#b9bbc2; line-height:1.5; }
+
+.dialog h1 {
+  margin:0 0 10px;
+  font-size:27px;
+}
+
+.dialog p {
+  color:#b9bbc2;
+  line-height:1.5;
+}
+
 .dialog .actions {
   display:flex;
   flex-wrap:wrap;
@@ -97,6 +176,7 @@ canvas {
   justify-content:center;
   margin-top:20px;
 }
+
 #status {
   position:absolute;
   left:50%;
@@ -105,44 +185,137 @@ canvas {
   padding:7px 12px;
   border-radius:9px;
   background:#17181ccc;
-  color:#aaa;
+  color:#ddd;
   font-size:12px;
   pointer-events:none;
   white-space:nowrap;
+  z-index:2;
+  max-width:90%;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
+
 #editorPanel {
   display:none;
   position:absolute;
   top:10px;
   left:10px;
   z-index:6;
-  width:min(260px,calc(100% - 20px));
-  padding:13px;
-  background:#1b1d22ee;
-  border:1px solid #444;
-  border-radius:14px;
+  width:min(290px,calc(100% - 20px));
+  max-height:calc(100% - 55px);
+  overflow-y:auto;
+  padding:14px;
+  background:#1b1d22f5;
+  border:1px solid #494b53;
+  border-radius:15px;
   font-size:12px;
+  box-shadow:0 10px 35px #0008;
+  backdrop-filter:blur(12px);
 }
-#editorPanel.open { display:block; }
-#editorPanel p { color:#bbb; line-height:1.4; }
-select {
+
+#editorPanel.open {
+  display:block;
+}
+
+#editorPanel label {
+  display:block;
+  margin-top:12px;
+  margin-bottom:5px;
+  color:#ddd;
+}
+
+#editorPanel input[type="range"] {
+  width:100%;
+  accent-color:var(--orange);
+}
+
+#editorPanel input[type="number"] {
+  width:100%;
   background:#292c32;
   color:white;
-  padding:8px;
-  border:0;
+  border:1px solid #454851;
   border-radius:8px;
-  max-width:100%;
+  padding:8px;
 }
-#editorPanel button { margin:3px 2px; font-size:11px; }
+
+#editorPanel select {
+  width:100%;
+  background:#292c32;
+  color:white;
+  border:1px solid #454851;
+  border-radius:8px;
+  padding:9px;
+}
+
+#editorPanel p {
+  color:#aaa;
+  line-height:1.45;
+}
+
+#editorPanel hr {
+  border:0;
+  border-top:1px solid #41434b;
+  margin:14px 0;
+}
+
+.editorButtons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:10px;
+}
+
+.editorButtons button {
+  flex:1;
+  min-width:65px;
+  font-size:11px;
+  padding:9px 7px;
+}
+
+.settingValue {
+  float:right;
+  color:var(--orange);
+  font-weight:700;
+}
+
+#selectionInfo {
+  padding:9px;
+  border-radius:9px;
+  background:#292c32;
+  color:#eee;
+  margin-top:10px;
+}
+
 @media(max-width:500px) {
-  #hud { gap:7px; font-size:11px; }
-  header { padding:0 9px; }
-  #tools button { font-size:11px; padding:8px 9px; }
+  header {
+    padding:0 9px;
+  }
+
+  .logo {
+    font-size:13px;
+  }
+
+  #hud {
+    gap:7px;
+    font-size:10px;
+  }
+
+  #tools {
+    gap:5px;
+    padding:6px;
+  }
+
+  #tools button {
+    font-size:10px;
+    padding:8px 9px;
+  }
 }
 </style>
 </head>
+
 <body>
 <div id="app">
+
 <header>
   <div class="logo">PlattformJump <span>— Singing Edition</span></div>
   <div id="hud">
@@ -165,19 +338,78 @@ select {
 
   <div id="editorPanel">
     <b>Level-Editor</b>
-    <p>Wähle ein Objekt und tippe auf die Spielfläche, um es hinzuzufügen.</p>
+
+    <p>Wähle ein Objekt zum Platzieren:</p>
+
     <select id="objectType">
-      <option value="platform">Plattform</option>
+      <option value="platform">Normale Plattform</option>
       <option value="moving">Bewegliche Plattform</option>
+      <option value="trampoline">Trampolin</option>
       <option value="spike">Stacheln</option>
       <option value="saw">Säge</option>
-      <option value="trampoline">Trampolin</option>
+      <option value="goal">Zielportal</option>
     </select>
-    <p>Exportiere dein Level als JSON.</p>
-    <button id="exportButton">Export</button>
-    <button id="importButton">Import</button>
-    <button id="clearButton">Leeren</button>
-    <button id="editorDone" class="primary">Fertig</button>
+
+    <hr>
+
+    <b>Objekteinstellungen</b>
+
+    <label>
+      Breite
+      <span class="settingValue" id="widthValue">80</span>
+    </label>
+    <input id="editWidth" type="range" min="15" max="200" value="80">
+
+    <label>
+      Höhe
+      <span class="settingValue" id="heightValue">12</span>
+    </label>
+    <input id="editHeight" type="range" min="5" max="100" value="12">
+
+    <label>
+      Bewegungsradius
+      <span class="settingValue" id="rangeValue">35</span>
+    </label>
+    <input id="editRange" type="range" min="0" max="180" value="35">
+
+    <label>
+      Geschwindigkeit
+      <span class="settingValue" id="speedValue">1.5</span>
+    </label>
+    <input id="editSpeed" type="range" min="1" max="50" value="15">
+
+    <label>
+      Größe von Gefahren
+      <span class="settingValue" id="sizeValue">14</span>
+    </label>
+    <input id="editSize" type="range" min="5" max="60" value="14">
+
+    <div id="selectionInfo">Kein Objekt ausgewählt</div>
+
+    <div class="editorButtons">
+      <button id="deleteObject" class="danger">Löschen</button>
+      <button id="deselectObject">Abwählen</button>
+    </div>
+
+    <hr>
+
+    <b>Level verwalten</b>
+
+    <div class="editorButtons">
+      <button id="exportButton">Export</button>
+      <button id="importButton">Import</button>
+      <button id="clearButton">Leeren</button>
+    </div>
+
+    <div class="editorButtons">
+      <button id="editorDone" class="primary">Fertig</button>
+    </div>
+
+    <p>
+      Tipp: Tippe auf ein Objekt, um es auszuwählen.
+      Ziehe es, um es zu verschieben. Über die Regler
+      kannst du seine Eigenschaften verändern.
+    </p>
   </div>
 
   <div id="overlay">
@@ -199,21 +431,29 @@ select {
 <script>
 "use strict";
 
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
-const $ = id => document.getElementById(id);
+/* GRUNDEINSTELLUNGEN */
 
-let W=400,H=700,dpr=1;
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+
+let W=400;
+let H=700;
+let dpr=1;
 
 function resize() {
   const rect=canvas.getBoundingClientRect();
+
   dpr=Math.min(window.devicePixelRatio||1,2);
   W=rect.width;
   H=rect.height;
+
   canvas.width=Math.round(W*dpr);
   canvas.height=Math.round(H*dpr);
+
   ctx.setTransform(dpr,0,0,dpr,0,0);
 }
+
 window.addEventListener("resize",resize);
 resize();
 
@@ -276,32 +516,46 @@ let levelIndex=0;
 let objects=[];
 let cameraY=0;
 let worldHeight=1800;
+
 let running=false;
 let paused=false;
 let gameOver=false;
 let won=false;
 let editing=false;
+
 let score=0;
 let bestScore=Number(localStorage.getItem("pj_best")||0);
+
 const SAVE_PREFIX="pj_custom_v2_";
 
 const player={
-  x:0,y:0,vx:0,vy:0,w:24,h:29,
-  grounded:false,alive:true,lastPlatform:null
+  x:0,y:0,vx:0,vy:0,
+  w:24,h:29,
+  grounded:false,
+  alive:true,
+  lastPlatform:null
 };
 
-const keys={left:false,right:false};
+/* GERÄTEERKENNUNG */
 
-const isTouchDevice =
-  navigator.maxTouchPoints>0 ||
+const isTouchDevice=
+  navigator.maxTouchPoints>0||
   /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-const desktopKeyboard =
-  !isTouchDevice &&
+const desktopKeyboard=
+  !isTouchDevice&&
   window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+const keys={
+  left:false,
+  right:false
+};
+
+/* NEIGUNGSSTEUERUNG */
+
 let orientationX=0;
-let tiltCenter=0;
+let tiltCenter=null;
+let currentGamma=null;
 let tiltEnabled=false;
 
 /* MIKROFON */
@@ -310,15 +564,28 @@ let microphoneEnabled=false;
 let audioContext=null;
 let analyser=null;
 let microphoneStream=null;
+
 let pitchStrength=0;
+let voiceDetected=false;
 let lastPitchJump=0;
 let pitchFrames=0;
 let currentFrequency=0;
-let voiceDetected=false;
+
+/* EDITOR */
+
+let selectedObject=null;
+let draggingObject=false;
+let dragOffsetX=0;
+let dragOffsetY=0;
+
+/* LEVELERSTELLUNG */
 
 function makePlatform(x,y,width,type="platform") {
   return {
-    type,x,y,w:width,h:12,
+    type,
+    x,y,
+    w:width,
+    h:12,
     baseX:x,
     phase:Math.random()*Math.PI*2,
     speed:1.2,
@@ -329,12 +596,14 @@ function makePlatform(x,y,width,type="platform") {
 function buildLevel(index) {
   const layout=LEVELS[index]||LEVELS[0];
   const difficulty=index/48;
+
   worldHeight=1750+layout.length*112;
 
   const platformWidth=Math.max(49,91-difficulty*30);
   const margin=20;
   const usable=Math.max(20,W-margin*2-platformWidth);
   const step=usable/8;
+
   const result=[];
 
   result.push(makePlatform(
@@ -349,8 +618,13 @@ function buildLevel(index) {
 
     let type="platform";
 
-    if(index>=4&&i>1&&(i+index)%5===0) type="moving";
-    if(index>=7&&(i+index)%9===0) type="trampoline";
+    if(index>=4&&i>1&&(i+index)%5===0) {
+      type="moving";
+    }
+
+    if(index>=7&&(i+index)%9===0) {
+      type="trampoline";
+    }
 
     result.push(makePlatform(x,y,platformWidth,type));
 
@@ -358,7 +632,9 @@ function buildLevel(index) {
       result.push({
         type:"spike",
         x:Math.max(12,Math.min(W-45,x+platformWidth/2-14)),
-        y:y-18,w:28,h:18
+        y:y-18,
+        w:28,
+        h:18
       });
     }
 
@@ -366,7 +642,8 @@ function buildLevel(index) {
       result.push({
         type:"saw",
         x:x+platformWidth/2,
-        y:y-55,r:13,
+        y:y-55,
+        r:13,
         baseX:x+platformWidth/2,
         phase:index+i,
         range:Math.min(48,W*.12),
@@ -376,7 +653,14 @@ function buildLevel(index) {
   }
 
   const goalY=worldHeight-100-(layout.length+1)*112;
-  result.push({type:"goal",x:W/2-19,y:goalY-35,w:38,h:45});
+
+  result.push({
+    type:"goal",
+    x:W/2-19,
+    y:goalY-35,
+    w:38,
+    h:45
+  });
 
   if(index>=15) {
     const platforms=result.filter(o=>
@@ -385,9 +669,12 @@ function buildLevel(index) {
 
     for(let i=3;i<platforms.length;i+=4) {
       const p=platforms[i];
+
       result.push({
         type:"saw",
-        x:p.x+p.w/2,y:p.y-48,r:14,
+        x:p.x+p.w/2,
+        y:p.y-48,
+        r:14,
         baseX:p.x+p.w/2,
         phase:i*1.7+index,
         range:Math.min(65,W*.17),
@@ -398,6 +685,8 @@ function buildLevel(index) {
 
   return result;
 }
+
+/* LEVEL LADEN UND SPEICHERN */
 
 function loadLevel(index) {
   levelIndex=Math.max(0,Math.min(48,index));
@@ -418,11 +707,14 @@ function loadLevel(index) {
 
   resetPlayer();
 
-  $("levelLabel").textContent=`Level ${levelIndex+1} / 49`;
+  $("levelLabel").textContent=
+    `Level ${levelIndex+1} / 49`;
+
   $("overlay").classList.add("hidden");
   $("editorPanel").classList.remove("open");
 
   editing=false;
+  selectedObject=null;
   running=true;
   paused=false;
   gameOver=false;
@@ -432,6 +724,13 @@ function loadLevel(index) {
   $("pauseButton").textContent="Ⅱ Pause";
 }
 
+function saveCurrentLevel() {
+  localStorage.setItem(
+    SAVE_PREFIX+levelIndex,
+    JSON.stringify({objects,worldHeight})
+  );
+}
+
 function resetPlayer() {
   const start=objects.find(o=>
     ["platform","moving","trampoline"].includes(o.type)
@@ -439,31 +738,39 @@ function resetPlayer() {
 
   player.x=start?start.x+start.w/2-player.w/2:W/2;
   player.y=start?start.y-player.h:worldHeight-150;
+
   player.vx=0;
   player.vy=0;
   player.grounded=true;
   player.alive=true;
   player.lastPlatform=start;
+
   cameraY=Math.max(0,player.y-H*.65);
 }
 
+/* KOLLISION */
+
 function rectsOverlap(a,b) {
-  return a.x<b.x+b.w&&a.x+a.w>b.x&&
-         a.y<b.y+b.h&&a.y+a.h>b.y;
+  return a.x<b.x+b.w&&
+    a.x+a.w>b.x&&
+    a.y<b.y+b.h&&
+    a.y+a.h>b.y;
 }
 
 /* SPRUNG */
 
-function jump(power=0.5) {
+function jump(power=.5) {
   if(!running||paused||editing||gameOver||won) return;
   if(!player.grounded) return;
 
-  player.vy=-Math.max(380,Math.min(850,440+power*410));
+  const strength=Math.max(.2,Math.min(1,power));
+
+  player.vy=-Math.max(380,Math.min(850,440+strength*410));
   player.grounded=false;
   player.lastPlatform=null;
 }
 
-/* SPIELUPDATE */
+/* UPDATE */
 
 function update(dt,time) {
   if(!running||paused||editing||gameOver||won) return;
@@ -484,22 +791,33 @@ function update(dt,time) {
     ((keys.right?1:0)-(keys.left?1:0)):0;
 
   const tilt=tiltEnabled?orientationX:0;
-  const direction=Math.max(-1,Math.min(1,keyboard+tilt*.85));
+
+  const direction=Math.max(
+    -1,
+    Math.min(1,keyboard+tilt*.85)
+  );
 
   player.vx=direction*250;
   player.x+=player.vx*dt;
 
   player.vy+=1100*dt;
+
   const oldY=player.y;
   player.y+=player.vy*dt;
+
   player.grounded=false;
 
   if(player.vy>0) {
     for(const o of objects) {
       if(!["platform","moving","trampoline"].includes(o.type)) continue;
 
-      const horizontal=player.x+player.w>o.x&&player.x<o.x+o.w;
-      const crossed=oldY+player.h<=o.y+4&&player.y+player.h>=o.y;
+      const horizontal=
+        player.x+player.w>o.x&&
+        player.x<o.x+o.w;
+
+      const crossed=
+        oldY+player.h<=o.y+4&&
+        player.y+player.h>=o.y;
 
       if(horizontal&&crossed) {
         player.y=o.y-player.h;
@@ -511,34 +829,47 @@ function update(dt,time) {
           player.vy=-820;
           player.grounded=false;
         }
+
         break;
       }
     }
   }
 
   const playerRect={
-    x:player.x+4,y:player.y+4,
-    w:player.w-8,h:player.h-7
+    x:player.x+4,
+    y:player.y+4,
+    w:player.w-8,
+    h:player.h-7
   };
 
   for(const o of objects) {
-    if(o.type==="spike"&&rectsOverlap(playerRect,o)) die();
+    if(o.type==="spike"&&rectsOverlap(playerRect,o)) {
+      die();
+    }
 
     if(o.type==="saw") {
       const dx=player.x+player.w/2-o.x;
       const dy=player.y+player.h/2-o.y;
-      if(Math.hypot(dx,dy)<o.r+10) die();
+
+      if(Math.hypot(dx,dy)<o.r+10) {
+        die();
+      }
     }
 
-    if(o.type==="goal"&&rectsOverlap(playerRect,o)) completeLevel();
+    if(o.type==="goal"&&rectsOverlap(playerRect,o)) {
+      completeLevel();
+    }
   }
 
-  if(player.x<-player.w||player.x>W) die();
+  if(player.x<-player.w||player.x>W) {
+    die();
+  }
 
   const targetCamera=Math.max(0,player.y-H*.58);
   cameraY+=(targetCamera-cameraY)*Math.min(1,dt*5);
 
-  // Stimme: Bei erkannter Stimme und Landung springen.
+  // Solange die Stimme erkannt wird, kann nach einer Landung
+  // automatisch wieder gesprungen werden.
   if(microphoneEnabled&&voiceDetected&&player.grounded) {
     const now=performance.now();
 
@@ -547,15 +878,26 @@ function update(dt,time) {
       lastPitchJump=now;
     }
   }
+
+  if(player.y-cameraY>H+100) {
+    die();
+  }
 }
+
+/* SPIELENDE */
 
 function die() {
   if(gameOver||won) return;
+
   gameOver=true;
   running=false;
 
-  showDialog("Autsch!","Das war knapp. Versuch es noch einmal!",
-    "Nochmal",()=>loadLevel(levelIndex));
+  showDialog(
+    "Autsch!",
+    "Das war knapp. Versuch es noch einmal!",
+    "Nochmal",
+    ()=>loadLevel(levelIndex)
+  );
 }
 
 function completeLevel() {
@@ -564,6 +906,7 @@ function completeLevel() {
   won=true;
   running=false;
   score+=100;
+
   $("coinLabel").textContent="★ "+score;
 
   if(levelIndex+1>bestScore) {
@@ -572,70 +915,131 @@ function completeLevel() {
   }
 
   if(levelIndex===48) {
-    showDialog("GESCHAFFT!","Du hast alle 49 Level abgeschlossen!",
-      "Nochmal spielen",()=>loadLevel(0));
+    showDialog(
+      "GESCHAFFT!",
+      "Du hast alle 49 Level abgeschlossen!",
+      "Nochmal spielen",
+      ()=>loadLevel(0)
+    );
   } else {
-    showDialog("Level geschafft!",
+    showDialog(
+      "Level geschafft!",
       `Du hast Level ${levelIndex+1} geschafft!`,
-      "Weiter",()=>loadLevel(levelIndex+1));
+      "Weiter",
+      ()=>loadLevel(levelIndex+1)
+    );
   }
 }
 
-/* ZEICHNEN */
+/* HINTERGRUND */
 
 function drawBackground() {
   const gradient=ctx.createLinearGradient(0,0,0,H);
-  gradient.addColorStop(0,"#171a25");
-  gradient.addColorStop(1,"#101114");
+
+  gradient.addColorStop(0,"#111b35");
+  gradient.addColorStop(.5,"#17152c");
+  gradient.addColorStop(1,"#29182b");
+
   ctx.fillStyle=gradient;
   ctx.fillRect(0,0,W,H);
 
-  ctx.strokeStyle="#ffffff09";
+  // Leuchtender Bereich
+  const glow=ctx.createRadialGradient(
+    W*.5,H*.35,10,
+    W*.5,H*.35,H*.8
+  );
+
+  glow.addColorStop(0,"#ff7a0030");
+  glow.addColorStop(1,"#ff7a0000");
+
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,W,H);
+
+  // Sterne
+  for(let i=0;i<90;i++) {
+    const x=(i*127)%W;
+    const y=((i*173-cameraY*.18)%H+H)%H;
+
+    const size=i%5===0?2:1;
+
+    ctx.fillStyle=i%4===0?"#ffb36b":"#ffffff";
+
+    ctx.globalAlpha=
+      .3+Math.sin(performance.now()*.001+i)*.2;
+
+    ctx.fillRect(x,y,size,size);
+  }
+
+  ctx.globalAlpha=1;
+
+  // Hintergrundberge
+  for(let layer=0;layer<3;layer++) {
+    const baseY=H*(.65+layer*.13);
+    const offset=cameraY*(.04+layer*.035);
+
+    ctx.fillStyle=[
+      "#25213d",
+      "#302342",
+      "#392746"
+    ][layer];
+
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+
+    for(let x=0;x<=W+30;x+=30) {
+      const y=
+        baseY+
+        Math.sin(x*.018+layer*2)*35+
+        Math.sin(x*.04+layer)*18-
+        offset%80;
+
+      ctx.lineTo(x,y);
+    }
+
+    ctx.lineTo(W,H);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Dezentes Raster
+  ctx.strokeStyle="#ffffff08";
   ctx.lineWidth=1;
 
-  for(let x=0;x<W;x+=35) {
+  for(let x=0;x<W;x+=45) {
     ctx.beginPath();
     ctx.moveTo(x,0);
     ctx.lineTo(x,H);
     ctx.stroke();
   }
-
-  for(let y=0;y<H;y+=35) {
-    ctx.beginPath();
-    ctx.moveTo(0,y);
-    ctx.lineTo(W,y);
-    ctx.stroke();
-  }
-
-  ctx.fillStyle="#ffffff55";
-
-  for(let i=0;i<35;i++) {
-    const x=(i*83)%W;
-    const y=((i*137-cameraY*.2)%H+H)%H;
-    ctx.fillRect(x,y,2,2);
-  }
 }
+
+/* OBJEKTE ZEICHNEN */
 
 function drawPlatform(o) {
   const y=H-(o.y-cameraY);
-  if(y<-40||y>H+40) return;
+
+  if(y<-100||y>H+100) return;
 
   if(o.type==="platform"||o.type==="moving") {
-    ctx.fillStyle=o.type==="moving"?"#ff9d36":"#ff7a00";
+    ctx.fillStyle=o.type==="moving"?"#ffad45":"#ff7a00";
+
     ctx.beginPath();
     ctx.roundRect(o.x,y,o.w,o.h,5);
     ctx.fill();
+
     ctx.fillStyle="#ffffff55";
     ctx.fillRect(o.x+5,y+2,Math.max(0,o.w-10),2);
   }
 
   if(o.type==="trampoline") {
     ctx.fillStyle="#36d9a1";
+
     ctx.beginPath();
     ctx.roundRect(o.x,y,o.w,o.h,6);
     ctx.fill();
+
     ctx.fillStyle="#b4ffe4";
-    ctx.fillRect(o.x+5,y+2,o.w-10,3);
+    ctx.fillRect(o.x+5,y+2,Math.max(0,o.w-10),3);
   }
 
   if(o.type==="spike") {
@@ -650,8 +1054,10 @@ function drawPlatform(o) {
 
   if(o.type==="saw") {
     ctx.save();
+
     ctx.translate(o.x,H-(o.y-cameraY));
     ctx.rotate(performance.now()*.003);
+
     ctx.fillStyle="#d9dce2";
     ctx.beginPath();
 
@@ -660,36 +1066,67 @@ function drawPlatform(o) {
       const r=i%2===0?o.r+5:o.r-2;
       const px=Math.cos(angle)*r;
       const py=Math.sin(angle)*r;
+
       if(i===0) ctx.moveTo(px,py);
       else ctx.lineTo(px,py);
     }
 
     ctx.closePath();
     ctx.fill();
+
     ctx.fillStyle="#5c606b";
     ctx.beginPath();
     ctx.arc(0,0,o.r*.4,0,Math.PI*2);
     ctx.fill();
+
     ctx.restore();
   }
 
   if(o.type==="goal") {
     ctx.fillStyle="#3de4a3";
+
     ctx.beginPath();
     ctx.roundRect(o.x,y,o.w,o.h,10);
     ctx.fill();
+
     ctx.fillStyle="#10251e";
     ctx.font="bold 22px sans-serif";
     ctx.textAlign="center";
     ctx.fillText("★",o.x+o.w/2,y+29);
   }
+
+  // Auswahlmarkierung im Editor
+  if(editing&&selectedObject===o) {
+    ctx.save();
+    ctx.strokeStyle="#ffffff";
+    ctx.lineWidth=2;
+    ctx.setLineDash([5,4]);
+
+    const width=o.w||(o.r?o.r*2:30);
+    const height=o.h||(o.r?o.r*2:30);
+
+    const left=o.r?o.x-o.r:o.x;
+    const top=o.r?o.y-o.r:o.y;
+
+    ctx.strokeRect(
+      left,
+      H-(top-cameraY)-height,
+      width,
+      height
+    );
+
+    ctx.restore();
+  }
 }
+
+/* SPIELER ZEICHNEN */
 
 function drawPlayer() {
   const x=player.x;
   const y=H-(player.y-cameraY)-player.h;
 
   ctx.fillStyle="#ff7a00";
+
   ctx.beginPath();
   ctx.roundRect(x,y,player.w,player.h,7);
   ctx.fill();
@@ -697,32 +1134,49 @@ function drawPlayer() {
   ctx.fillStyle="#171717";
   ctx.fillRect(x+6,y+8,4,4);
   ctx.fillRect(x+15,y+8,4,4);
+
   ctx.fillStyle="#fff";
   ctx.fillRect(x+7,y+7,2,2);
   ctx.fillRect(x+16,y+7,2,2);
 }
 
+/* ZEICHNEN */
+
 function draw() {
   drawBackground();
 
-  for(const o of objects) drawPlatform(o);
+  for(const o of objects) {
+    drawPlatform(o);
+  }
+
   drawPlayer();
 
   const goal=objects.find(o=>o.type==="goal");
 
   if(goal) {
     const total=Math.max(1,worldHeight-100);
-    const progress=Math.max(0,Math.min(1,(worldHeight-100-player.y)/total));
+
+    const progress=Math.max(
+      0,
+      Math.min(1,(worldHeight-100-player.y)/total)
+    );
 
     ctx.fillStyle="#ffffff22";
     ctx.fillRect(W-8,20,3,H-40);
+
     ctx.fillStyle="#ff7a00";
-    ctx.fillRect(W-8,20+(H-40)*(1-progress),3,(H-40)*progress);
+    ctx.fillRect(
+      W-8,
+      20+(H-40)*(1-progress),
+      3,
+      (H-40)*progress
+    );
   }
 
   if(paused||editing) {
-    ctx.fillStyle="#0009";
+    ctx.fillStyle="#0008";
     ctx.fillRect(0,0,W,H);
+
     ctx.fillStyle="white";
     ctx.font="bold 32px sans-serif";
     ctx.textAlign="center";
@@ -734,9 +1188,12 @@ function draw() {
 
 function showDialog(title,message,buttonText,callback) {
   const overlay=$("overlay");
+
   overlay.classList.remove("hidden");
   $("editorPanel").classList.remove("open");
+
   editing=false;
+  selectedObject=null;
 
   overlay.innerHTML=`
     <div class="dialog">
@@ -756,6 +1213,7 @@ function showMainMenu() {
   running=false;
   paused=false;
   editing=false;
+
   $("editorPanel").classList.remove("open");
   $("overlay").classList.remove("hidden");
 
@@ -770,13 +1228,17 @@ function showMainMenu() {
       </div>
     </div>`;
 
-  $("continueButton").onclick=()=>loadLevel(Math.min(bestScore,48));
+  $("continueButton").onclick=()=>{
+    loadLevel(Math.min(bestScore,48));
+  };
+
   $("menuLevels").onclick=showLevelSelect;
 }
 
 function showLevelSelect() {
   running=false;
   editing=false;
+
   $("editorPanel").classList.remove("open");
 
   const overlay=$("overlay");
@@ -786,25 +1248,55 @@ function showLevelSelect() {
     <div class="dialog">
       <h1>Level auswählen</h1>
       <p>Wähle dein Level.</p>
-      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:7px">`;
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:7px">
+  `;
 
   for(let i=0;i<49;i++) {
-    html+=`<button data-level="${i}" style="padding:10px 2px;background:${i<=bestScore?"#ff7a00":"#34363c"};color:${i<=bestScore?"#111":"white"}">${i+1}</button>`;
+    const unlocked=i<=bestScore;
+
+    html+=`
+      <button data-level="${i}"
+        style="
+          padding:10px 2px;
+          background:${unlocked?"#ff7a00":"#34363c"};
+          color:${unlocked?"#111":"white"};
+        ">
+        ${i+1}
+      </button>
+    `;
   }
 
-  html+=`</div><div class="actions"><button id="backMenu">Zurück</button></div></div>`;
+  html+=`
+      </div>
+      <div class="actions">
+        <button id="backMenu">Zurück</button>
+      </div>
+    </div>
+  `;
+
   overlay.innerHTML=html;
 
   overlay.querySelectorAll("[data-level]").forEach(button=>{
-    button.onclick=()=>loadLevel(Number(button.dataset.level));
+    button.onclick=()=>{
+      const index=Number(button.dataset.level);
+
+      if(index<=bestScore) {
+        loadLevel(index);
+      }
+    };
   });
 
   $("backMenu").onclick=showMainMenu;
 }
 
-/* VERBESSERTE SPRACHERKENNUNG */
+/* MIKROFON */
 
 async function startMicrophone() {
+  if(microphoneEnabled) {
+    $("status").textContent="Mikrofon ist bereits aktiv";
+    return;
+  }
+
   try {
     if(!navigator.mediaDevices?.getUserMedia) {
       throw new Error("Mikrofonzugriff nicht verfügbar");
@@ -818,10 +1310,16 @@ async function startMicrophone() {
       }
     });
 
-    audioContext=new (window.AudioContext||window.webkitAudioContext)();
+    audioContext=new(
+      window.AudioContext||window.webkitAudioContext
+    )();
+
     await audioContext.resume();
 
-    const source=audioContext.createMediaStreamSource(microphoneStream);
+    const source=audioContext.createMediaStreamSource(
+      microphoneStream
+    );
+
     analyser=audioContext.createAnalyser();
     analyser.fftSize=4096;
     analyser.smoothingTimeConstant=0;
@@ -829,42 +1327,49 @@ async function startMicrophone() {
     source.connect(analyser);
 
     microphoneEnabled=true;
+
     $("micButton").textContent="🎤 Mikrofon aktiv";
     $("status").textContent="Sprich oder singe!";
   } catch(error) {
     console.error(error);
-    alert("Mikrofon konnte nicht aktiviert werden. Bitte prüfe die Mikrofonberechtigung und öffne die Seite über HTTPS oder localhost.");
+
+    alert(
+      "Mikrofon konnte nicht aktiviert werden. Bitte prüfe die Mikrofonberechtigung und öffne die Seite über HTTPS oder localhost."
+    );
   }
 }
 
+/* TONHÖHENERKENNUNG */
+
 function detectPitch() {
-  if(!microphoneEnabled||!analyser) return;
+  if(!microphoneEnabled||!analyser||!audioContext) return;
 
   const buffer=new Float32Array(analyser.fftSize);
+
   analyser.getFloatTimeDomainData(buffer);
 
   let rms=0;
+
   for(let i=0;i<buffer.length;i++) {
     rms+=buffer[i]*buffer[i];
   }
+
   rms=Math.sqrt(rms/buffer.length);
 
-  // Lautstärkeprüfung
-  if(rms<0.018) {
+  if(rms<.018) {
     voiceDetected=false;
     pitchStrength=0;
     $("status").textContent="Warte auf Stimme ...";
     return;
   }
 
-  // Autokorrelation mit normalisierter Ähnlichkeit
   let bestLag=-1;
   let bestCorrelation=0;
 
   const minLag=Math.floor(audioContext.sampleRate/800);
   const maxLag=Math.floor(audioContext.sampleRate/80);
 
-  for(let lag=minLag;lag<=maxLag;lag++) {
+  for(let lag=minLag;lag<=maxLag;lag+=2) {
     let correlation=0;
     let energyA=0;
     let energyB=0;
@@ -872,13 +1377,14 @@ function detectPitch() {
     for(let i=0;i<buffer.length-lag;i+=3) {
       const a=buffer[i];
       const b=buffer[i+lag];
+
       correlation+=a*b;
       energyA+=a*a;
       energyB+=b*b;
     }
 
     const normalized=correlation/
-      Math.sqrt(Math.max(0.000001,energyA*energyB));
+      Math.sqrt(Math.max(.000001,energyA*energyB));
 
     if(normalized>bestCorrelation) {
       bestCorrelation=normalized;
@@ -886,7 +1392,7 @@ function detectPitch() {
     }
   }
 
-  if(bestLag<0||bestCorrelation<0.35) {
+  if(bestLag<0||bestCorrelation<.35) {
     voiceDetected=false;
     pitchStrength=0;
     $("status").textContent="Stimme nicht eindeutig erkannt";
@@ -896,11 +1402,9 @@ function detectPitch() {
   currentFrequency=audioContext.sampleRate/bestLag;
   voiceDetected=true;
 
-  // Tiefere Stimme = kleinerer Sprung
-  // Höhere Stimme = größerer Sprung
   const normalized=(currentFrequency-80)/420;
 
-  pitchStrength=Math.max(0.2,Math.min(1,normalized));
+  pitchStrength=Math.max(.2,Math.min(1,normalized));
 
   $("status").textContent=
     `Stimme erkannt · ${Math.round(currentFrequency)} Hz · Sprung ${Math.round(pitchStrength*100)}%`;
@@ -912,7 +1416,10 @@ async function enableTilt() {
   try {
     if(typeof DeviceOrientationEvent!=="undefined"&&
        typeof DeviceOrientationEvent.requestPermission==="function") {
-      const permission=await DeviceOrientationEvent.requestPermission();
+
+      const permission=
+        await DeviceOrientationEvent.requestPermission();
+
       if(permission!=="granted") {
         alert("Keine Berechtigung für Neigungssteuerung.");
         return;
@@ -920,23 +1427,60 @@ async function enableTilt() {
     }
 
     window.addEventListener("deviceorientation",handleTilt);
+
     tiltEnabled=true;
+    tiltCenter=null;
+    orientationX=0;
+
     $("tiltButton").textContent="📱 Neigung aktiv";
-    $("status").textContent="Neigung aktiv";
+    $("status").textContent="Halte dein Handy gerade zum Kalibrieren";
   } catch(error) {
+    console.error(error);
     alert("Neigungssteuerung nicht verfügbar.");
   }
 }
 
 function handleTilt(event) {
   if(event.gamma===null) return;
-  orientationX=Math.max(-1,Math.min(1,(event.gamma-tiltCenter)/35));
+
+  currentGamma=event.gamma;
+
+  // Automatische Erstkalibrierung
+  if(tiltCenter===null) {
+    tiltCenter=currentGamma;
+  }
+
+  let difference=currentGamma-tiltCenter;
+
+  // Totzone verhindert ungewollte Bewegung
+  const deadzone=4;
+
+  if(Math.abs(difference)<deadzone) {
+    difference=0;
+  } else {
+    difference-=Math.sign(difference)*deadzone;
+  }
+
+  // Empfindlichkeit
+  const target=Math.max(
+    -1,
+    Math.min(1,difference/35)
+  );
+
+  // Weiche Bewegung
+  orientationX+=(target-orientationX)*.12;
 }
 
 function calibrateTilt() {
-  tiltCenter=0;
+  if(currentGamma===null) {
+    $("status").textContent="Bewege dein Handy kurz!";
+    return;
+  }
+
+  tiltCenter=currentGamma;
   orientationX=0;
-  $("status").textContent="Gerät gerade halten!";
+
+  $("status").textContent="Neigung neu kalibriert!";
 }
 
 /* PC-TASTATUR */
@@ -947,11 +1491,15 @@ if(desktopKeyboard) {
       keys.left=true;
       event.preventDefault();
     }
+
     if(event.key==="ArrowRight") {
       keys.right=true;
       event.preventDefault();
     }
-    if(event.key==="Escape") togglePause();
+
+    if(event.key==="Escape") {
+      togglePause();
+    }
   });
 
   window.addEventListener("keyup",event=>{
@@ -965,12 +1513,7 @@ if(desktopKeyboard) {
   });
 }
 
-/* EDITOR */
-
-function saveCurrentLevel() {
-  localStorage.setItem(SAVE_PREFIX+levelIndex,
-    JSON.stringify({objects,worldHeight}));
-}
+/* EDITOR ÖFFNEN UND SCHLIESSEN */
 
 function toggleEditor() {
   if(!editing) {
@@ -983,54 +1526,290 @@ function toggleEditor() {
     won=false;
     editing=true;
 
+    selectedObject=null;
+    $("selectionInfo").textContent="Kein Objekt ausgewählt";
     $("editorButton").textContent="🛠 Editor aktiv";
     $("status").textContent="Editor geöffnet";
   } else {
     editing=false;
+
     $("editorPanel").classList.remove("open");
     $("editorButton").textContent="🛠 Editor";
+
+    selectedObject=null;
     saveCurrentLevel();
+
     running=true;
     $("status").textContent="Spiel läuft";
   }
 }
 
+/* EDITOR-HILFSFUNKTIONEN */
+
+function objectBounds(o) {
+  if(o.r) {
+    return {
+      x:o.x-o.r,
+      y:o.y-o.r,
+      w:o.r*2,
+      h:o.r*2
+    };
+  }
+
+  return {
+    x:o.x,
+    y:o.y,
+    w:o.w||30,
+    h:o.h||30
+  };
+}
+
+function findObjectAt(x,y) {
+  for(let i=objects.length-1;i>=0;i--) {
+    const o=objects[i];
+    const b=objectBounds(o);
+
+    if(
+      x>=b.x-8&&
+      x<=b.x+b.w+8&&
+      y>=b.y-8&&
+      y<=b.y+b.h+8
+    ) {
+      return o;
+    }
+  }
+
+  return null;
+}
+
+function selectObject(o) {
+  selectedObject=o;
+
+  if(!o) {
+    $("selectionInfo").textContent="Kein Objekt ausgewählt";
+    return;
+  }
+
+  $("selectionInfo").textContent=
+    "Ausgewählt: "+o.type;
+
+  $("editWidth").value=o.w||80;
+  $("editHeight").value=o.h||12;
+  $("editRange").value=o.range||0;
+  $("editSpeed").value=Math.round((o.speed||1)*10);
+  $("editSize").value=o.r||14;
+
+  updateEditorLabels();
+}
+
+function updateEditorLabels() {
+  $("widthValue").textContent=$("editWidth").value;
+  $("heightValue").textContent=$("editHeight").value;
+  $("rangeValue").textContent=$("editRange").value;
+  $("speedValue").textContent=(
+    Number($("editSpeed").value)/10
+  ).toFixed(1);
+  $("sizeValue").textContent=$("editSize").value;
+}
+
+function updateSelectedObject() {
+  if(!selectedObject) {
+    updateEditorLabels();
+    return;
+  }
+
+  const o=selectedObject;
+
+  if(o.type==="saw") {
+    o.r=Number($("editSize").value);
+  } else {
+    o.w=Number($("editWidth").value);
+    o.h=Number($("editHeight").value);
+  }
+
+  o.range=Number($("editRange").value);
+  o.speed=Number($("editSpeed").value)/10;
+
+  updateEditorLabels();
+  saveCurrentLevel();
+}
+
+[
+  "editWidth",
+  "editHeight",
+  "editRange",
+  "editSpeed",
+  "editSize"
+].forEach(id=>{
+  $(id).addEventListener("input",updateSelectedObject);
+});
+
+function placeEditorObject(x,y) {
+  const type=$("objectType").value;
+
+  const width=Number($("editWidth").value);
+  const height=Number($("editHeight").value);
+  const range=Number($("editRange").value);
+  const speed=Number($("editSpeed").value)/10;
+  const size=Number($("editSize").value);
+
+  let object=null;
+
+  if(["platform","moving","trampoline"].includes(type)) {
+    object=makePlatform(x-width/2,y,width,type);
+    object.h=height;
+    object.range=range;
+    object.speed=speed;
+  }
+
+  if(type==="spike") {
+    object={
+      type,
+      x:x-width/2,
+      y:y-height,
+      w:width,
+      h:height
+    };
+  }
+
+  if(type==="saw") {
+    object={
+      type,
+      x,
+      y,
+      r:size,
+      baseX:x,
+      phase:0,
+      range,
+      speed
+    };
+  }
+
+  if(type==="goal") {
+    object={
+      type,
+      x:x-width/2,
+      y:y-height,
+      w:width,
+      h:height
+    };
+  }
+
+  if(object) {
+    objects.push(object);
+    selectObject(object);
+    saveCurrentLevel();
+  }
+}
+
+/* EDITOR-MAUS UND TOUCH */
+
 canvas.addEventListener("pointerdown",event=>{
   if(!editing) return;
 
   const rect=canvas.getBoundingClientRect();
+
   const x=event.clientX-rect.left;
   const screenY=event.clientY-rect.top;
   const y=H-screenY+cameraY;
-  const type=$("objectType").value;
 
-  if(["platform","moving","trampoline"].includes(type)) {
-    objects.push(makePlatform(x-40,y,80,type));
-  } else if(type==="spike") {
-    objects.push({type,x:x-15,y:y-18,w:30,h:18});
-  } else if(type==="saw") {
-    objects.push({
-      type,x,y,r:14,baseX:x,
-      phase:0,range:35,speed:1.5
-    });
+  const existing=findObjectAt(x,y);
+
+  if(existing) {
+    selectObject(existing);
+    draggingObject=true;
+
+    dragOffsetX=x-existing.x;
+    dragOffsetY=y-existing.y;
+
+    if(existing.r) {
+      dragOffsetX=x-existing.x;
+      dragOffsetY=y-existing.y;
+    }
+
+    canvas.setPointerCapture(event.pointerId);
+    return;
+  }
+
+  selectObject(null);
+  placeEditorObject(x,y);
+});
+
+canvas.addEventListener("pointermove",event=>{
+  if(!editing||!draggingObject||!selectedObject) return;
+
+  const rect=canvas.getBoundingClientRect();
+
+  const x=event.clientX-rect.left;
+  const screenY=event.clientY-rect.top;
+  const y=H-screenY+cameraY;
+
+  selectedObject.x=x-dragOffsetX;
+  selectedObject.y=y-dragOffsetY;
+
+  if(selectedObject.type==="moving"||selectedObject.type==="saw") {
+    selectedObject.baseX=selectedObject.x;
   }
 
   saveCurrentLevel();
 });
 
+function stopEditorDrag() {
+  draggingObject=false;
+}
+
+canvas.addEventListener("pointerup",stopEditorDrag);
+canvas.addEventListener("pointercancel",stopEditorDrag);
+
+$("deleteObject").onclick=()=>{
+  if(!selectedObject) return;
+
+  objects=objects.filter(o=>o!==selectedObject);
+
+  selectObject(null);
+  saveCurrentLevel();
+};
+
+$("deselectObject").onclick=()=>{
+  selectObject(null);
+};
+
+$("clearButton").onclick=()=>{
+  if(!confirm("Alle Objekte aus diesem Level entfernen?")) return;
+
+  objects=[];
+  selectObject(null);
+  saveCurrentLevel();
+};
+
+/* JSON EXPORT */
+
 $("exportButton").onclick=()=>{
-  const data=JSON.stringify({objects,worldHeight},null,2);
-  const blob=new Blob([data],{type:"application/json"});
+  const data=JSON.stringify({
+    objects,
+    worldHeight
+  },null,2);
+
+  const blob=new Blob([data],{
+    type:"application/json"
+  });
+
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
+
   a.href=url;
   a.download=`plattformjump-level-${levelIndex+1}.json`;
+
   a.click();
+
   URL.revokeObjectURL(url);
 };
 
+/* JSON IMPORT */
+
 $("importButton").onclick=()=>{
   const input=document.createElement("input");
+
   input.type="file";
   input.accept=".json,application/json";
 
@@ -1040,52 +1819,70 @@ $("importButton").onclick=()=>{
 
     try {
       const data=JSON.parse(await file.text());
-      if(!Array.isArray(data.objects)) throw new Error("Ungültig");
+
+      if(!Array.isArray(data.objects)) {
+        throw new Error("Ungültige Leveldatei");
+      }
 
       objects=data.objects;
       worldHeight=data.worldHeight||1800;
+
+      selectObject(null);
       saveCurrentLevel();
       resetPlayer();
-      alert("Level importiert!");
-    } catch {
+
+      alert("Level erfolgreich importiert!");
+    } catch(error) {
       alert("Die JSON-Datei ist ungültig.");
+      console.error(error);
     }
   };
 
   input.click();
 };
 
-$("clearButton").onclick=()=>{
-  if(!confirm("Alle Objekte entfernen?")) return;
-  objects=[];
-  saveCurrentLevel();
-};
+/* EDITOR FERTIG */
 
 $("editorDone").onclick=()=>{
   editing=false;
+
   $("editorPanel").classList.remove("open");
   $("editorButton").textContent="🛠 Editor";
+
+  selectObject(null);
   saveCurrentLevel();
+
   running=true;
   $("status").textContent="Spiel läuft";
 };
+
+/* PAUSE */
+
+function togglePause() {
+  if(editing||(!running&&!paused)) return;
+
+  paused=!paused;
+
+  $("pauseButton").textContent=
+    paused?"▶ Weiter":"Ⅱ Pause";
+}
 
 /* BUTTONS */
 
 $("startButton").onclick=()=>loadLevel(0);
 $("menuLevelButton").onclick=showLevelSelect;
 $("levelButton").onclick=showLevelSelect;
+
 $("micButton").onclick=startMicrophone;
 $("tiltButton").onclick=enableTilt;
 $("calibrateButton").onclick=calibrateTilt;
+
 $("editorButton").onclick=toggleEditor;
 $("pauseButton").onclick=togglePause;
 
-function togglePause() {
-  if(editing||(!running&&!paused)) return;
-  paused=!paused;
-  $("pauseButton").textContent=paused?"▶ Weiter":"Ⅱ Pause";
-}
+/* EDITOR-ANZEIGEN AKTUALISIEREN */
+
+updateEditorLabels();
 
 /* SPIELSCHLEIFE */
 
@@ -1094,14 +1891,15 @@ let gameTime=0;
 
 function loop(timestamp) {
   const dt=lastTime?(timestamp-lastTime)/1000:0;
+
   lastTime=timestamp;
   gameTime+=dt;
 
   if(running&&!paused&&!editing) {
     update(dt,gameTime);
 
-    // Tonerkennung häufiger aktualisieren
     pitchFrames++;
+
     if(pitchFrames>=2) {
       detectPitch();
       pitchFrames=0;
@@ -1109,20 +1907,23 @@ function loop(timestamp) {
   }
 
   draw();
+
   requestAnimationFrame(loop);
 }
-
-requestAnimationFrame(loop);
 
 /* START */
 
 objects=buildLevel(0);
 resetPlayer();
+
 $("coinLabel").textContent="★ "+score;
 
 if(!desktopKeyboard) {
   $("status").textContent="Stimme oder Neigung verwenden";
 }
+
+requestAnimationFrame(loop);
+
 </script>
 </body>
 </html>
