@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Georgia', serif;
+  color: #593e35;
+  background:
+    radial-gradient(ellipse at top, #ffffff 0%, transparent 65%),
+    linear-gradient(135deg, #fffaf0, #f8eee3, #fff9f0);
+}
+
+/* Schneeflocken */
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  font-size: 15px;
+  opacity: .8;
+  pointer-events: none;
+  z-index: 1;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Weihnachtslichter */
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #d8a34a 0 8px,
+    transparent 8px 24px,
+    #b94b45 24px 32px,
+    transparent 32px 48px
+  );
+  opacity: .75;
+  box-shadow: 0 3px 15px #e6c58c;
+}
+
+header {
+  text-align: center;
+  padding: 65px 15px 25px;
+  position: relative;
+  z-index: 2;
+}
+
+header h1 {
+  font-size: clamp(42px, 8vw, 78px);
+  margin: 0;
+  color: #a63d37;
+  font-weight: normal;
+  letter-spacing: 2px;
+  text-shadow: 2px 3px 0 #f1d9b8;
+}
+
+header p {
+  font-family: Arial, sans-serif;
+  color: #96765d;
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.gallery {
+  position: relative;
+  z-index: 2;
+  width: min(1000px, 95%);
+  margin: 15px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.photo-frame {
+  width: min(680px, 75vw);
+  height: min(65vh, 570px);
+  min-height: 250px;
+  background: rgba(255,255,255,.75);
+  border: 8px solid white;
+  outline: 1px solid #e8d4b8;
+  border-radius: 9px;
+  box-shadow: 0 15px 45px rgba(104,68,39,.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  opacity: 1;
+  transition: opacity .25s ease, transform .35s ease;
+}
+
+.photo-frame img.changing {
+  opacity: 0;
+  transform: scale(.97);
+}
+
+.arrow {
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+  border: 1px solid #e8c9a7;
+  border-radius: 50%;
+  background: rgba(255,255,255,.85);
+  color: #a63d37;
+  font-size: 27px;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 0 5px 15px rgba(100,60,30,.1);
+}
+
+.arrow:hover {
+  background: #a63d37;
+  color: white;
+  transform: scale(1.1);
+}
+
+.arrow:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.counter {
+  text-align: center;
+  margin-top: 25px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #a1846a;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.decoration {
+  text-align: center;
+  margin: 35px 0 15px;
+  color: #bd9257;
+  font-size: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+footer {
+  text-align: center;
+  padding: 15px 10px 35px;
+  font-size: 14px;
+  color: #a1846a;
+  position: relative;
+  z-index: 2;
+}
+
+@media(max-width: 600px) {
+  header {
+    padding-top: 55px;
+  }
+
+  .gallery {
+    gap: 8px;
+  }
+
+  .photo-frame {
+    width: calc(100vw - 110px);
+    height: 55vh;
+    min-height: 220px;
+  }
+
+  .arrow {
+    width: 39px;
+    height: 39px;
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights"></div>
+
+<header>
+  <h1>Merry Christmas</h1>
+  <p>✨ A little moment of Christmas magic ✨</p>
+</header>
+
+<main>
+  <div class="gallery">
+
+    <button class="arrow" id="prev" aria-label="Vorheriges Bild">
+      ‹
+    </button>
+
+    <div class="photo-frame">
+      <img id="photo" src="" alt="Weihnachtsfoto">
+    </div>
+
+    <button class="arrow" id="next" aria-label="Nächstes Bild">
+      ›
+    </button>
+
+  </div>
+
+  <div class="counter" id="counter"></div>
+
+  <div class="decoration">❄ ✦ ❄ ✦ ❄</div>
+</main>
+
+<footer>
+  Made with ♥ and Christmas magic
+</footer>
+
+<script>
+/* =====================================
+   📸 HIER DEINE FOTOS EINTRAGEN
+   ===================================== */
+
+const photos = [
+  "bilder/foto1.jpg",
+  "bilder/foto2.jpg",
+  "bilder/foto3.jpg",
+  "bilder/foto4.jpg",
+  "bilder/foto5.jpg"
+];
+
+/* =====================================
+   GALERIE – NICHT MEHR ALS 5 BILDER
+   ===================================== */
+
+let current = 0;
+
+const photo = document.getElementById("photo");
+const counter = document.getElementById("counter");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+
+const cache = new Map();
+
+function preload(index) {
+  if (index < 0 || index >= photos.length) return;
+  if (cache.has(index)) return;
+
+  const img = new Image();
+
+  img.src = photos[index];
+  cache.set(index, img);
+
+  img.onload = () => {
+    updateNavigation();
+  };
+
+  img.onerror = () => {
+    cache.delete(index);
+    console.warn("Bild konnte nicht geladen werden:", photos[index]);
+  };
+}
+
+function loadNearby() {
+  // Aktuelles Bild + zwei vorherige + zwei nächste
+  for (let offset = -2; offset <= 2; offset++) {
+    preload(current + offset);
+  }
+
+  // Nicht mehr benötigte Bilder aus dem Cache entfernen
+  for (const index of cache.keys()) {
+    if (Math.abs(index - current) > 2) {
+      cache.delete(index);
+    }
+  }
+}
+
+function updateNavigation() {
+  prev.disabled = current === 0;
+  next.disabled = current === photos.length - 1;
+
+  counter.textContent =
+    `${String(current + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+}
+
+function showPhoto(index) {
+  if (index < 0 || index >= photos.length) return;
+
+  current = index;
+  loadNearby();
+  updateNavigation();
+
+  photo.classList.add("changing");
+
+  const img = cache.get(current);
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    displayImage(img.src);
+  } else {
+    photo.onload = () => {
+      photo.classList.remove("changing");
+      photo.onload = null;
+    };
+
+    photo.onerror = () => {
+      photo.alt = "Bild konnte nicht geladen werden.";
+      photo.classList.remove("changing");
+    };
+
+    photo.src = photos[current];
+  }
+}
+
+function displayImage(src) {
+  const temp = new Image();
+
+  temp.onload = () => {
+    if (current < 0 || photos[current] !== src) return;
+
+    photo.src = src;
+    photo.alt = `Weihnachtsfoto ${current + 1}`;
+    photo.classList.remove("changing");
+  };
+
+  temp.src = src;
+}
+
+prev.addEventListener("click", () => {
+  showPhoto(current - 1);
+});
+
+next.addEventListener("click", () => {
+  showPhoto(current + 1);
+});
+
+// Tastatursteuerung
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") showPhoto(current - 1);
+  if (e.key === "ArrowRight") showPhoto(current + 1);
+});
+
+// Schneeflocken erzeugen
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.textContent = Math.random() > .5 ? "❄" : "•";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (7 + Math.random() * 13) + "s";
+  snow.style.animationDelay = (-Math.random() * 20) + "s";
+  snow.style.fontSize = (8 + Math.random() * 13) + "px";
+
+  document.body.appendChild(snow);
+}
+
+// Initialisieren
+if (photos.length > 0) {
+  showPhoto(0);
+} else {
+  photo.alt = "Keine Fotos vorhanden";
+  updateNavigation();
+}
+</script>
+
+</body>
+</html>
