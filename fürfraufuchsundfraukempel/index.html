@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Merry Christmas 🎄</title>
 
 <style>
@@ -14,20 +15,41 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  font-family: 'Georgia', serif;
-  color: #593e35;
+  font-family: Georgia, serif;
+  color: #594338;
+
   background:
-    radial-gradient(ellipse at top, #ffffff 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 0%, #fff 0%, transparent 65%),
     linear-gradient(135deg, #fffaf0, #f8eee3, #fff9f0);
 }
 
-/* Schneeflocken */
+/* Weihnachtslichter */
+
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 13px;
+  z-index: 10;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #d8a34a 0 8px,
+    transparent 8px 24px,
+    #b94b45 24px 32px,
+    transparent 32px 48px
+  );
+
+  box-shadow: 0 3px 15px #e6c58c;
+}
+
+/* Schnee */
+
 .snow {
   position: fixed;
   top: -20px;
   color: white;
-  font-size: 15px;
-  opacity: .8;
   pointer-events: none;
   z-index: 1;
   animation: snowfall linear infinite;
@@ -39,37 +61,21 @@ body {
   }
 }
 
-/* Weihnachtslichter */
-.lights {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 12px;
-  background: repeating-linear-gradient(
-    90deg,
-    #d8a34a 0 8px,
-    transparent 8px 24px,
-    #b94b45 24px 32px,
-    transparent 32px 48px
-  );
-  opacity: .75;
-  box-shadow: 0 3px 15px #e6c58c;
-}
+/* Überschrift */
 
 header {
-  text-align: center;
-  padding: 65px 15px 25px;
   position: relative;
   z-index: 2;
+  text-align: center;
+  padding: 65px 15px 25px;
 }
 
 header h1 {
-  font-size: clamp(42px, 8vw, 78px);
   margin: 0;
-  color: #a63d37;
+  font-size: clamp(42px, 8vw, 78px);
   font-weight: normal;
   letter-spacing: 2px;
+  color: #a63d37;
   text-shadow: 2px 3px 0 #f1d9b8;
 }
 
@@ -81,64 +87,94 @@ header p {
   text-transform: uppercase;
 }
 
+/* Galerie */
+
 .gallery {
   position: relative;
   z-index: 2;
-  width: min(1000px, 95%);
+
+  width: min(1050px, 96%);
   margin: 15px auto 0;
+
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 20px;
 }
 
-.photo-frame {
+/* Medienrahmen */
+
+.media-frame {
   width: min(680px, 75vw);
-  height: min(65vh, 570px);
-  min-height: 250px;
-  background: rgba(255,255,255,.75);
+  height: min(62vh, 550px);
+  min-height: 240px;
+
+  background: rgba(255,255,255,.8);
   border: 8px solid white;
   outline: 1px solid #e8d4b8;
   border-radius: 9px;
+
   box-shadow: 0 15px 45px rgba(104,68,39,.16);
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   overflow: hidden;
   position: relative;
 }
 
-.photo-frame img {
+.media-frame img,
+.media-frame video {
+  display: block;
+
   max-width: 100%;
   max-height: 100%;
+
   width: auto;
   height: auto;
+
   object-fit: contain;
-  display: block;
-  opacity: 1;
-  transition: opacity .25s ease, transform .35s ease;
+  border-radius: 2px;
 }
 
-.photo-frame img.changing {
-  opacity: 0;
-  transform: scale(.97);
+.media-frame video {
+  background: #000;
 }
+
+/* Übergang */
+
+.media-frame.changing {
+  opacity: .3;
+  transform: scale(.98);
+}
+
+.media-frame {
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+/* Pfeile */
 
 .arrow {
   width: 53px;
   height: 53px;
   flex-shrink: 0;
+
   border: 1px solid #e8c9a7;
   border-radius: 50%;
-  background: rgba(255,255,255,.85);
+
+  background: rgba(255,255,255,.9);
   color: #a63d37;
+
   font-size: 27px;
   cursor: pointer;
+
   transition: .2s;
+
   box-shadow: 0 5px 15px rgba(100,60,30,.1);
 }
 
-.arrow:hover {
+.arrow:hover:not(:disabled) {
   background: #a63d37;
   color: white;
   transform: scale(1.1);
@@ -149,34 +185,71 @@ header p {
   cursor: default;
 }
 
-.counter {
-  text-align: center;
-  margin-top: 25px;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  color: #a1846a;
-  letter-spacing: 2px;
+/* Bildunterschrift */
+
+.caption {
   position: relative;
   z-index: 2;
+
+  text-align: center;
+  max-width: 700px;
+  width: 90%;
+
+  margin: 25px auto 0;
+  padding: 0 15px;
+}
+
+.caption h2 {
+  margin: 0 0 9px;
+  font-size: 23px;
+  font-weight: normal;
+  color: #a63d37;
+}
+
+.caption p {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #96765d;
+}
+
+.counter {
+  position: relative;
+  z-index: 2;
+
+  text-align: center;
+  margin-top: 20px;
+
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #a1846a;
+  letter-spacing: 2px;
 }
 
 .decoration {
-  text-align: center;
-  margin: 35px 0 15px;
-  color: #bd9257;
-  font-size: 24px;
   position: relative;
   z-index: 2;
+
+  text-align: center;
+  margin: 35px 0 15px;
+
+  color: #bd9257;
+  font-size: 24px;
 }
 
 footer {
-  text-align: center;
-  padding: 15px 10px 35px;
-  font-size: 14px;
-  color: #a1846a;
   position: relative;
   z-index: 2;
+
+  text-align: center;
+  padding: 15px 10px 35px;
+
+  font-size: 14px;
+  color: #a1846a;
 }
+
+/* Mobil */
 
 @media(max-width: 600px) {
   header {
@@ -187,9 +260,9 @@ footer {
     gap: 8px;
   }
 
-  .photo-frame {
+  .media-frame {
     width: calc(100vw - 110px);
-    height: 55vh;
+    height: 52vh;
     min-height: 220px;
   }
 
@@ -197,6 +270,14 @@ footer {
     width: 39px;
     height: 39px;
     font-size: 20px;
+  }
+
+  .caption h2 {
+    font-size: 20px;
+  }
+
+  .caption p {
+    font-size: 13px;
   }
 }
 </style>
@@ -212,25 +293,33 @@ footer {
 </header>
 
 <main>
+
   <div class="gallery">
 
-    <button class="arrow" id="prev" aria-label="Vorheriges Bild">
+    <button class="arrow" id="prev" aria-label="Vorheriges Medium">
       ‹
     </button>
 
-    <div class="photo-frame">
-      <img id="photo" src="" alt="Weihnachtsfoto">
+    <div class="media-frame" id="mediaFrame">
+      <img id="image" alt="" hidden>
+      <video id="video" controls playsinline preload="none" hidden></video>
     </div>
 
-    <button class="arrow" id="next" aria-label="Nächstes Bild">
+    <button class="arrow" id="next" aria-label="Nächstes Medium">
       ›
     </button>
 
   </div>
 
+  <div class="caption">
+    <h2 id="captionTitle"></h2>
+    <p id="captionText"></p>
+  </div>
+
   <div class="counter" id="counter"></div>
 
   <div class="decoration">❄ ✦ ❄ ✦ ❄</div>
+
 </main>
 
 <footer>
@@ -238,149 +327,360 @@ footer {
 </footer>
 
 <script>
-/* =====================================
-   📸 HIER DEINE FOTOS EINTRAGEN
-   ===================================== */
 
-const photos = [
-  "bilder/foto1.jpg",
-  "bilder/foto2.jpg",
-  "bilder/foto3.jpg",
-  "bilder/foto4.jpg",
-  "bilder/foto5.jpg"
+/* ==================================================
+   🎄 DEINE MEDIEN – HIER ALLES BEARBEITEN!
+   ==================================================
+
+   type: "image" für Bilder
+   type: "video" für Videos
+
+   src: Dateipfad oder Bild-/Video-URL
+   title: Überschrift unter dem Medium
+   caption: Bildunterschrift / Beschreibung
+
+   Du kannst beliebig viele Einträge hinzufügen!
+
+   ================================================== */
+
+const media = [
+
+  {
+    type: "image",
+    src: "bilder/foto1.jpg",
+    title: "Ein verschneites Weihnachtsdorf",
+    caption: "Ein wunderschönes Weihnachtsdorf, eingehüllt in eine weiße Schneedecke."
+  },
+
+  {
+    type: "image",
+    src: "bilder/foto2.jpg",
+    title: "Der Weihnachtsbaum",
+    caption: "Ein festlich geschmückter Weihnachtsbaum voller goldener Lichter."
+  },
+
+  {
+    type: "video",
+    src: "videos/weihnachten1.mp4",
+    title: "Weihnachtliche Momente",
+    caption: "Ein kleiner bewegter Weihnachtsmoment."
+  },
+
+  {
+    type: "image",
+    src: "bilder/foto3.jpg",
+    title: "Magischer Winterwald",
+    caption: "Ein geheimnisvoller Wald mit verschneiten Tannen."
+  },
+
+  {
+    type: "image",
+    src: "bilder/foto4.jpg",
+    title: "Gemütlichkeit am Kamin",
+    caption: "Ein warmer Kamin sorgt für die perfekte Weihnachtsstimmung."
+  },
+
+  {
+    type: "video",
+    src: "videos/weihnachten2.mp4",
+    title: "Weihnachtsvideo",
+    caption: "Noch mehr Weihnachtszauber in Bewegung."
+  },
+
+  {
+    type: "image",
+    src: "bilder/foto5.jpg",
+    title: "Weihnachtsmarkt",
+    caption: "Ein festlicher Weihnachtsmarkt voller Lichter."
+  },
+
+  {
+    type: "image",
+    src: "bilder/foto6.jpg",
+    title: "Weihnachtsgeschenke",
+    caption: "Liebevoll verpackte Geschenke unter dem Weihnachtsbaum."
+  }
+
 ];
 
-/* =====================================
-   GALERIE – NICHT MEHR ALS 5 BILDER
-   ===================================== */
+
+/* ==================================================
+   GALERIE – AB HIER NICHTS MEHR BEARBEITEN
+   ================================================== */
 
 let current = 0;
 
-const photo = document.getElementById("photo");
+const image = document.getElementById("image");
+const video = document.getElementById("video");
+const frame = document.getElementById("mediaFrame");
+
+const titleElement = document.getElementById("captionTitle");
+const captionElement = document.getElementById("captionText");
 const counter = document.getElementById("counter");
+
 const prev = document.getElementById("prev");
 const next = document.getElementById("next");
 
 const cache = new Map();
 
-function preload(index) {
-  if (index < 0 || index >= photos.length) return;
-  if (cache.has(index)) return;
+let renderToken = 0;
 
-  const img = new Image();
 
-  img.src = photos[index];
-  cache.set(index, img);
+/* Navigation */
 
-  img.onload = () => {
-    updateNavigation();
-  };
+function updateNavigation() {
 
-  img.onerror = () => {
-    cache.delete(index);
-    console.warn("Bild konnte nicht geladen werden:", photos[index]);
-  };
+  prev.disabled = current <= 0;
+  next.disabled = current >= media.length - 1;
+
+  counter.textContent =
+    `${String(current + 1).padStart(2, "0")} / ${String(media.length).padStart(2, "0")}`;
+
 }
 
+
+/* Medien vorladen */
+
+function preload(index) {
+
+  if (index < 0 || index >= media.length) return;
+  if (cache.has(index)) return;
+
+  const item = media[index];
+
+  if (!item || !item.src) return;
+
+  if (item.type === "image") {
+
+    const img = new Image();
+
+    cache.set(index, img);
+
+    img.onload = () => {};
+    img.onerror = () => {
+      cache.delete(index);
+      console.warn("Bild konnte nicht geladen werden:", item.src);
+    };
+
+    img.src = item.src;
+
+  } else if (item.type === "video") {
+
+    // Metadaten laden, aber nicht das gesamte Video.
+    const vid = document.createElement("video");
+
+    vid.preload = "metadata";
+    vid.src = item.src;
+
+    cache.set(index, vid);
+
+    vid.onerror = () => {
+      cache.delete(index);
+      console.warn("Video konnte nicht geladen werden:", item.src);
+    };
+
+  }
+
+}
+
+
+/* Nur fünf Medien im Cache */
+
 function loadNearby() {
-  // Aktuelles Bild + zwei vorherige + zwei nächste
+
   for (let offset = -2; offset <= 2; offset++) {
     preload(current + offset);
   }
 
-  // Nicht mehr benötigte Bilder aus dem Cache entfernen
-  for (const index of cache.keys()) {
+  for (const [index, element] of cache) {
+
     if (Math.abs(index - current) > 2) {
+
+      if (element instanceof HTMLVideoElement) {
+        element.removeAttribute("src");
+        element.load();
+      }
+
       cache.delete(index);
+
     }
+
   }
+
 }
 
-function updateNavigation() {
-  prev.disabled = current === 0;
-  next.disabled = current === photos.length - 1;
 
-  counter.textContent =
-    `${String(current + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
-}
+/* Aktuelles Medium anzeigen */
 
-function showPhoto(index) {
-  if (index < 0 || index >= photos.length) return;
+function showMedia(index) {
+
+  if (index < 0 || index >= media.length) return;
 
   current = index;
-  loadNearby();
+
+  const token = ++renderToken;
+  const item = media[current];
+
   updateNavigation();
+  loadNearby();
 
-  photo.classList.add("changing");
+  frame.classList.add("changing");
 
-  const img = cache.get(current);
+  // Video stoppen und ausblenden
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  video.hidden = true;
 
-  if (img && img.complete && img.naturalWidth > 0) {
-    displayImage(img.src);
+  // Bild ausblenden
+  image.hidden = true;
+
+  // Beschriftung
+  titleElement.textContent = item.title || "";
+  captionElement.textContent = item.caption || "";
+
+  if (item.type === "image") {
+
+    const cached = cache.get(current);
+
+    const display = () => {
+
+      if (token !== renderToken) return;
+
+      image.src = item.src;
+      image.alt = item.title || "Weihnachtsfoto";
+      image.hidden = false;
+
+      frame.classList.remove("changing");
+
+    };
+
+    if (cached && cached.complete && cached.naturalWidth > 0) {
+
+      display();
+
+    } else {
+
+      const temp = new Image();
+
+      temp.onload = display;
+
+      temp.onerror = () => {
+        if (token === renderToken) {
+          frame.classList.remove("changing");
+          image.alt = "Bild konnte nicht geladen werden.";
+        }
+      };
+
+      temp.src = item.src;
+
+    }
+
+  } else if (item.type === "video") {
+
+    video.src = item.src;
+    video.hidden = false;
+
+    video.onloadedmetadata = () => {
+
+      if (token !== renderToken) return;
+
+      frame.classList.remove("changing");
+
+    };
+
+    video.onerror = () => {
+
+      if (token !== renderToken) return;
+
+      frame.classList.remove("changing");
+
+      captionElement.textContent =
+        (item.caption || "") + " (Video konnte nicht geladen werden.)";
+
+    };
+
+    // Falls Metadaten noch nicht verfügbar sind
+    video.load();
+
   } else {
-    photo.onload = () => {
-      photo.classList.remove("changing");
-      photo.onload = null;
-    };
 
-    photo.onerror = () => {
-      photo.alt = "Bild konnte nicht geladen werden.";
-      photo.classList.remove("changing");
-    };
+    frame.classList.remove("changing");
 
-    photo.src = photos[current];
+    captionElement.textContent =
+      "Unbekannter Medientyp.";
+
   }
+
 }
 
-function displayImage(src) {
-  const temp = new Image();
 
-  temp.onload = () => {
-    if (current < 0 || photos[current] !== src) return;
-
-    photo.src = src;
-    photo.alt = `Weihnachtsfoto ${current + 1}`;
-    photo.classList.remove("changing");
-  };
-
-  temp.src = src;
-}
+/* Buttons */
 
 prev.addEventListener("click", () => {
-  showPhoto(current - 1);
+  showMedia(current - 1);
 });
 
 next.addEventListener("click", () => {
-  showPhoto(current + 1);
+  showMedia(current + 1);
 });
 
-// Tastatursteuerung
-document.addEventListener("keydown", e => {
-  if (e.key === "ArrowLeft") showPhoto(current - 1);
-  if (e.key === "ArrowRight") showPhoto(current + 1);
+
+/* Tastatursteuerung */
+
+document.addEventListener("keydown", event => {
+
+  if (
+    event.target instanceof HTMLInputElement ||
+    event.target instanceof HTMLTextAreaElement
+  ) return;
+
+  if (event.key === "ArrowLeft") {
+    showMedia(current - 1);
+  }
+
+  if (event.key === "ArrowRight") {
+    showMedia(current + 1);
+  }
+
 });
 
-// Schneeflocken erzeugen
+
+/* Schneeanimation */
+
 for (let i = 0; i < 35; i++) {
+
   const snow = document.createElement("div");
 
   snow.className = "snow";
-  snow.textContent = Math.random() > .5 ? "❄" : "•";
+  snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+
   snow.style.left = Math.random() * 100 + "vw";
   snow.style.animationDuration = (7 + Math.random() * 13) + "s";
   snow.style.animationDelay = (-Math.random() * 20) + "s";
   snow.style.fontSize = (8 + Math.random() * 13) + "px";
 
   document.body.appendChild(snow);
+
 }
 
-// Initialisieren
-if (photos.length > 0) {
-  showPhoto(0);
+
+/* Start */
+
+if (media.length > 0) {
+
+  showMedia(0);
+
 } else {
-  photo.alt = "Keine Fotos vorhanden";
-  updateNavigation();
+
+  titleElement.textContent = "Keine Medien vorhanden";
+  counter.textContent = "0 / 0";
+
+  prev.disabled = true;
+  next.disabled = true;
+
 }
+
 </script>
 
 </body>
