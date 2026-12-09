@@ -4,275 +4,304 @@
 
 # HTMLBuilder – Support-Dokumentation
 
-**Vermuteter Zweck:** Erstellen, Bearbeiten und Anzeigen von HTML-Code in einem browserbasierten Editor.  
+**Website:** HTMLBuilder  
+**Vermuteter Zweck:** Eine browserbasierte Anwendung, mit der HTML-Code eingegeben, bearbeitet, in der Ausgabe angezeigt und in einer Vorschau dargestellt werden kann. Zusätzlich ist ein KI-gestützter Kundenservice eingebunden.  
 **Quellcode-Pfad:** `HTMLBuilder/index.html`  
-**Datum der Erstellung:** 14.03.2025
+**Datum der Erstellung:** 14. März 2025
 
-> **Hinweis zur Quellcodeanalyse:** Der bereitgestellte Auszug ist gekürzt. Funktionen, die nach dem sichtbaren Ausschnitt liegen – insbesondere die JavaScript-Logik des Editors und die vollständige Bedienung des Support-Chats – werden hier nur beschrieben, wenn sie im vorliegenden Quellcode eindeutig erkennbar sind.
-
----
+> **Hinweis zur Quellcodeanalyse:** Der bereitgestellte Auszug ist unvollständig und enthält außerdem ein auffälliges RTF-Fragment direkt im HTML-Dokument. Aus diesem Grund sind nicht alle Bereiche der Anwendung, die genauen Schaltflächenbezeichnungen und die vollständigen JavaScript-Abläufe sicher feststellbar. Aussagen dazu sind in dieser Dokumentation entsprechend gekennzeichnet.
 
 ## 1. Überblick
 
-HTMLBuilder ist eine einzelne HTML-Seite mit einem responsiven Layout. Der Quellcode enthält einen Kopfbereich, einen Hauptbereich mit Karten und Eingabefeldern, einen Ausgabe- beziehungsweise Vorschaubereich sowie einen fest positionierten KI-gestützten Kundenservice.
+HTMLBuilder ist eine statische Webanwendung. Der Quellcode zeigt eine moderne Oberfläche mit:
 
-Die Website ist vollständig clientseitig aufgebaut:
+- einer Kopfzeile mit Branding,
+- einem hellen oder dunklen Farbschema,
+- einem einleitenden Bereich („Hero“),
+- einem zweispaltigen Arbeitsbereich,
+- einem Eingabefeld für Code,
+- einem Ausgabebereich,
+- einer HTML-Vorschau,
+- einem Fußbereich,
+- sowie einem KI-gestützten Kundenservice-Chat.
 
-- Darstellung und Layout erfolgen mit HTML und CSS.
-- Die Oberfläche passt sich unterschiedlichen Bildschirmgrößen an.
-- Es gibt eine helle und eine dunkle Farbvariante.
-- Der Kundenservice wird über JavaScript geöffnet, geschlossen und mit Nachrichten bedient.
-- Die Kommunikation mit dem Support-Backend erfolgt über eine externe Worker-Adresse.
+Die Anwendung ist responsiv gestaltet. Auf breiten Bildschirmen werden die beiden Arbeitsbereiche nebeneinander angezeigt. Auf Geräten mit einer Fensterbreite von maximal 1000 Pixeln werden sie untereinander angeordnet.
 
-Ob HTMLBuilder eine Anmeldung, Benutzerkonten, eine Speicherung von Projekten oder einen Download von Dateien anbietet, ist im vorliegenden Auszug **nicht eindeutig erkennbar**.
-
----
-
-## 2. Voraussetzungen
-
-### 2.1 Technische Voraussetzungen
-
-Für die sichtbare Website werden keine besonderen Installationen genannt. Erforderlich ist lediglich ein aktueller Browser mit Unterstützung für:
-
-- HTML5
-- CSS Grid
-- `data-theme` für den Dunkelmodus
-- JavaScript
-- `iframe`-Vorschau
-
-Die Seite lädt die Schriftart „Inter“ über Google Fonts. Falls diese Ressource nicht geladen werden kann, sollte die Website weiterhin bedienbar bleiben; möglicherweise wird lediglich eine Ersatzschrift verwendet.
-
-### 2.2 Voraussetzungen für den Kundenservice
-
-Für den Support-Chat ist eine Internetverbindung erforderlich, da der Chat eine externe KI-Schnittstelle kontaktiert. Der genaue Server, die verwendeten Daten und die Aufbewahrung von Nachrichten sind im gekürzten Quellcode **nicht eindeutig erkennbar**.
-
-### 2.3 Zugangs- und Berechtigungshinweise
-
-Im sichtbaren Quellcode gibt es:
-
-- keine Anmeldemaske,
-- keine Kontoerstellung,
-- keine Rollen- oder Rechteverwaltung,
-- keine sichtbare Passwortabfrage.
-
-Die vollständige Funktionsweise des Support-Backends und mögliche Zugriffsbeschränkungen sind **im Quellcode nicht eindeutig erkennbar**.
+Im Quellcode sind keine Anmeldefunktion, keine Benutzerkonten und keine kostenpflichtigen Bereiche erkennbar.
 
 ---
 
-## 3. Sichtbare Bereiche der Website
+# 2. Voraussetzungen
 
-### 3.1 Kopfbereich
+## 2.1 Technische Voraussetzungen
 
-Im Kopfbereich befindet sich links eine Marke:
+Für die Nutzung werden ein moderner Webbrowser und eine Internetverbindung benötigt.
 
-- ein Bild beziehungsweise Logo mit einer festen Größe,
-- daneben der sichtbare Name „HTML Builder“.
+Empfohlen sind Browser mit Unterstützung für:
 
-Rechts befindet sich mindestens eine Schaltfläche. Der Code zeigt, dass dort unter anderem eine Schaltfläche für den Dunkelmodus vorgesehen ist. Der genaue sichtbare Text bzw. das Symbol dieser Schaltfläche ist im gekürzten Ausschnitt nicht vollständig erkennbar.
+- CSS Grid,
+- `iframe`,
+- JavaScript,
+- CSS-Variablen,
+- `data-theme`,
+- moderne Browser-Funktionen wie `URL`,
+- mobile Viewport-Einheiten wie `dvh`.
 
-**Bestätigt:** Ein Dunkelmodus ist über die CSS-Eigenschaft `[data-theme="dark"]` vorgesehen.  
-**Im Quellcode nicht eindeutig erkennbar:** Die vollständige Beschriftung der Schaltfläche und ob der Dunkelmodus dauerhaft gespeichert wird.
+Die verwendete Schriftart „Inter“ wird über Google Fonts geladen. Für die Hauptfunktionen ist dies normalerweise nicht zwingend erforderlich. Ohne Internetverbindung kann diese externe Schriftart jedoch nicht geladen werden.
 
-### 3.2 Hero-Bereich
+## 2.2 Voraussetzungen für den Kundenservice
 
-Unterhalb des Kopfbereichs ist ein zentrierter Einleitungsbereich vorgesehen. Er enthält:
+Der Kundenservice-Chat kommuniziert mit einem externen KI-Dienst. Für eine Antwort wird daher eine erreichbare Internetverbindung benötigt.
+
+Ob der Dienst ohne Anmeldung, nur in bestimmten Regionen oder unter bestimmten Voraussetzungen verfügbar ist, ist im Quellcode nicht eindeutig erkennbar.
+
+## 2.3 Lokale Nutzung
+
+Die Datei `HTMLBuilder/index.html` enthält die Oberfläche und den gesamten Chat-Client in einer HTML-Datei. Ob weitere Dateien, Serverkonfigurationen oder Build-Schritte erforderlich sind, ist im bereitgestellten Auszug nicht eindeutig erkennbar.
+
+Die Website kann grundsätzlich als HTML-Datei geöffnet werden. Für eine realistische Produktions- und Fehleranalyse ist es jedoch sinnvoller, sie über einen lokalen Webserver bereitzustellen.
+
+---
+
+# 3. Sichtbare Bereiche der Website
+
+## 3.1 Kopfzeile
+
+Die Kopfzeile ist im Stylesheet als `.navbar` definiert. Sie enthält:
+
+- links ein Branding mit einem Bild und einem Text,
+- rechts mindestens eine Schaltfläche.
+
+Der Quellcode sieht für die Navigation eine Schaltfläche mit der Klasse `.theme-btn` vor. Das tatsächliche src-Verzeichnis bzw. der tatsächliche sichtbare Text dieser Schaltfläche ist im gekürzten Auszug nicht enthalten.
+
+**Bestätigt:** Eine Kopfzeile mit Branding und Schaltflächenbereich ist vorgesehen.  
+**Im Quellcode nicht eindeutig erkennbar:** Der genaue Name des Branding-Textes und die Beschriftung der Dunkelmodus-Schaltfläche.
+
+## 3.2 Einleitender Bereich
+
+Der Bereich `.hero` ist für eine zentrale Überschrift und einen erklärenden Text vorgesehen. Vorgesehen sind:
 
 - eine große Hauptüberschrift,
-- einen erklärenden Untertext.
+- ein darunterliegender beschreibender Text.
 
-Die konkreten Texte sind im bereitgestellten Ausschnitt nicht sichtbar.
+Die konkreten Inhalte sind im gekürzten Quellcode-Auszug nicht sichtbar.
 
-### 3.3 Hauptbereich
+## 3.3 Arbeitsbereich
 
-Der Hauptbereich besteht aus einem Raster mit Karten. Bei einer Bildschirmbreite von mehr als 1000 Pixeln werden zunächst zwei Spalten verwendet. Auf kleineren Bildschirmen werden die Karten untereinander angeordnet.
+Der Arbeitsbereich verwendet das CSS-Raster `.grid`. Er besteht aus zwei gleich breiten Karten:
 
-#### Eingabebereich
+1. einer Eingabekarte,
+2. einer Ausgabe- und Vorsichtskarte.
 
-Im Quellcode ist ein mehrzeiliges Eingabefeld sichtbar. Es verfügt über:
+Auf Displays mit mehr als 1000 Pixeln Breite stehen die Karten nebeneinander. Darunter werden sie gestapelt.
 
-- eine Mindesthöhe von 250 Pixeln,
-- vertikale Größenänderung,
-- eine monospaceartige Schrift,
-- Texteingabe mit Zeilenumbrüchen.
+### Eingabekarte
 
-Der sichtbare Platzhalter oder die Überschrift dieses Bereichs ist im gekürzten Auszug nicht vollständig erkennbar.
+Für die Eingabe ist ein mehrzeiliges Textfeld vorgesehen:
 
-#### Ausgabe- und Vorschaubereich
+- Es besitzt eine Mindesthöhe von 250 Pixeln.
+- Die Höhe kann per Maus oder Touch-Geste verändert werden.
+- Es wird in einer Monospace-Schrift dargestellt.
+- Der Hintergrund folgt dem gewählten Farbschema.
 
-Der Quellcode enthält außerdem:
+Die konkrete Beschriftung des Eingabefeldes und die Funktionen der Schaltflächen unterhalb des Feldes sind im Auszug nicht enthalten.
 
-- einen Ausgabebereich mit der Kennung `output`,
-- ein Element mit der Mindesthöhe von 250 Pixeln,
-- einen eingebetteten Rahmen (`iframe`) mit einer Höhe von 500 Pixeln.
+### Ausgabekarte
 
-Der eingebettete Rahmen ist sehr wahrscheinlich für die HTML-Vorschau vorgesehen. Die genaue Zuordnung der Schaltflächen zu Generierung, Ausgabe und Vorschau lässt sich aus dem gekürzten Ausschnitt jedoch nicht vollständig bestimmen.
+Für die Ausgabe sind zwei Darstellungsformen vorgesehen:
 
-### 3.4 Aktionsschaltflächen
+- ein Textbereich mit der ID `output`,
+- eine eingebettete Vorschau mit der Klasse `.preview`.
 
-Im Eingabebereich ist eine flexibel umbrechende Gruppe von Schaltflächen vorgesehen. Die zugehörigen sichtbaren Beschriftungen sind im Auszug nicht enthalten.
+Der Textbereich besitzt ebenfalls eine Mindesthöhe von 250 Pixeln. Die Vorschau ist 500 Pixel hoch und wird in einem rahmenlosen `iframe` dargestellt.
 
-Daher werden in dieser Dokumentation keine nicht bestätigten Schaltflächenbezeichnungen erfunden. Die tatsächlich sichtbaren Namen sollten anhand der vollständigen Datei geprüft werden.
+**Bestätigt:** Es ist sowohl eine textbasierte Ausgabe als auch eine grafische HTML-Vorschau vorgesehen.  
+**Im Quellcode nicht eindeutig erkennbar:** Welche Aktion den HTML-Code tatsächlich erzeugt, kopiert, formatiert oder in die Vorschau lädt.
 
-### 3.5 Fußbereich
+## 3.4 Aktionsbereich
 
-Am Ende der Seite befindet sich ein zentrierter Fußbereich mit einem Text in der Farbe der sekundären Texte. Der konkrete Inhalt ist im Auszug nicht sichtbar.
+Unterhalb des Eingabefelds ist ein Bereich `.actions` vorgesehen. Er kann mehrere Schaltflächen mit der Klasse `.action-btn` aufnehmen. Die Schaltflächen werden bei ausreichender Breite nebeneinander und andernfalls umgebrochen dargestellt.
+
+Die sichtbaren Beschriftungen der Aktionsschaltflächen sind im gekürzten Quellcode nicht enthalten. Daher können hier keine konkreten Namen wie „Generieren“, „Kopieren“ oder „Formatieren“ behauptet werden.
+
+## 3.5 Vorschau
+
+Die Klasse `.preview` zeigt einen eingebetteten Browserbereich mit weißem Hintergrund. Damit soll offenbar das eingegebene HTML als gerenderte Webseite sichtbar werden.
+
+Ob die Vorschau automatisch aktualisiert wird oder erst nach einer bestimmten Aktion, ist im Quellcode nicht eindeutig erkennbar.
+
+## 3.6 Fußbereich
+
+Ein `footer` ist vorgesehen. Er wird zentriert dargestellt und enthält einen Hinweistext in der Farbe für sekundäre Informationen.
+
+Der genaue sichtbare Text ist im bereitgestellten Auszug nicht enthalten.
 
 ---
 
-## 4. Dark Mode
+# 4. Farbschema und Darstellung
 
-### 4.1 Zweck
+## 4.1 Helles Farbschema
 
-Die Website unterstützt eine helle Standarddarstellung und eine dunkle Darstellung. Für den Dunkelmodus werden unter anderem folgende Farben definiert:
+Im Ausgangszustand verwendet HTMLBuilder ein helles Design:
 
-- dunkler Hintergrund,
-- dunkle Kartenflächen,
-- weiße Haupttexte,
-- hellere sekundäre Texte,
-- hellere Rahmenlinien,
-- stärkere Schatten.
+- heller Seitenhintergrund,
+- weiße oder leicht transparente Karten,
+- dunkle Haupttexte,
+- graue Sekundärtexte,
+- orange Akzentfarbe,
+- weich abgesetzte Schatten.
 
-### 4.2 Bedienung
+## 4.2 Dunkles Farbschema
+
+Der Quellcode enthält eine Definition für `[data-theme="dark"]`. Bei aktivem dunklem Schema werden:
+
+- der Hintergrund dunkelblau,
+- die Karten dunkel,
+- der Haupttext weiß,
+- der Sekundärtext hellgrau,
+- Rahmen und Schatten entsprechend angepasst.
+
+Ein Wechsel wird nur dann ausgelöst, wenn die zugehörige JavaScript-Funktion den Attributwert `data-theme` am Dokument setzt. Die Implementierung dieser Funktion ist im gekürzten Auszug nicht enthalten.
+
+### Schritt-für-Schritt-Anleitung
 
 1. Öffnen Sie die Website.
-2. Betätigen Sie oben rechts die für den Dunkelmodus vorgesehene Schaltfläche.
-3. Die Seite wechselt in die dunkle Farbvariante.
+2. Suchen Sie in der rechten Seite der Kopfzeile die themenbezogene Schaltfläche.
+3. Betätigen Sie die Schaltfläche.
+4. Prüfen Sie, ob Hintergrund, Text, Karten und Eingabefeld auf das dunkle Farbschema wechseln.
 
-**Bestätigt:** Die Farbvariante wird technisch über das Attribut `data-theme` gesteuert.  
-**Im Quellcode nicht eindeutig erkennbar:** Ob die Auswahl in `localStorage`, Cookies oder auf dem Server gespeichert wird.
-
----
-
-## 5. HTML-Eingabe und Vorschau
-
-> Die folgende Bedienung beschreibt die im Quellcode sichtbaren Bereiche. Der genaue Zusammenhang zwischen Eingabe, Generierung, Ausgabe und Vorschau sowie die Namen der Aktionsschaltflächen sind im gekürzten Quellcode **nicht eindeutig erkennbar**.
-
-### 5.1 Code eingeben
-
-1. Öffnen Sie den sichtbaren Editorbereich.
-2. Klicken Sie in das mehrzeilige Eingabefeld.
-3. Geben Sie Ihren HTML- oder sonstigen Textcode ein.
-4. Passen Sie die Höhe des Feldes bei Bedarf über den unteren Rand an.
-
-Der Editor besitzt keine sichtbare Syntaxhervorhebung. Die Darstellung verwendet ausschließlich eine Monospace-Schrift.
-
-### 5.2 Aktion ausführen
-
-1. Wählen Sie im Bereich unterhalb des Eingabefelds die zutreffende Aktionsschaltfläche.
-2. Der erzeugte oder ausgegebene Integre wird im Ausgabebereich angezeigt.
-3. Die HTML-Darstellung kann im eingebetteten Vorschaufenster überprüft werden.
-
-Die genaue Bezeichnung und Funktion jeder sichtbaren Aktion ist im gekürzten Auszug nicht enthalten. Der vollständige JavaScript-Teil sollte herangezogen werden, um diese Schritte mit den tatsächlichen Schaltflächenbezeichnungen zu vervollständigen.
-
-### 5.3 Ausgabe prüfen
-
-Der Ausgabebereich ist unterhalb der Aktionen vorgesehen. Er besitzt eine Mindesthöhe, sodass sowohl kurze als auch längere Ausgaben angezeigt werden können.
-
-### 5.4 Vorschau prüfen
-
-Die Vorschau befindet sich in einem eingebetteten Rahmen mit weißem Hintergrund und einer Höhe von 500 Pixeln. Sie dient daher wahrscheinlich dazu, HTML wie im Browser darzustellen.
-
-**Bestätigt:** Ein `iframe` mit der Klasse `preview` ist vorhanden.  
-**Im Quellcode nicht eindeutig erkennbar:**
-
-- ob der Quellcode automatisch bei jeder Eingabe aktualisiert wird,
-- ob die Vorschau erst nach einem Klick erscheint,
-- ob Skripte in der Vorschau ausgeführt werden,
-- ob externe Ressourcen in der Vorschau blockiert werden,
-- ob Syntaxfehler angezeigt werden.
+**Hinweis:** Der genaue sichtbare Name und das Umschaltverhalten der Schaltfläche sind im Quellcode nicht eindeutig erkennbar.
 
 ---
 
-## 6. lamacHub-Kundenservice
+# 5. Vermuteter Arbeitsablauf für HTML-Code
 
-### 6.1 Zweck
+Der HTML-Aufbau legt einen folgenden Arbeitsablauf nahe:
 
-In der rechten unteren Ecke befindet sich ein fester runter Kundenservice-Knopf. Beim Öffnen erscheint ein Chatfenster mit der Bezeichnung:
+1. HTML- oder CSS-Code in das Eingabefeld schreiben.
+2. Eine der Aktionsschaltflächen unterhalb des Eingabefelds betätigen.
+3. Das Ergebnis im Ausgabebereich prüfen.
+4. Die gerenderte Darstellung in der Vorschau kontrollieren.
+5. Bei Bedarf den Quellcode anpassen und die Aktion erneut ausführen.
+
+Dieser Ablauf ist eine **begründete Vermutung** aus dem Aufbau der Oberfläche. Der konkrete JavaScript-Code, der Eingabe, Ausgabe und Vorschau miteinander verbindet, wurde im bereitgestellten Auszug nicht vollständig gezeigt.
+
+---
+
+# 6. Eingaben und Ausgaben
+
+## 6.1 Eingabe
+
+Das zentrale Eingabefeld ist ein frei skalierbares Textfeld. Es ist nicht als Formular mit sichtbarem Absenden gekennzeichnet; die eigentliche Verarbeitung dürfte daher über eine oder mehrere Schaltflächen im Bereich `.actions` ausgelöst werden.
+
+Mögliche Eingaben:
+
+- HTML,
+- CSS,
+- JavaScript,
+- Text,
+- Kombinationen aus diesen Inhalten.
+
+Die genauen akzeptierten Formate und möglichen Validierungen sind im Quellcode nicht eindeutig erkennbar.
+
+## 6.2 Textausgabe
+
+Der Bereich mit der ID `output` ist ein Textfeld und kann grundsätzlich:
+
+- HTML-Code,
+- generierten Code,
+- Fehlermeldungen,
+- oder andere Rückgabewerte
+
+anzeigen.
+
+Welche Inhalte tatsächlich erzeugt werden, ist im gekürzten Auszug nicht erkennbar.
+
+## 6.3 Vorschau
+
+Die Vorschau ist als `iframe` umgesetzt. Sie soll das Ergebnis optisch darstellen.
+
+### Mögliche Einschränkungen
+
+Je nach Inhalt und Browser-Sicherheitsregeln kann die Vorschau folgende Elemente nicht darstellen:
+
+- externe Ressourcen,
+- Skripte mit restriktiven Browserregeln,
+- Inhalte, die in einem `iframe` blockiert werden,
+- nicht erreichbare externe Ressourcen.
+
+Diese Einschränkungen sind allgemeine Eigenschaften eingebetteter Browseransichten. Ob HTMLBuilder zusätzliche Sicherheitsregeln anwendet, ist im Quellcode nicht eindeutig erkennbar.
+
+---
+
+# 7. KI-gestützter Kundenservice
+
+## 7.1 Bestätigte Funktionen
+
+HTMLBuilder enthält einen fest positionierten Kundenservice-Chat mit der Bezeichnung:
 
 - **„lamacHub Kundenservice“**
 - **„KI-gestützter Support“**
 
-Das Chatfenster bietet einen KI-gestützten Support an. Es handelt sich nicht um eine live zugewandte Person; die Antworten werden technisch von einem externen KI-Dienst bezogen.
+Der Chat besitzt:
 
-### 6.2 Chat öffnen
+- eine öffnende Schaltfläche mit einem Support-Symbol,
+- ein Schließen-Symbol im Fensterkopf,
+- ein Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**,
+- eine Sendeschaltfläche mit Pfeilsymbol,
+- ein Nachrichtenverlauf,
+- eine anfängliche Begrüßung: **„Hallo! Wie kann ich dir weiterhelfen?“**,
+- eine animierte Statusanzeige während eine Antwort geladen wird.
 
-1. Klicken Sie unten rechts auf den runden Kundensupport-Knopf mit dem Supportsymbol.
-2. Das Chatfenster öffnet sich über der Website.
-3. Im Chat wird die Begrüßung **„Hallo! Wie kann ich dir weiterhelfen?“** angezeigt.
+Das Eingabefeld erlaubt maximal 1800 Zeichen. Eine Eingabe ist erforderlich. Die automatische Vervollständigung ist deaktiviert.
 
-Alternativ kann der Chat über die Tastatur beziehungsweise Screenreader-Bedienung angesprochen werden, sofern die Umgebung dies unterstützt.
+## 7.2 Chat öffnen
 
-### 6.3 Nachricht senden
+1. Öffnen Sie die Website.
+2. Locate in der rechten unteren Ecke die runde grüne Support-Schaltfläche.
+3. Betätigen Sie die Schaltfläche.
+4. Der Chat wird mit einer kurzen Einblendung geöffnet.
+5. Die Begrüßung erscheint im Nachrichtenbereich.
 
-1. Klicken Sie in das Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**.
-2. Geben Sie Ihre Frage oder Ihr Anliegen ein.
-3. Klicken Sie auf die Senden-Schaltfläche am rechten Rand des Eingabefelds.
-4. Ihre Nachricht erscheint in der Chat-Historie.
-5. Während die Antwort vorbereitet wird, zeigt der Chat eine animierte Tipp-Anzeige.
-6. Anschließend wird die Antwort des Kundenservice angezeigt.
+## 7.3 Nachricht senden
 
-Das Eingabefeld ist auf 1.800 Zeichen begrenzt und darf nicht leer abgeschickt werden.
+1. Öffnen Sie den Kundenservice.
+2. Tippen Sie Ihre Frage in das Eingabefeld.
+3. Betätigen Sie die Pfeil-Schaltfläche oder drücken Sie die Eingabetaste.
+4. Ihre Nachricht erscheint rechts im Chatverlauf.
+5. Während der Bearbeitung erscheint eine animierte Statusanzeige.
+6. Die Antwort wird anschließend im Chat dargestellt.
 
-### 6.4 Unterstützte Formatierungen in Antworten
+## 7.4 Chat schließen
 
-Der Support-Chat kann gängige Markdown-Formatierungen darstellen:
+1. Betätigen Sie das „×“ im rechten oberen Bereich des Chatfensters.
+2. Der Chat wird ausgeblendet.
+3. Die runde Support-Schaltfläche bleibt sichtbar und kann den Chat erneut öffnen.
+
+## 7.5 Unterstützte Antwortformatierungen
+
+Der Chat-Renderer kann verschiedene Markdown-ähnliche Formatierungen verarbeiten:
 
 - Überschriften,
+- Absätze,
+- Listen,
 - fett und kursiv,
 - durchgestrichener Text,
-- Listen,
 - Inline-Code,
 - Codeblöcke,
 - Zitate,
 - Tabellen,
-- Links und Trennlinien.
+- horizontale Linien,
+- HTTP- und HTTPS-Links.
 
-Links werden in einem neuen Tab geöffnet. Es werden nur HTTP- und HTTPS-Links als klickbare Links zugelassen. Inhalte werden vor der HTML-Ausgabe maskiert, sodass HTML aus einer Antwort nicht ungefiltert eingefügt wird.
+Antwort-HTML wird vor der Darstellung maskiert. Links werden nur mit HTTP- oder HTTPS-Protokoll erzeugt und öffnen sich in einem neuen Tab. Dabei werden die Attribute `noopener` und `noreferrer` gesetzt.
 
-### 6.5 Chat schließen
+## 7.6 Verhalten während einer laufenden Anfrage
 
-Klicken Sie oben rechts im Chatfenster auf das **„×“**. Das Chatfenster wird geschlossen und kann über den runden Kundensupport-Knopf erneut geöffnet werden.
+Der Quellcode enthält eine Zustandsvariable für einen laufenden Vorgang. Während die Anfrage verarbeitet wird:
 
-### 6.6 Verhalten während einer laufenden Antwort
+- wird die Senden-Schaltfläche deaktiviert,
+- erscheint eine dreipunkteige Statusanzeige,
+- verhindert die Anwendung offenbar weitere parallele Anfragen.
 
-Bestätigt sind:
-
-- eine Tipp-Anzeige während der Verarbeitung,
-- ein Ladezustand der Senden-Schaltfläche,
-- automatisches Scrollen zum Ende der Nachrichtenliste.
-
-Der genaue Umgang mit mehreren gleichzeitig gesendeten Nachrichten ist im gekürzten Quellcode nicht vollständig erkennbar.
-
----
-
-## 7. Datenschutz und Berechtigungen
-
-### 7.1 Übermittlung an den Support-Dienst
-
-Der Chat ist als „KI-gestützter Support“ gekennzeichnet und kontaktiert eine externe technische Schnittstelle. Es ist daher anzunehmen, dass eingegebene Nachrichten zur Verarbeitung an diesen externen Dienst übertragen werden.
-
-**Bestätigt:**  
-- Der Chat verwendet eine externe Worker-Adresse.
-- Der vollständige Inhalt der Netzwerkanfrage ist im gekürzten Auszug nicht sichtbar.
-
-**Im Quellcode nicht eindeutig erkennbar:**
-
-- welche Bestandteile einer Nachricht übertragen werden,
-- ob zusätzlich Seiten- oder Nutzerinformationen gesendet werden,
-- ob die Nachrichtensituation serverseitig gespeichert wird,
-- wie lange Daten gespeichert werden,
-- wer für die Verarbeitung verantwortlich ist.
-
-Es ist daher ratsam, im Support-Chat keine geheimen Zugangsdaten, Tokens, Passwörter, personenbezogenen Daten oder vertraulichen Konfigurationen zu nennen.
-
-### 7.2 Lokale Chat-Historie
-
-Im sichtbaren JavaScript wird eine Variable für die Chat-Historie angelegt. Ob diese nur für die aktuelle Sitzung im Browser verwendet oder dauerhaft gespeichert wird, ist im gekürzten Ausschnitt **nicht eindeutig erkennbar**.
-
-### 7.3 HTML-Eingabebereich
-
-Der Quellcode zeigt keinen sichtbaren Hinweis darauf, dass eingegebener HTML-Code gespeichert, hochgeladen oder an einen Server übertragen wird. Eine solche Funktion ist im gekürzten Quellcode jedoch nicht vollständig ausgeschlossen.
-
-### 7.4 Externe Schriftart
-
-Die Website lädt die Schriftart „Inter“ von Google Fonts. Dabei kann bereits der Seitenaufruf eine Verbindung zu Google Fonts auslösen. Weitere Informationen zu Datenschutz und Verarbeitung sind im Quell
+Die genaue Fehlerbehandlung bei Netzwerk- oder Serverproblemen ist im gekürzten Quellcode nicht vollständig erk
