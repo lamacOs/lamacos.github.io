@@ -1,0 +1,1651 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f8">
+<title>Städte im Wandel – Geschichte</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --accent: #ff7a00;
+  --accent-light: #fff0e1;
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --text: #202124;
+  --muted: #777b83;
+  --border: #e9e9ec;
+  --green: #159b63;
+  --red: #df4444;
+  --shadow: 0 5px 25px rgba(0,0,0,.045);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.navlinks {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.navlinks a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 9px;
+}
+
+.navlinks a:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 22px 70px;
+}
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 48px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  right: -85px;
+  top: -105px;
+  opacity: .8;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(35px, 6vw, 57px);
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  margin: 15px 0;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.btn {
+  border: 0;
+  padding: 12px 19px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary {
+  background: var(--accent-light);
+  color: #b95700;
+}
+
+.section {
+  margin-top: 55px;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+  letter-spacing: -.9px;
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.stat {
+  padding: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: var(--accent);
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Zusammenfassung */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.summary-card {
+  background: white;
+  padding: 23px;
+  border-radius: 19px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.summary-icon {
+  width: 43px;
+  height: 43px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.summary-card h3 {
+  font-size: 17px;
+  margin: 15px 0 8px;
+}
+
+.summary-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.summary-card ul {
+  padding-left: 18px;
+  font-size: 13px;
+  margin-top: 13px;
+}
+
+.summary-card li {
+  margin: 6px 0;
+}
+
+/* Kartenübersicht */
+
+.filterbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.filter {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.filter.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.info-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.card-top {
+  padding: 18px 19px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-number {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #a45412;
+  background: var(--accent-light);
+  padding: 5px 9px;
+  border-radius: 7px;
+}
+
+.info-card h3 {
+  font-size: 16px;
+  padding: 0 19px;
+  margin: 0 0 10px;
+}
+
+.card-content {
+  padding: 0 19px 17px;
+}
+
+.card-content ul {
+  padding-left: 17px;
+  font-size: 12px;
+  color: #575b63;
+}
+
+.card-content li {
+  margin-bottom: 6px;
+}
+
+.qa {
+  margin: 0 15px 15px;
+  padding: 13px;
+  background: #fafafa;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+}
+
+.qa strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.qa p {
+  margin: 0;
+  font-size: 12px;
+  color: #62656b;
+}
+
+.qa .answer-label {
+  color: var(--accent);
+  margin-top: 11px;
+}
+
+/* Quiz */
+
+.quiz-container {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  padding: 27px;
+  box-shadow: var(--shadow);
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.level {
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px 8px;
+  text-align: center;
+  color: var(--text);
+}
+
+.level.active {
+  border: 2px solid var(--accent);
+  background: var(--accent-light);
+}
+
+.level strong {
+  display: block;
+  font-size: 14px;
+}
+
+.level small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.quiz-start {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.quiz-start .big-icon {
+  font-size: 43px;
+}
+
+.quiz-start h3 {
+  font-size: 21px;
+  margin: 8px 0;
+}
+
+.quiz-start p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.quiz-area {
+  display: none;
+}
+
+.quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 7px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: .3s;
+}
+
+.question {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.4px;
+  margin-bottom: 22px;
+}
+
+.answers {
+  display: grid;
+  gap: 10px;
+}
+
+.answer {
+  padding: 15px;
+  text-align: left;
+  border-radius: 12px;
+  background: #fafafa;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.answer.correct {
+  border-color: var(--green);
+  background: #eaf8f1;
+  color: #087c49;
+}
+
+.answer.wrong {
+  border-color: var(--red);
+  background: #fff0f0;
+  color: #b72b2b;
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+.feedback {
+  display: none;
+  padding: 13px;
+  border-radius: 11px;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.feedback.good {
+  display: block;
+  background: #eaf8f1;
+  color: #087c49;
+}
+
+.feedback.bad {
+  display: block;
+  background: #fff0f0;
+  color: #b72b2b;
+}
+
+.quiz-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.quiz-controls button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.result {
+  display: none;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.result-score {
+  font-size: 53px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -3px;
+}
+
+.result h3 {
+  font-size: 23px;
+  margin: 5px 0;
+}
+
+.result p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Lernhinweise */
+
+.notice {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--accent-light);
+  color: #8c4a12;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 30px 15px;
+  border-top: 1px solid var(--border);
+}
+
+footer strong {
+  color: var(--accent);
+}
+
+/* Dark Mode */
+
+body.dark {
+  --bg: #151515;
+  --surface: #202020;
+  --text: #f3f3f3;
+  --muted: #a5a5a5;
+  --border: #353535;
+  --accent-light: #382719;
+  --shadow: 0 5px 25px rgba(0,0,0,.2);
+}
+
+body.dark header {
+  background: rgba(32,32,32,.92);
+}
+
+body.dark .info-card,
+body.dark .summary-card,
+body.dark .quiz-container,
+body.dark .stat,
+body.dark .filter {
+  background: var(--surface);
+}
+
+body.dark .qa,
+body.dark .answer,
+body.dark .level {
+  background: #292929;
+  color: var(--text);
+}
+
+body.dark .notice {
+  color: #ffc18b;
+}
+
+body.dark .answer.correct {
+  background: #183c2b;
+  color: #7ce0ae;
+}
+
+body.dark .answer.wrong {
+  background: #422323;
+  color: #ffaaaa;
+}
+
+/* Tablet */
+
+@media(max-width: 850px) {
+  .summary-grid,
+  .cards-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .hero {
+    padding: 35px;
+  }
+
+  .navlinks a {
+    padding: 8px;
+  }
+}
+
+/* Smartphone */
+
+@media(max-width: 580px) {
+  main {
+    padding: 20px 14px 50px;
+  }
+
+  .nav {
+    padding: 11px 14px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .navlinks {
+    gap: 2px;
+  }
+
+  .navlinks a {
+    font-size: 10px;
+    padding: 7px;
+  }
+
+  .hero {
+    padding: 27px 22px;
+    border-radius: 19px;
+  }
+
+  h1 {
+    font-size: 39px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 12px 8px;
+  }
+
+  .stat strong {
+    font-size: 21px;
+  }
+
+  .stat small {
+    font-size: 10px;
+  }
+
+  .summary-grid,
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    margin-top: 42px;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .quiz-container {
+    padding: 19px 15px;
+  }
+
+  .question {
+    font-size: 18px;
+  }
+
+  .answer {
+    padding: 14px;
+  }
+
+  .levels {
+    gap: 6px;
+  }
+
+  .level {
+    padding: 12px 4px;
+  }
+
+  .level strong {
+    font-size: 12px;
+  }
+
+  .level small {
+    font-size: 9px;
+  }
+}
+
+@media(hover:none) {
+  .btn:hover {
+    transform: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Geschichte<span>.</span></div>
+
+    <nav class="navlinks">
+      <a href="#start">Start</a>
+      <a href="#zusammenfassung">Zusammenfassung</a>
+      <a href="#karten">Karten</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+
+    <button class="btn secondary" onclick="toggleDark()" aria-label="Design wechseln">◐</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="start">
+  <div class="eyebrow">Geschichte · Klasse 8</div>
+
+  <h1>Städte im<br><span>Wandel.</span></h1>
+
+  <p>
+    Die Industrialisierung veränderte das Leben der Menschen.
+    Entdecke die wichtigsten Entwicklungen, die soziale Frage,
+    das Sozialversicherungssystem und die Lebensbedingungen
+    der Arbeiter.
+  </p>
+
+  <div class="hero-buttons">
+    <button class="btn primary" onclick="document.querySelector('#zusammenfassung').scrollIntoView({behavior:'smooth'})">
+      Zusammenfassung entdecken →
+    </button>
+
+    <button class="btn secondary" onclick="document.querySelector('#quiz').scrollIntoView({behavior:'smooth'})">
+      Quiz starten
+    </button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>3</strong>
+      <small>Hauptthemen</small>
+    </div>
+    <div class="stat">
+      <strong>9</strong>
+      <small>Plakatkarten</small>
+    </div>
+    <div class="stat">
+      <strong>3</strong>
+      <small>Quiz-Schwierigkeiten</small>
+    </div>
+  </div>
+</section>
+
+
+<!-- ZUSAMMENFASSUNG -->
+
+<section class="section" id="zusammenfassung">
+  <div class="section-heading">
+    <div class="eyebrow">Das Wichtigste</div>
+    <h2>Die Zusammenfassung</h2>
+    <p>Alle wichtigen Informationen auf einen Blick.</p>
+  </div>
+
+  <div class="summary-grid">
+
+    <article class="summary-card">
+      <div class="summary-icon">🏭</div>
+      <h3>1. Industrialisierung</h3>
+
+      <p>
+        Bei der Industrialisierung entwickelte sich ein Agrarstaat
+        zu einem Industriestaat. Fabriken und neue Arbeitsplätze
+        entstanden.
+      </p>
+
+      <ul>
+        <li>Neue Arbeitsplätze und Fabriken</li>
+        <li>Verschmutzung der Umwelt durch schlechte Luft</li>
+        <li>Arbeit bei jedem Wetter</li>
+        <li>Veränderung der Städte</li>
+      </ul>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-icon">⚖️</div>
+      <h3>2. Die soziale Frage</h3>
+
+      <p>
+        Die soziale Frage beschäftigte sich mit den Problemen,
+        die durch die Industrialisierung für die Arbeiter entstanden.
+      </p>
+
+      <ul>
+        <li>Viel Arbeit und wenig Lohn</li>
+        <li>Zu wenige freie Tage</li>
+        <li>Schlechte Arbeitsbedingungen</li>
+        <li>Gesundheitliche Belastungen</li>
+      </ul>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-icon">🛡️</div>
+      <h3>3. Sozialversicherung</h3>
+
+      <p>
+        Das deutsche Sozialversicherungssystem sollte Arbeiter
+        und Landarbeiter bei verschiedenen Risiken absichern.
+      </p>
+
+      <ul>
+        <li>Krankenversicherung</li>
+        <li>Unfallversicherung</li>
+        <li>Invaliditätsversicherung</li>
+        <li>Altersversicherung</li>
+      </ul>
+    </article>
+
+  </div>
+
+  <div class="notice">
+    <strong>Merke:</strong> Die Industrialisierung brachte viele
+    Veränderungen. Neben neuen Arbeitsplätzen entstanden auch
+    soziale Probleme. Die Arbeiter wollten ihre Lebensbedingungen
+    verbessern.
+  </div>
+</section>
+
+
+<!-- KARTEN -->
+
+<section class="section" id="karten">
+
+  <div class="section-heading">
+    <div class="eyebrow">Dein Plakat digital</div>
+    <h2>Alle neun Karteikarten</h2>
+    <p>Die Inhalte deines Plakats übersichtlich sortiert.</p>
+  </div>
+
+  <div class="filterbar">
+    <button class="filter active" onclick="filterCards('alle',this)">Alle Karten</button>
+    <button class="filter" onclick="filterCards('industrie',this)">Industrialisierung</button>
+    <button class="filter" onclick="filterCards('sozial',this)">Soziale Frage</button>
+    <button class="filter" onclick="filterCards('versicherung',this)">Sozialversicherung</button>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid">
+
+    <!-- 1 -->
+
+    <article class="info-card" data-category="industrie">
+      <div class="card-top">
+        <span class="card-number">KARTE 01</span>
+        <span class="tag">Industrialisierung</span>
+      </div>
+      <h3>Was ist Industrialisierung?</h3>
+      <div class="card-content">
+        <ul>
+          <li>Ein Agrarstaat entwickelt sich zu einem Industriestaat.</li>
+          <li>Durch schlechte Luft wird die Umwelt verschmutzt.</li>
+          <li>Bei jedem Wetter musste gearbeitet werden.</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Frage: Welche Fortschritte brachte die Industrialisierung?</strong>
+        <p>Durch die Industrialisierung entstanden neue Arbeitsplätze und Fabriken. Die Menschen konnten ihre Arbeit zunehmend in Fabriken verrichten.</p>
+      </div>
+    </article>
+
+    <!-- 2 -->
+
+    <article class="info-card" data-category="industrie">
+      <div class="card-top">
+        <span class="card-number">KARTE 02</span>
+        <span class="tag">Industrialisierung</span>
+      </div>
+      <h3>Die Wohnverhältnisse</h3>
+      <div class="card-content">
+        <ul>
+          <li>Viele Menschen zogen wegen der Arbeit in die Städte.</li>
+          <li>Es entstanden große Arbeiterviertel.</li>
+          <li>Wohnungen waren häufig klein und überfüllt.</li>
+          <li>Die hygienischen Bedingungen waren oft schlecht.</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Frage: Wie lebten die Arbeiterfamilien?</strong>
+        <p>Sie lebten oft auf engem Raum und unter schlechten hygienischen Bedingungen. Krankheiten konnten sich dadurch leichter verbreiten.</p>
+      </div>
+    </article>
+
+    <!-- 3 -->
+
+    <article class="info-card" data-category="industrie">
+      <div class="card-top">
+        <span class="card-number">KARTE 03</span>
+        <span class="tag">Industrialisierung</span>
+      </div>
+      <h3>Kinderarbeit</h3>
+      <div class="card-content">
+        <ul>
+          <li>Viele Kinder mussten während der Industrialisierung in Fabriken arbeiten.</li>
+          <li>Sie arbeiteten oft viele Stunden täglich.</li>
+          <li>Die Arbeit war anstrengend und gefährlich.</li>
+          <li>Für die Schule blieb oft nur wenig bis gar keine Zeit.</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Frage: Warum mussten Kinder arbeiten?</strong>
+        <p>Viele Familien waren arm und benötigten das zusätzliche Geld. Außerdem waren Kinder für Fabrikbesitzer billige Arbeitskräfte.</p>
+      </div>
+    </article>
+
+    <!-- 4 -->
+
+    <article class="info-card" data-category="sozial">
+      <div class="card-top">
+        <span class="card-number">KARTE 04</span>
+        <span class="tag">Soziale Frage</span>
+      </div>
+      <h3>Was war die soziale Frage?</h3>
+      <div class="card-content">
+        <ul>
+          <li>Sie beschäftigte sich mit den Folgen der Industrialisierung für die Arbeiter.</li>
+          <li>Viel Arbeit und wenig Lohn.</li>
+          <li>Es gab zu wenige freie Tage.</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Frage: Wie verbesserten Maschinen die Arbeit?</strong>
+        <p>Maschinen übernahmen immer mehr Arbeiten der Menschen. Dadurch wurde weniger Personal gebraucht. Die Gesundheit wurde durch Arbeitsbedingungen und Hitze belastet. Die Löhne wurden niedriger.</p>
+      </div>
+    </article>
+
+    <!-- 5 -->
+
+    <article class="info-card" data-category="sozial">
+      <div class="card-top">
+        <span class="card-number">KARTE 05</span>
+        <span class="tag">Soziale Frage</span>
+      </div>
+      <h3>Die Arbeiterbewegung</h3>
+      <div class="card-content">
+        <ul>
+          <li>Arbeiter wollten ihre Lebensbedingungen verbessern.</li>
+          <li>Sie gründeten Gewerkschaften.</li>
+          <li>Sie forderten höhere Löhne und kürzere Arbeitszeiten.</li>
+          <li>Auch Streiks wurden eingesetzt.</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Frage: Warum entstand die Arbeiterbewegung?</strong>
+        <p>Die Arbeiter waren mit ihren Arbeitsbedingungen unzufrieden. Sie wollten bessere Löhne, kürzere Arbeitszeiten und mehr Rechte erreichen.</p>
+      </div>
+    </article>
+
+    <!-- 6 -->
+
+    <article class="info-card" data-category="sozial">
+      <div class="card-top">
+        <span class="card-number">KARTE 06</span>
+        <span class="tag">Soziale Frage</span>
+      </div>
+      <h3>Gewerkschaften</h3>
+      <div class="card-content">
+        <ul>
+          <li>Arbeiter schlossen sich zusammen.</li>
+          <li>Sie setzten sich für bessere Arbeitsbedingungen ein.</li>
+          <li>Sie wollten höhere Löhne erreichen.</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Frage: Wie halfen Gewerkschaften den Arbeitern?</strong>
+        <p>Arbeiter gründeten Gewerkschaften und setzten sich gemeinsam für bessere Arbeitsbedingungen und höhere Löhne ein. Sie veranstalteten Streiks, um ihre Forderungen durchzusetzen.</p>
+      </div>
+    </article>
+
+    <!-- 7 -->
+
+    <article class="info-card" data-category="versicherung">
+      <div class="card-top">
+        <span class="card-number">KARTE 07</span>
+        <span class="tag">Sozialversicherung</span>
+      </div>
+      <h3>Das Sozialversicherungssystem</h3>
+      <div class="card-content">
+        <ul>
+          <li>Krankenversicherung</li>
+          <li>Unfallversicherung</li>
+          <li>Invaliditätsversicherung</li>
+          <li>Altersversicherung</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Frage: Was war das deutsche Sozialversicherungssystem?</strong>
+        <p>Es beinhaltete Kranken-, Unfall-, Invaliditäts- und Altersversicherung für Arbeiter und Landarbeiter.</p>
+      </div>
+    </article>
+
+    <!-- Ergänzende Karte 8 -->
+
+    <article class="info-card" data-category="industrie">
+      <div class="card-top">
+        <span class="card-number">KARTE 08</span>
+        <span class="tag">Industrialisierung</span>
+      </div>
+      <h3>Veränderungen im Alltag</h3>
+      <div class="card-content">
+        <ul>
+          <li>Die Arbeit verlagerte sich zunehmend in Fabriken.</li>
+          <li>Maschinen übernahmen immer mehr Aufgaben.</li>
+          <li>Viele Menschen mussten sich an neue Arbeitsbedingungen gewöhnen.</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Merke:</strong>
+        <p>Die Industrialisierung veränderte nicht nur die Arbeitswelt, sondern auch das Leben in den Städten.</p>
+      </div>
+    </article>
+
+    <!-- Ergänzende Karte 9 -->
+
+    <article class="info-card" data-category="sozial">
+      <div class="card-top">
+        <span class="card-number">KARTE 09</span>
+        <span class="tag">Soziale Frage</span>
+      </div>
+      <h3>Die Probleme der Arbeiter</h3>
+      <div class="card-content">
+        <ul>
+          <li>Lange Arbeitszeiten</li>
+          <li>Niedrige Löhne</li>
+          <li>Schlechte hygienische Bedingungen</li>
+          <li>Gesundheitliche Belastungen</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <strong>Merke:</strong>
+        <p>Diese Probleme führten dazu, dass Arbeiter gemeinsam für bessere Lebens- und Arbeitsbedingungen kämpften.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+  <div class="section-heading">
+    <div class="eyebrow">Teste dein Wissen</div>
+    <h2>Das Geschichtsquiz.</h2>
+    <p>Wie gut kennst du dich mit den Städten im Wandel aus?</p>
+  </div>
+
+  <div class="quiz-container">
+
+    <div class="eyebrow">Schwierigkeitsgrad auswählen</div>
+
+    <div class="levels">
+      <button class="level active" onclick="setLevel('leicht',this)">
+        <strong>🟢 Leicht</strong>
+        <small>Grundwissen</small>
+      </button>
+
+      <button class="level" onclick="setLevel('mittel',this)">
+        <strong>🟡 Mittel</strong>
+        <small>Zusammenhänge</small>
+      </button>
+
+      <button class="level" onclick="setLevel('schwer',this)">
+        <strong>🔴 Schwer</strong>
+        <small>Expertenwissen</small>
+      </button>
+    </div>
+
+    <div class="quiz-start" id="quizStart">
+      <div class="big-icon">🧠</div>
+      <h3>Bereit für das Quiz?</h3>
+      <p>
+        Beantworte die Fragen und finde heraus,
+        wie gut du das Thema verstanden hast.
+      </p>
+      <button class="btn primary" onclick="startQuiz()">Quiz beginnen →</button>
+    </div>
+
+    <div class="quiz-area" id="quizArea">
+
+      <div class="quiz-progress">
+        <span id="questionNumber">Frage 1 von 5</span>
+        <span id="score">Punkte: 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question" id="questionText"></div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="quiz-controls">
+        <span id="answeredLabel" style="font-size:11px;color:var(--muted)">
+          Wähle eine Antwort.
+        </span>
+
+        <button class="btn primary" id="nextButton" onclick="nextQuestion()" disabled>
+          Weiter →
+        </button>
+      </div>
+
+    </div>
+
+    <div class="result" id="result">
+      <div class="big-icon">🏆</div>
+      <div class="result-score" id="resultScore">0/5</div>
+      <h3 id="resultTitle">Gut gemacht!</h3>
+      <p id="resultText"></p>
+      <button class="btn primary" onclick="restartQuiz()">Nochmal spielen ↻</button>
+      <button class="btn secondary" onclick="changeQuiz()" style="margin-left:5px">
+        Schwierigkeit wechseln
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="section-heading">
+    <div class="eyebrow">Zum Schluss</div>
+    <h2>Das solltest du wissen</h2>
+  </div>
+
+  <div class="summary-card">
+    <h3>Die wichtigste Entwicklung</h3>
+    <p>
+      Die Industrialisierung brachte neue Fabriken, Maschinen und
+      Arbeitsplätze. Gleichzeitig entstanden große soziale Probleme:
+      schlechte Arbeitsbedingungen, niedrige Löhne, Kinderarbeit und
+      schlechte Wohnverhältnisse. Arbeiter schlossen sich zusammen,
+      gründeten Gewerkschaften und kämpften für Verbesserungen.
+      Außerdem entstand ein Sozialversicherungssystem, das sie
+      gegen verschiedene Risiken absichern sollte.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Städte im Wandel.</strong><br>
+  Digitale Lernwebsite · Geschichte · Klasse 8
+  <br><br>
+  Erstellt als Ergänzung zum Schulplakat.
+</footer>
+
+
+<script>
+
+/* DARK MODE */
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+
+/* GERÄTEERKENNUNG */
+
+function detectDevice() {
+  const ua = navigator.userAgent || "";
+
+  const isTablet =
+    /iPad|Tablet/i.test(ua) ||
+    (/Android/i.test(ua) && !/Mobile/i.test(ua)) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  const isMobile =
+    /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua);
+
+  const device = isTablet
+    ? "Tablet"
+    : isMobile
+      ? "Smartphone"
+      : "Computer";
+
+  document.documentElement.dataset.device = device.toLowerCase();
+  console.log("Erkanntes Gerät:", device);
+}
+
+detectDevice();
+
+window.addEventListener("resize", () => {
+  detectDevice();
+});
+
+
+/* KARTENFILTER */
+
+function filterCards(category,button) {
+  document.querySelectorAll(".filter").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  document.querySelectorAll(".info-card").forEach(card => {
+    card.style.display =
+      category === "alle" ||
+      card.dataset.category === category
+      ? ""
+      : "none";
+  });
+}
+
+
+/* QUIZ-FRAGEN */
+
+const questions = {
+
+leicht: [
+
+{
+q: "Was bedeutet Industrialisierung?",
+a: [
+"Ein Agrarstaat entwickelt sich zu einem Industriestaat.",
+"Alle Fabriken werden geschlossen.",
+"Menschen ziehen aufs Land.",
+"Die Landwirtschaft verschwindet vollständig."
+],
+c: 0,
+e: "Bei der Industrialisierung entwickelte sich ein Agrarstaat zu einem Industriestaat."
+},
+
+{
+q: "Warum zogen viele Menschen in die Städte?",
+a: [
+"Weil es dort mehr Fabriken und Arbeitsplätze gab.",
+"Weil es dort keine Arbeit gab.",
+"Weil alle Menschen Bauern werden wollten.",
+"Weil die Städte kleiner wurden."
+],
+c: 0,
+e: "Viele Menschen zogen wegen der Arbeit in die Städte."
+},
+
+{
+q: "Was war ein Problem der Arbeiter?",
+a: [
+"Zu viel Urlaub.",
+"Viel Arbeit und wenig Lohn.",
+"Zu kurze Arbeitszeiten.",
+"Zu viele freie Tage."
+],
+c: 1,
+e: "Ein wichtiges Problem waren lange Arbeitszeiten und niedrige Löhne."
+},
+
+{
+q: "Welche Versicherung gehörte zum Sozialversicherungssystem?",
+a: [
+"Reiseversicherung.",
+"Handyversicherung.",
+"Krankenversicherung.",
+"Fahrradversicherung."
+],
+c: 2,
+e: "Die Krankenversicherung gehörte zu den vier genannten Versicherungen."
+},
+
+{
+q: "Warum mussten viele Kinder arbeiten?",
+a: [
+"Weil sie Fabriken besaßen.",
+"Weil ihre Familien zusätzliches Geld benötigten.",
+"Weil sie keine Erwachsenen kannten.",
+"Weil es keine Schulen gab."
+],
+c: 1,
+e: "Viele Familien waren arm und brauchten das zusätzliche Geld."
+}
+
+],
+
+mittel: [
+
+{
+q: "Welche Folgen hatten schlechte hygienische Wohnverhältnisse?",
+a: [
+"Krankheiten konnten sich leichter verbreiten.",
+"Alle Menschen wurden gesünder.",
+"Die Wohnungen wurden größer.",
+"Es gab mehr freie Tage."
+],
+c: 0,
+e: "Unter schlechten hygienischen Bedingungen konnten sich Krankheiten leichter verbreiten."
+},
+
+{
+q: "Was forderte die Arbeiterbewegung?",
+a: [
+"Weniger Arbeitsplätze und niedrigere Löhne.",
+"Höhere Löhne und kürzere Arbeitszeiten.",
+"Mehr Kinderarbeit.",
+"Längere Arbeitstage ohne Pausen."
+],
+c: 1,
+e: "Die Arbeiter wollten höhere Löhne, kürzere Arbeitszeiten und mehr Rechte."
+},
+
+{
+q: "Welche vier Versicherungen wurden auf dem Plakat genannt?",
+a: [
+"Kranken-, Unfall-, Invaliditäts- und Altersversicherung.",
+"Reise-, Auto-, Haus- und Handyversicherung.",
+"Kranken-, Reise-, Gebäude- und Unfallversicherung.",
+"Alters-, Reise-, Auto- und Hausversicherung."
+],
+c: 0,
+e: "Genannt wurden Kranken-, Unfall-, Invaliditäts- und Altersversicherung."
+},
+
+{
+q: "Warum gründeten Arbeiter Gewerkschaften?",
+a: [
+"Um gemeinsam bessere Bedingungen zu erreichen.",
+"Um die Fabriken abzuschaffen.",
+"Um die Löhne zu senken.",
+"Um mehr Kinder beschäftigen zu können."
+],
+c: 0,
+e: "Gemeinsam konnten die Arbeiter ihre Forderungen besser vertreten."
+},
+
+{
+q: "Welche Veränderung brachte die Industrialisierung für die Städte?",
+a: [
+"Viele Menschen zogen in die Städte und Arbeiterviertel entstanden.",
+"Alle Städte wurden verlassen.",
+"Es entstanden ausschließlich Bauernhöfe.",
+"Die Einwohnerzahlen sanken überall."
+],
+c: 0,
+e: "Es entstanden große Arbeiterviertel, weil viele Menschen wegen der Arbeit in die Städte zogen."
+}
+
+],
+
+schwer: [
+
+{
+q: "Ein Arbeiter verdient wenig, arbeitet lange und hat kaum freie Tage. Zu welchem historischen Problem gehört diese Situation?",
+a: [
+"Zur sozialen Frage.",
+"Zur Agrarrevolution.",
+"Zur Stadtplanung.",
+"Zur Altersversicherung."
+],
+c: 0,
+e: "Die soziale Frage beschäftigte sich mit den sozialen Problemen der Arbeiter."
+},
+
+{
+q: "Welche Kombination beschreibt die Probleme der Arbeiterfamilien am besten?",
+a: [
+"Kleine Wohnungen, schlechte Hygiene und Krankheiten.",
+"Große Wohnungen, hohe Löhne und viel Freizeit.",
+"Wenig Arbeit, hohe Einkommen und gute Hygiene.",
+"Keine Fabriken und keine Arbeitsplätze."
+],
+c: 0,
+e: "Die Wohnverhältnisse waren oft eng und unhygienisch. Dadurch konnten sich Krankheiten leichter verbreiten."
+},
+
+{
+q: "Warum waren Kinder für Fabrikbesitzer besonders interessant?",
+a: [
+"Sie konnten die Fabriken erben.",
+"Sie waren billige Arbeitskräfte.",
+"Sie konnten höhere Löhne verlangen.",
+"Sie besaßen die Maschinen."
+],
+c: 1,
+e: "Kinder galten für Fabrikbesitzer als billige Arbeitskräfte."
+},
+
+{
+q: "Ein Arbeiter möchte höhere Löhne und bessere Arbeitsbedingungen erreichen. Welche Möglichkeit passt zum Plakat?",
+a: [
+"Er schließt sich einer Gewerkschaft an.",
+"Er arbeitet noch länger ohne Forderungen.",
+"Er verzichtet auf alle Rechte.",
+"Er verlässt grundsätzlich jede Stadt."
+],
+c: 0,
+e: "Gewerkschaften halfen Arbeitern, gemeinsam bessere Arbeitsbedingungen und höhere Löhne zu fordern."
+},
+
+{
+q: "Welche Aussage beschreibt den Zusammenhang zwischen Industrialisierung und sozialer Frage am besten?",
+a: [
+"Die Industrialisierung schuf neue Arbeitsplätze, brachte aber auch soziale Probleme mit sich.",
+"Die Industrialisierung beseitigte alle sozialen Probleme.",
+"Die Industrialisierung hatte keine Auswirkungen auf die Arbeiter.",
+"Die soziale Frage entstand ausschließlich durch die Landwirtschaft."
+],
+c: 0,
+e: "Neben neuen Arbeitsplätzen entstanden Probleme wie niedrige Löhne, lange Arbeitszeiten und schlechte Wohnverhältnisse."
+}
+
+]
+
+};
+
+
+/* QUIZ-STEUERUNG */
+
+let currentLevel = "leicht";
+let currentQuestions = [];
+let currentIndex = 0;
+let points = 0;
+let answered = false;
+
+function setLevel(level,button) {
+  currentLevel = level;
+
+  document.querySelectorAll(".level").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+function startQuiz() {
+  currentQuestions = questions[currentLevel];
+  currentIndex = 0;
+  points = 0;
+
+  document.getElementById("quizStart").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("quizArea").style.display = "block";
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+
+  const q = currentQuestions[currentIndex];
+
+  document.getElementById("questionNumber").textContent =
+    `Frage ${currentIndex + 1} von ${currentQuestions.length}`;
+
+  document.getElementById("score").textContent =
+    `Punkte: ${points}`;
+
+  document.getElementById("progressFill").style.width =
+    `${currentIndex / currentQuestions.length * 100}%`;
+
+  document.getElementById("questionText").textContent = q.q;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("feedback").textContent = "";
+
+  document.getElementById("answeredLabel").textContent =
+    "Wähle eine Antwort.";
+
+  document.getElementById("nextButton").disabled = true;
+
+  q.a.forEach((answer,index) => {
+    const button = document.createElement("button");
+
+    button.className = "answer";
+    button.textContent =
+      String.fromCharCode(65 + index) + " · " + answer;
+
+    button.onclick = () => selectAnswer(index);
+
+    answers.appendChild(button);
+  });
+}
+
+function selectAnswer(index) {
+  if(answered) return;
+
+  answered = true;
+
+  const q = currentQuestions[currentIndex];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach((button,i) => {
+    button.disabled = true;
+
+    if(i === q.c) {
+      button.classList.add("correct");
+    }
+
+    if(i === index && index !== q.c) {
+      button.classList.add("wrong");
+    }
+  });
+
+  const feedback = document.getElementById("feedback");
+
+  if(index === q.c) {
+    points++;
+    feedback.className = "feedback good";
+    feedback.textContent = "✓ Richtig! " + q.e;
+  } else {
+    feedback.className = "feedback bad";
+    feedback.textContent = "✕ Leider falsch. " + q.e;
+  }
+
+  document.getElementById("score").textContent =
+    `Punkte: ${points}`;
+
+  document.getElementById("answeredLabel").textContent =
+    "Antwort ausgewertet.";
+
+  document.getElementById("nextButton").disabled = false;
+
+  document.getElementById("nextButton").textContent =
+    currentIndex === currentQuestions.length - 1
+    ? "Ergebnis anzeigen →"
+    : "Weiter →";
+}
+
+function nextQuestion() {
+  if(!answered) return;
+
+  currentIndex++;
+
+  if(currentIndex >= currentQuestions.length) {
+    showResult();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById("quizArea").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("progressFill").style.width = "100%";
+
+  const total = currentQuestions.length;
+
+  document.getElementById("resultScore").textContent =
+    `${points}/${total}`;
+
+  let title = "";
+  let message = "";
+
+  if(points === total) {
+    title = "Perfekt! 🏆";
+    message = "Du hast alle Fragen richtig beantwortet. Du kennst dich richtig gut mit dem Thema aus!";
+  } else if(points >= 3) {
+    title = "Sehr gut gemacht! 🎉";
+    message = "Du hast schon einiges verstanden. Mit einer kleinen Wiederholung schaffst du auch den Rest!";
+  } else {
+    title = "Weiter üben! 💪";
+    message = "Schau dir die Karteikarten noch einmal an und versuche es anschließend erneut.";
+  }
+
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultText").textContent = message;
+}
+
+function restartQuiz() {
+  document.getElementById("result").style.display = "none";
+  document.getElementById("quizStart").style.display = "block";
+  document.getElementById("quizArea").style.display = "none";
+}
+
+function changeQuiz() {
+  restartQuiz();
+
+  document.querySelector("#quiz .levels").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+</script>
+
+</body>
+</html>
