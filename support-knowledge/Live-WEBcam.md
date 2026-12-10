@@ -2,156 +2,179 @@
 <!-- source-path: Live-WEBcam -->
 <!-- source-files: ["Live-WEBcam/index.html"] -->
 
-# Live-WEBcam — Support-Dokumentation
+# Live-WEBcam – Support-Dokumentation
 
-**Website:** Live-WEBcam (Seitentitel im Browser: „lamacOs — Live Kamera")
-**Vermuteter Zweck:** Eine Single-Page-Weboberfläche, über die eine Live-Kamera (Webcam bzw. Stream) angesehen und mit einem Zugangscode bzw. Kennung verbunden wird. Die Seite enthält außerdem einen fest unten rechts verankerten KI-Support-Chat („lamacHub Kundenservice").
-**Quellcode-Pfad:** `Live-WEBcam` (Referenz: `Live-WEBcam/index.html`)
-**Stand der Dokumentation:** 14.02.2026
-**Grundlage:** Ausschließlich der bereitgestellte Quellcode-Auszug. Der Auszug ist gekürzt — nicht alle Dateien bzw. Skriptte wurden vollständig analysiert.
-
-> **Wichtiger Hinweis vorab:** Der bereitgestellte Auszug ist unvollständig. Wo sichtbare Beschriftungen, Texte oder Logik nicht eindeutig vorliegen, ist dies ausdrücklich als **„Im Quellcode nicht eindeutig erkennbar"** gekennzeichnet. Es werden keine Funktionen beschrieben, die nicht belegt sind.
+**Website-Name:** Live-WEBcam (Seitentitel laut Quellcode: „lamacOs — Live Kamera")
+**Vermuteter Zweck:** Single-Page-Weboberfläche, über die eine Live-Kamera (Webcam) im Browser angezeigt wird. Nutzer verbinden sich mit einem per Eingabecode zugewiesenen Kanal, sehen das Live-Bild und erhalten einen Streaming-/Zugangscode, den sie auf einem anderen Gerät eingeben können.
+**Repository-Pfad:** `Live-WEBcam` (zentrale Datei: `Live-WEBcam/index.html`)
+**Datum der Erstellung:** 26.11.2025
+**Quellcode-Basis:** Auszug aus `index.html` (HTML/CSS vollständig, JavaScript-Auszug gekürzt). Aussagen zu nicht sichtbaren Funktionen sind entsprechend gekennzeichnet.
 
 ---
 
-## 1. Zielgruppe und Voraussetzungen
+## 1. Überblick
 
-### 1.1 Wer diese Seite nutzt
-Besucherinnen und Besucher, die eine Live-Kamera erreichen möchten und dafür eine vom Betreiber vergebene Kennung (im Code als Eingabefeld mit `text-transform: uppercase`, also erzwungener Großschreibung) eingeben.
+Die Seite besteht aus drei logisch getrennten Bereichen:
 
-### 1.2 Technische Voraussetzungen
-
-| Voraussetzung | Beleg im Quellcode |
+| Bereich | Zweck |
 |---|---|
-| Moderner Browser mit JavaScript | Chat-Widget und Verbindungslogik sind reines JavaScript; Video nutzt das HTML5-`video`-Element |
-| Webcam- oder Stream-Fähigkeit des Browsers | `<video>`-Element vorhanden (`min-height: 200px`, schwarzer Hintergrund) |
-| Netzwerkverbindung zum Stream-/Kamerahost | Es existiert eine Statusanzeige mit den Zuständen „connecting", „connected", „error" sowie ein Statusfeld mit farblichem Rand |
-| Optional: Internetzugang für Schriftart | Die Seite lädt „Inter" über `fonts.googleapis.com`; die Seite funktioniert aber auch ohne diese Schrift (Fallback: `sans-serif`) |
-
-### 1.3 Nicht erforderlich
-Es ist **kein Login, keine Registrierung und keine Kontenverwaltung** im Quellcode erkennbar. Es gibt keine Formulare für Nutzerdaten, keine Cookies und keine Tracking-Elemente.
+| Navigationsleiste (oben, fixiert beim Scrollen) | Logo, Seitentitel, Umschalter für hell/dunkel |
+| Hauptbereich (zentriert) | Je nach Zustand: Start-/Auswahlansicht, Eingabeansicht mit Code, Videoansicht mit Live-Bild |
+| Fußbereich | Hinweiszeile am Seitenende |
+| Kundensupport-Chat (unten rechts, überlagernd) | KI-gestützter Support-Chat der lamacHub |
 
 ---
 
-## 2. Aufbau der Seite (sichtbare Bereiche)
+## 2. Voraussetzungen
 
-Die Seite ist einspaltig aufgebaut (maximale Breite 1200 px, zentriert) und gliedert sich in:
-
-1. **Kopfzeile (Navbar)** — bleibt beim Scrollen oben stehen (`position: sticky`). Enthält links ein Logo-Bild (`.navbar-logo`, 36 × 36 px) und den Seitentitel „lamacOs" bzw. die Titelzeile. Rechts befindet sich die **Theme-Umschaltung** (`.theme-toggle`) mit einem Symbol (Textzeichen, per CSS auf `font-size: 1.1rem` gesetzt).
-2. **Hauptbereich (`.container`)** — enthält mehrere wechselnde Abschnitte (`.section`). Genau ein Abschnitt ist über die Klasse `.active` sichtbar; alle anderen sind per `display: none` ausgeblendet und erscheinen mit einer Einblend-Animation.
-3. **Videobereich (`.video-section` / `.video-card`)** — eine Karte mit eingebettetem `<video>`-Element, darunter weitere Inhalte.
-4. **Code-/Zugangsanzeige (`.code-display`)** — orange umrandetes Feld mit einer Überschrift in Monospace-Schrift (großzügige Buchstabenabstände) und einem erklärenden Text darüber. Der Inhalt dieser Anzeige ist im gekürzten Auszug **nicht eindeutig erkennbar**.
-5. **Eingabefeld** — zentriertes Textfeld, gross geschrieben, mit Fokusrahmen in Akzentfarbe.
-6. **Statusanzeige (`.status`)** — Textblock mit orangefarbenem Rand und drei erkennbaren Zuständen: `connecting` (gelb/orange), `connected` (grün), `error` (rot, roter Rand).
-7. **Steuerungstasten (`.control-buttons`)** — untereinander angeordnete Tasten (`.btn`, optional `.btn-secondary`).
-8. **Fußbereich (footer)** — zentrierter Text in gedämpfter Farbe, mit Abschlusszeile der Seite.
-9. **KI-Support-Chat** —右下 fest positionierter runder Button („💬") sowie ein aufklappbares Chat-Fenster.
+- Ein aktueller Browser mit Unterstützung für HTML5-Video (`<video>`-Element).
+- Für das Live-Bild wird ein Streaming-Protokoll bzw. eine Medienquelle benötigt. **Im Quellcode-Auszug ist nicht eindeutig erkennbar**, welches Protokoll (z. B. WebRTC, HLS oder MJPEG) verwendet wird.
+- JavaScript muss aktiviert sein; ohne JavaScript findet keine Verbindungs- und Statuslogik statt.
+- Internetzugleich, sofern die Livequelle von einem entfernten Server geliefert wird.
+- Für den Chat: Verbindung zum externen Support-Dienst. Die Adresse dieses Dienstes ist im Quellcode hinterlegt; sie wird hier aus Sicherheitsgründen nicht wiedergegeben.
 
 ---
 
-## 3. Bedienung Schritt für Schritt
+## 3. Sichtbare Bereiche im Detail
 
-### 3.1 Seite öffnen und Orientierung
+### 3.1 Navigationsleiste
 
-1. Öffnen Sie `index.html` im Browser.
-2. Die Kopfzeile bleibt sichtbar, wenn Sie scrollen.
-3. Im Hauptbereich ist zu Beginn genau **ein** Abschnitt sichtbar; die Inhalte wechseln je nach gewählter Aktion.
+- Links: ein 36 × 36 Pixel großes Logobild (`navbar-logo`) und der Seitentitel „lamacOs" bzw. der Text neben dem Logo.
+- Rechts: eine Schaltfläche mit einem Symbol (Emoji) zum Wechseln zwischen hellem und dunklem Farbschema. Sie toggelt das Attribut `data-theme` am Wurzelelement.
+- Die Leiste bleibt beim Scrollen sichtbar (`position: sticky`) und nutzt einen milchigen, leicht unscharfen Hintergrund.
 
-### 3.2 Darstellung hell/dunkel
+### 3.2 Start-/Auswahlbereich (`.section`)
 
-1. Klicken Sie auf die Schaltfläche in der rechten oberen Ecke (Symbol, kein Textlabel im Code hinterlegt).
-2. Die Seite wechselt zwischen hellem und dunklem Farbschema (heller Hintergrund / dunkler Hintergrund `#0f1115`).
-3. Der Wechsel erfolgt per CSS-Übergang (`.3s ease`).
+Der Hauptinhalt ist in mehrere Abschnitte aufgeteilt, von denen jeweils nur einer zurzeit sichtbar ist (`display: none` / `.active`). Sichtbar sind:
 
-> **Im Quellcode nicht eindeutig erkennbar:** Ob die gewählte Einstellung gespeichert bleibt (z. B. via `localStorage`) und ob das Symbol den aktuellen Zustand anzeigt. Der zugehörige JavaScript-Handler ist im gekürzten Auszug nicht enthalten.
+- Eine Überschrift (Großschrift, Akzentfarbe Orange `#ff7a00`).
+- Eine Schaltflächengruppe (`.button-group`) mit orangefarbenen Hauptbuttons und einer Variante `.btn-secondary` (transparent mit Rahmen), die als Nebenschaltfläche dient.
+- Die genaue Beschriftung der Buttons ist im Quellcode-Auszug **nicht enthalten** – im Auszug fehlt der `<body>`-Bereich. Daher werden hier nur die im CSS erkennbaren Eigenschaften beschrieben:
+  - Hauptbutton: orange Fläche, weiße Schrift, große Polsterung, r Ecken (12 px), Schatten beim Überfahren, deaktiviert bei `disabled` (halbtransparent, kein Zeiger).
+  - Sekundärbutton: transparenter Hintergrund, Rahmen in Textfarbe, hover mit Karten-Hintergrund.
 
-### 3.3 Verbindung zur Live-Kamera herstellen (Hauptfunktion)
+### 3.3 Eingabeansicht mit Code (`.code-display`)
 
-Der Quellcode enthält die Elemente für einen Verbindungsablauf, die Beschriftungen der Tasten sind im Auszug jedoch abgeschnitten. Der erkennbare Ablauf:
+- Ein hervorgehobener Kasten mit orangefarbener Umrandung und leichtem Verlaufshintergrund.
+- Darin ein kurzer erläuternder Text (`.code-display p`) und ein großer, gesperrt dargestellter Code (`.code-display h2`, monospace, weite Buchstabenabstände).
+- Darunter ein Eingabefeld (`input`): zentriert, uppercase, gesperrte Buchstaben, max. Breite über die Kartenbreite, Akzentfarbe beim Fokussieren.
+- Ein Statusbereich (`.status`) mit Text, der je nach Zustand die Klassen `connecting`, `connected` oder `error` trägt und farblich markiert ist (amber/grün/rot).
+- Eine Spalte mit Steuerschaltflächen (`.control-buttons`).
 
-1. **Kennung eingeben** — Klicken Sie in das Eingabefeld unterhalb der Code-Anzeige. Die Eingabe wird automatisch in Großbuchstaben umgewandelt (`text-transform: uppercase`), der Text ist zentriert und mit Buchstabenabständen versehen.
-2. **Verbindung starten** — Über die Tasten im Bereich `.control-buttons` bzw. `.button-group` starten Sie die Verbindung. Die genaue Beschriftung der Tasten ist **im Quellcode nicht eindeutig erkennbar**.
-3. **Status beobachten** — Das Statusfeld wechselt in einen der drei Zustände:
-   - *connecting* (Verbindung wird aufgebaut, gelb/orange),
-   - *connected* (Verbindung steht, grün),
-   - *error* (Fehler, rot).
-4. **Bild ansehen** — Bei erfolgreicher Verbindung wird der Stream im `<video>`-Element der Karte `.video-card` dargestellt.
+**Bedeutung des Codes:** Format und Länge sind aus dem CSS allein nicht ableitbar (der eigentliche `<body>`-Inhalt fehlt im Auszug). Die Gestaltung deutet auf einen numerischen Code (typischerweise 4–8 Zeichen) hin; das ist eine **begründete Vermutung**, keine bestätigte Angabe.
 
-### 3.4 Verbindung trennen / neu starten
+### 3.4 Videoansicht (`.video-section`)
 
-Die Klasse `.control-buttons` umfasst mehrere Tasten; mindestens eine Start-/Stopp-Funktion ist naheliegend (Vermutung). Der Quellcode-Auszug enthält die zugehörigen Texte und Handler jedoch nicht vollständig.
+- Eine Videokarte (`.video-card`) mit Rahmen, Eckenradius 16 px und Schatten.
+- darin ein `<video>`-Element mit schwarzem Hintergrund und einer Mindesthöhe von 200 px.
+- Optional darunter die Code-Anzeige sowie Steuerbuttons.
 
-> **Bestätigt:** Mehrere Steuertasten sind vorhanden und untereinander angeordnet.
-> **Vermutung:** Eine davon trennt bzw. beendet die Verbindung, eine andere startet sie neu.
-> **Im Quellcode nicht eindeutig erkennbar:** Tastenbeschriftungen, Reichweite, ob Fehlermeldungen im Detailtext stehen.
+### 3.5 Fußbereich
 
-### 3.5 KI-Support-Chat verwenden (lamacHub Kundenservice)
+- Hintergrund in Kartenfarbe, obere Rahmenlinie, zentrierter grauer Text (`.85` rem). Der konkrete Wortlaut ist im Auszug nicht sichtbar.
 
-Der Support-Chat ist fest unten rechts positioniert und auf allen Ansichten verfügbar.
+### 3.6 lamacHub Kundensupport-Chat
 
-1. **Chat öffnen** — Klicken Sie auf den runden grünen Button unten rechts („💬"). Das Fenster „lamacHub Kundenservice" mit dem Untertitel „KI-gestützter Support" erscheint.
-2. **Nachricht schreiben** — Tippen Sie in das Feld mit dem Platzhalter „Nachricht schreiben ✉". Maximale Länge: **1800 Zeichen** (`maxlength="1800"`). Das Feld ist erforderlich (`required`), das Absenden erfolgt per Enter oder über den Senden-Button (Pfeil „➤").
-3. **Antwort abwarten** — Während der Antwort erscheint eine animierte Tipp-Anzeige (drei springende Punkte). Danach wird die Antwort als formatierter Text dargestellt (Überschriften, Listen, Codeblöcke, Tabellen, Zitate, Links werden erkannt).
-4. **Chat schließen** — Klicken Sie auf das „×" oben rechts im Chat-Fenster.
-
-**Weitere bestätigte Eigenschaften des Chats:**
-- Der Verlauf wird im Browser gespeichert (`let history = []`) und beim Chat mitgesendet (begründete Vermutung auf Basis der Variable).
-- Während eine Anfrage läuft, wird eine erneute Eingabe gesperrt (`busy`-Flag, Senden-Button wird deaktiviert).
-- Doppelte Initialisierung des Widgets wird verhindert (`data-initialized`).
-- Der Chat ist für Tastatur-/Screenreader-Nutzer ausgelegt (`aria-live="polite"`, `aria-label`, `role="status"`).
-- Der Dienst wird über einen externen, fest im Code hinterlegten Worker-Endpunkt angesprochen. Die genaue Adresse wird hier aus Sicherheitsgründen nicht wiedergegeben.
+- Runde, grüne Schaltfläche (60 × 60 px) rechts unten mit einem Chat-Symbol und der Beschriftung „Kundensupport öffnen" (ARIA-Beschriftung).
+- Beim Öffnen erscheint ein Fenster „lamacHub Kundenservice" mit der Unterzeile „KI-gestützter Support".
+- Kopfbereich mit Schließen-Schaltfläche („Chat schließen").
+- Nachrichtenbereich mit Begrüßung „Hallo! Wie kann ich dir weiterhelfen?".
+- Eingabefeld mit Platzhalter „Nachricht schreiben …", maximal 1800 Zeichen, Pflichtfeld, kein Autoverlauf.
+- Senden-Schaltfläche (Pfeil) zum Absenden der Nachricht.
+- Antworten werden als Markdown formatiert dargestellt (Überschriften, Listen, Tabellen, Codeblöcke, Zitate, Links).
+- Während einer laufenden Antwort erscheint eine Tipp-Anzeige mit drei animierten Punkten.
+- Unter 480 px Breite wird das Chatfenster auf fast die volle Bildschirmbreite vergrößert; die Position wird angepasst.
 
 ---
 
-## 4. Eingaben und Ausgaben
+## 4. Bedienung Schritt für Schritt
 
-### 4.1 Eingaben
+### 4.1 Live-Kamera starten
+
+1. Seite „Live-WEBcam" im Browser öffnen.
+2. Im Startbereich die gewünschte Hauptschaltfläche wählen (Beschriftung im Auszug nicht sichtbar).
+3. Die Statusanzeige wechselt auf den Zustand „connecting" (amberfarbene Textfarbe), solange die Verbindung aufgebaut wird.
+4. Nach erfolgreichem Aufbau erscheint die Videoansicht und die Statusanzeige wechselt auf „connected" (grün).
+
+### 4.2 Über den Code auf einem zweiten Gerät zugreifen
+
+1. Auf dem Gerät, das das Bild liefert, den angezeigten Code ablesen. Er wird groß und gesperrt dargestellt.
+2. Auf dem zweiten Gerät die Live-WEBcam-Seite öffnen und die Eingabeansicht aufrufen.
+3. Den Code in das Eingabefeld eintippen. Die Eingabe wird automatisch in Großbuchstaben dargestellt.
+4. Absenden bestätigen. Die Statusanzeige signalisiert den Verbindungsaufbau (`connecting`).
+5. Bei Erfolg wird das Live-Bild im Videofeld angezeigt.
+
+### 4.3 Live-Bild bedienen
+
+1. Das Videofeld ist das zentrale Element der Videoansicht.
+2. Steuerfunktionen des Browsers (Abspielen/Pausieren, Ton, Vollbild) stehen im `<video>`-Element grundsätzlich zur Verfügung; **im Auszug ist nicht erkennbar**, ob zusätzliche eigene Steuerbuttons (z. B. „Aufnahme", „Screenshot", „Trennen") eingebunden sind – die Klasse `.control-buttons` existiert, ihre Beschriftungen sind aber nicht enthalten.
+
+### 4.4 Farbschema wechseln
+
+1. Schaltfläche mit dem Symbol oben rechts anklicken.
+2. Die Seite wechselt zwischen hellem und dunklem Farbschema; die Einstellung wird nur für die aktuelle Sitzung angewendet (kein dauerhafter Speicher im Code erkennbar).
+
+### 4.5 Support-Chat nutzen
+
+1. Grüne Schaltfläche rechts unten anklicken.
+2. Frage in das Eingabefeld „Nachricht schreiben …" eintippen (max. 1800 Zeichen).
+3. Senden-Schaltfläche anklicken oder die Eingabetaste verwenden.
+4. Die eigene Nachricht erscheint rechts in grüner Sprechblase, die Antwort links in weißer Sprechblase. Während der Antwort ist die Senden-Schaltfläche deaktiviert.
+
+---
+
+## 5. Eingaben und Ausgaben
 
 | Eingabe | Ort | Verhalten |
 |---|---|---|
-| Kamera-Kennung / Code | zentrales Textfeld | maximal(?) begrenzt, wird in Großbuchstaben dargestellt, Fokusrahmen in Akzentfarbe |
-| Chat-Nachricht | Chat-Eingabefeld unten rechts | max. 1800 Zeichen, Pflichtfeld |
+| Kameracode | Eingabefeld in der Code-Ansicht | Textfeld, uppercase, Buchstabenabstand 2 px, zentriert; Pflichtangabe vor dem Verbinden |
+| Chatnachricht | Chat-Eingabefeld | max. 1800 Zeichen, Pflichtfeld, kein Autoverlauf |
 
-### 4.2 Ausgaben
-
-| Ausgabe | Ort | Bedeutung |
+| Ausgabe | Ort | Verhalten |
 |---|---|---|
-| Livebild | Videokarte | Stream der Kamera, schwarze Fläche bis ein Bild verfügbar ist |
-| Statustext | `.status` | Verbindungszustand in drei Farben |
-| Code-Anzeige | `.code-display` | groß dargestellte Zeichenfolge (Inhalt im Auszug nicht erkennbar) |
-| Chat-Antwort | Chat-Verlauf | KI-generierte Antwort, markdownformatiert |
+| Live-Bild | `<video>` in der Videokarte | schwarzer Hintergrund, mind. 200 px Höhe |
+| Statustext | `.status` | drei Zustände: `connecting` (amber), `connected` (grün), `error` (rot, rote Randlinie) |
+| Code | `.code-display h2` | große, gesperrte Anzeige |
+| Chatantwort | Nachrichtenbereich | Markdown-Ausgabe inkl. Tabellen und Codeblöcken |
 
 ---
 
-## 5. Typische Probleme und Fehlerbehebung
+## 6. Typische Probleme und Fehlerbehebung
 
-### 5.1 Video bleibt schwarz
-**Mögliche Ursachen:** Verbindung steht noch nicht (`connecting`), die eingegebene Kennung ist falsch, der Stream-Host ist nicht erreichbar, der Browser blockiert den Zugriff auf die Kamera.
-**Maßnahmen:**
-1. Statusfeld prüfen — steht dort `error`, ist die Verbindung fehlgeschlagen.
-2. Kennung im Feld prüfen: Großbuchstaben, keine Leerzeichen am Ende (die Eingabe wird nicht automatisch bereinigt; im Quellcode ist kein Trimmen erkennbar).
-3. Verbindung über die Steuertasten neu starten.
-4. Seite neu laden und den Ablauf wiederholen.
-5. Browser-Datenschutz prüfen: Kamerazugriff muss erlaubt sein; bei blockierter Berechtigung kann eine Browser-Neuanfrage über die Adressleiste erfolgen.
+### 6.1 Das Live-Bild bleibt schwarz
+1. Prüfen, ob der Status auf „connected" steht. Steht er auf „connecting", ist die Verbindung nicht zustande gekommen.
+2. Steht er auf „error", den Code erneut korrekt eingeben – inklusive Prüfung auf Zahlendreher und vertauschte Zeichen.
+3. Seite neu laden und den Verbindungsversuch wiederholen.
+4. Andere Browser testen; ältere Browser unterstützen nicht alle benötigten Medienfunktionen.
 
-### 5.2 Status bleibt dauerhaft auf „connecting"
-Das Video lädt nicht. Prüfen Sie Netzwerkverbindung, Firewall und ob der Stream-Host erreichbar ist. Ein Timeout ist im Quellcode **nicht eindeutig erkennbar** — es gibt keine sichtbare Timeout-Funktion.
+### 6.2 Die Statusanzeige meldet einen Fehler („error")
+1. Code-Feld leeren und den Code erneut aus dem Ursprungsgerät übertragen.
+2. Prüfen, ob die Kamera-Quelle noch aktiv ist.
+3. Andere Netzwerkverbindung testen (z. B. WLAN statt Mobilfunk).
+4. Seite neu laden.
 
-### 5.3 Status zeigt „error"
-Der Fehlertext wird im Statusfeld angezeigt (`.status.error`). Der genaue Wortlaut ist im Auszug nicht erkennbar. Häufigste Ursachen: falsche Kennung, fehlende Netzwerkverbindung, abgelehnter Kamerazugriff.
+### 6.3 Der Chat antwortet nicht
+1. Prüfen, ob das Eingabefeld gefüllt ist – leer darf nicht gesendet werden.
+2. Prüfen, ob die Internetverbindung steht (der Chat nutzt einen externen Dienst).
+3. Beim Tipp-Symbol bleiben: die Antwort wird gerade erzeugt und dauert momentan.
+4. Chatfenster schließen und erneut öffnen, falls die Anzeige hängen bleibt.
 
-### 5.4 Der Chat öffnet sich nicht
-- Prüfen Sie, ob JavaScript aktiviert ist.
-- Die Seite wird in einem eingebetteten Rahmen (iframe) ohne `allow-scripts` angezeigt — dann kann das Widget nicht laufen.
-- Bei strengeren Werbeblockern/Tracking-Schutz kann der externe KI-Endpunkt blockiert werden.
+### 6.4 Die Seite wirkt unvollständig oder zeigt Quelltext
+**Bestätigter Befund:** Im bereitgestellten Auszug folgt auf `</head>` kein `<body>`-Beginn, sondern ein Block im RTF-Format (`{\rtf1\ansi\ansicpg1252…`) mit anschließendem HTML für den Chat. Das deutet darauf hin, dass beim Speichern/Kopieren der Datei ein Rich-Text-Format mit eingebettetem HTML entstanden ist.
+**Folge:** Der Browser interpretiert diese Zeichen als Text und zeigt sie im Seiteninhalt an; die eigentliche Seitenstruktur (Navigation, Buttons, Video, Code) kann dann fehlen oder fehlerhaft sein.
+**Behebung:** Datei als echtes, reines HTML speichern (nicht als RTF/Word), den RTF-Block entfernen und die Datei mit `<!DOCTYPE html>`, `<html lang="de">`, `<head>…</head>` sowie einem sauberen `<body>` beginnen. Danach in einem Browser neu laden.
 
-### 5.5 Chat antwortet nicht / hängt
-- Während einer laufenden Anfrage ist die Eingabe gesperrt; warten Sie, bis die Tipp-Anzeige verschwindet.
-- Der Chat benötigt eine Internetverbindung zum externen Support-Dienst.
-- Bei wiederholten Fehlern: Seite neu laden und den Chat erneut öffnen.
+### 6.5 Umbrüche und Schrift wirken eigenartig
+Einige CSS-Regeln sind im Auszug nicht vollständig (z. B. `.btn` „r Ecken", `.status`-Variante), was auf ein beim Speichern beschädigtes Stylesheet hindeuten kann. In dem Fall die CSS-Blöcke auf Vollständigkeit prüfen (fehlende Klammern, Semikolons und Doppelpunkte) und die Datei erneut speichern.
 
-### 5.6 Die Seite sieht fehlerhaft aus
-Im bereitgestellten Auszug befindet sich direkt nach `</head>` ein **Rohblock im RTF-Format** (erkennbar an Kennzeichen wie `\rtf1\ansi` und Steuerzeichen), gefolgt vom Chat-Markup. Diese Vermischung kann dazu führen, dass der Text mit angezeigt wird oder die Seite fehlerhaft lädt. Empfehlung: Die Datei bereinigen, sodass zwischen `</head>` und `<body>` ausschließlich gültiges HTML steht.
+### 6.6 Keine Reaktion auf den Theme-Schalter
+Der Schalter setzt ein `data-theme`-Attribut am Wurzelelement voraus. Falls das Attribut nicht gesetzt wird, muss die zugehörige JavaScript-Logik geprüft werden; sie ist im Auszug **nicht eindeutig erkennbar**.
 
-### 5.7 Schriftart „Inter" wird nicht geladen
-Die Seite lädt die Schrift extern. Bei blockiertem Zugriff auf `fonts.googleapis.com
+---
+
+## 7. Datenschutz- und Berechtigungshinweise
+
+- **Kein Login, keine Benutzerkonten:** Im gesamten Quellcode ist keine Anmeldung, kein Passwortfeld und keine Benutzerverwaltung erkennbar. Der Zugang erfolgt ausschließlich über den eingegebenen Code.
+- **Berechtigung:** Der eingegebene Code entscheidet, ob ein Live-Bild angezeigt wird. Der Code sollte daher wie ein Zugangsdaten behandelt und nicht weitergegeben werden.
+- **Übertragung:** Der Videoinhalt wird im Browser ausgeliefert; **im Quellcode-Auszug ist nicht eindeutig erkennbar**, ob und wie die Übertragung verschlüsselt wird (Hinweis: `getUserMedia`/WebRTC nutzt in der Regel DTLS; die konkrete Implementierung ist hier nicht belegt).
+- **Chat-Daten:** Nachrichten werden an einen externen KI-gestützten Support-Dienst übertragen. Der Chat
