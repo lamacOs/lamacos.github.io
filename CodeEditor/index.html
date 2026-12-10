@@ -1,0 +1,1861 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebLab – Online Development Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+
+<style>
+:root {
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --surface2:#f0f2f6;
+  --border:#e5e8ef;
+  --text:#202431;
+  --muted:#858b9b;
+  --accent:#ff7a00;
+  --accent2:#ff9638;
+  --green:#19a875;
+  --red:#e45151;
+  --shadow:0 5px 25px rgba(20,30,50,.06);
+}
+
+body.dark {
+  --bg:#11141b;
+  --surface:#191e28;
+  --surface2:#222936;
+  --border:#303847;
+  --text:#edf0f7;
+  --muted:#929bad;
+  --shadow:0 5px 25px rgba(0,0,0,.2);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  height:100vh;
+  overflow:hidden;
+  transition:background .2s,color .2s;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+/* HEADER */
+
+header {
+  height:64px;
+  min-height:64px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  z-index:10;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.7px;
+}
+
+.logo-icon {
+  width:36px;
+  height:36px;
+  background:var(--accent);
+  color:white;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+
+.logo span {
+  color:var(--accent);
+}
+
+.header-left,.header-right {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.project-name {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 12px;
+  color:var(--text);
+  width:160px;
+  outline:none;
+}
+
+.btn {
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  padding:9px 13px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:.2s;
+  white-space:nowrap;
+}
+
+.btn:hover {
+  background:var(--surface2);
+  transform:translateY(-1px);
+}
+
+.btn.primary {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
+}
+
+.btn.primary:hover {
+  background:var(--accent2);
+}
+
+.btn.success {
+  background:var(--green);
+  border-color:var(--green);
+  color:white;
+}
+
+.btn.danger {
+  color:var(--red);
+}
+
+.icon-btn {
+  width:36px;
+  height:36px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:17px;
+}
+
+/* MAIN */
+
+main {
+  display:flex;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width:220px;
+  min-width:220px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:17px 12px;
+  overflow:auto;
+}
+
+.section-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  padding:8px 9px;
+  margin-bottom:5px;
+}
+
+.file-list {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+
+.file {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px;
+  border-radius:8px;
+  font-size:12px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:.15s;
+}
+
+.file:hover {
+  background:var(--surface2);
+  color:var(--text);
+}
+
+.file.active {
+  background:rgba(255,122,0,.12);
+  color:var(--accent);
+  font-weight:700;
+}
+
+.file-icon {
+  font-size:15px;
+}
+
+.sidebar-actions {
+  display:flex;
+  gap:6px;
+  margin-top:10px;
+}
+
+.sidebar-actions .btn {
+  flex:1;
+  padding:8px 5px;
+  font-size:11px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding-top:20px;
+}
+
+.sidebar-card {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  font-size:11px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.sidebar-card strong {
+  color:var(--text);
+  display:block;
+  margin-bottom:4px;
+}
+
+/* WORKSPACE */
+
+.workspace {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  padding:14px;
+  gap:12px;
+}
+
+.toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.toolbar-left,.toolbar-right {
+  display:flex;
+  gap:7px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.editor-title {
+  font-weight:700;
+  font-size:13px;
+}
+
+.editor-area {
+  flex:1;
+  min-height:0;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:var(--shadow);
+}
+
+.editor-top {
+  height:43px;
+  min-height:43px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+  background:var(--surface);
+}
+
+.editor-status {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.editor-content {
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+}
+
+.CodeMirror {
+  height:100%;
+  font-family:Menlo,Monaco,Consolas,monospace;
+  font-size:13px;
+  line-height:1.7;
+  background:var(--surface);
+  color:var(--text);
+}
+
+.CodeMirror-gutters {
+  background:var(--surface2);
+  border-right:1px solid var(--border);
+}
+
+.CodeMirror-linenumber {
+  color:var(--muted);
+}
+
+.CodeMirror-cursor {
+  border-left:2px solid var(--accent);
+}
+
+.CodeMirror-selected {
+  background:rgba(255,122,0,.2)!important;
+}
+
+.CodeMirror-focused .CodeMirror-selected {
+  background:rgba(255,122,0,.22)!important;
+}
+
+.editor-content textarea {
+  width:100%;
+  height:100%;
+  resize:none;
+  border:0;
+  outline:0;
+  padding:20px;
+  background:var(--surface);
+  color:var(--text);
+  font-family:monospace;
+  font-size:13px;
+}
+
+/* BOTTOM PANEL */
+
+.bottom-panel {
+  height:220px;
+  min-height:150px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+.panel-header {
+  height:42px;
+  min-height:42px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 13px;
+}
+
+.panel-tabs {
+  display:flex;
+  gap:18px;
+  height:100%;
+}
+
+.panel-tab {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  position:relative;
+}
+
+.panel-tab.active {
+  color:var(--accent);
+}
+
+.panel-tab.active:after {
+  content:"";
+  height:2px;
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:var(--accent);
+}
+
+.panel-content {
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  padding:11px 14px;
+  font-family:monospace;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.log {
+  color:var(--muted);
+}
+
+.log.error {
+  color:var(--red);
+}
+
+.log.success {
+  color:var(--green);
+}
+
+.log.info {
+  color:var(--accent);
+}
+
+/* PREVIEW */
+
+.preview-wrap {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  border-left:1px solid var(--border);
+}
+
+.preview-header {
+  height:53px;
+  min-height:53px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 15px;
+  border-bottom:1px solid var(--border);
+}
+
+.preview-header strong {
+  font-size:12px;
+}
+
+.preview-controls {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.preview-status {
+  font-size:10px;
+  color:var(--green);
+}
+
+.preview-frame {
+  flex:1;
+  min-height:0;
+  background:white;
+  border:0;
+  width:100%;
+}
+
+.preview-footer {
+  height:35px;
+  min-height:35px;
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* MODALS */
+
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal-overlay.show {
+  display:flex;
+}
+
+.modal {
+  width:100%;
+  max-width:540px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 20px 70px rgba(0,0,0,.2);
+}
+
+.modal h2 {
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.modal p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+.modal input {
+  width:100%;
+  padding:12px;
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+  margin-bottom:12px;
+}
+
+.modal-buttons {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+.examples {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.example {
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  cursor:pointer;
+  background:var(--surface);
+  color:var(--text);
+  text-align:left;
+}
+
+.example:hover {
+  border-color:var(--accent);
+}
+
+.example strong {
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.example small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* TOAST */
+
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  background:#202431;
+  color:white;
+  padding:12px 18px;
+  border-radius:9px;
+  font-size:12px;
+  z-index:200;
+  transition:.25s;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  .preview-wrap {
+    display:none;
+  }
+}
+
+@media(max-width:650px) {
+  header {
+    padding:0 10px;
+    height:58px;
+    min-height:58px;
+  }
+
+  .logo {
+    font-size:16px;
+  }
+
+  .project-name {
+    width:105px;
+    font-size:11px;
+  }
+
+  .header-right .btn {
+    padding:8px;
+    font-size:10px;
+  }
+
+  .sidebar {
+    width:55px;
+    min-width:55px;
+    padding:10px 5px;
+  }
+
+  .section-label,
+  .file-name,
+  .sidebar-actions,
+  .sidebar-bottom {
+    display:none;
+  }
+
+  .file {
+    justify-content:center;
+    padding:12px 5px;
+  }
+
+  .file-icon {
+    font-size:19px;
+  }
+
+  .workspace {
+    padding:7px;
+    gap:7px;
+  }
+
+  .toolbar {
+    gap:5px;
+  }
+
+  .toolbar .btn {
+    font-size:10px;
+    padding:8px;
+  }
+
+  .bottom-panel {
+    height:150px;
+  }
+
+  .editor-title {
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="header-left">
+    <div class="logo">
+      <div class="logo-icon">⌘</div>
+      Web<span>Lab</span>
+    </div>
+    <input id="projectName" class="project-name" value="Mein Projekt">
+  </div>
+
+  <div class="header-right">
+    <button class="btn" onclick="toggleTheme()" title="Theme wechseln">◐</button>
+    <button class="btn" onclick="saveProject()">💾 Speichern</button>
+    <button class="btn primary" onclick="exportZip()">↓ Export ZIP</button>
+  </div>
+</header>
+
+<main>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+  <div class="section-label">PROJEKTDATEIEN</div>
+
+  <div id="fileList" class="file-list"></div>
+
+  <div class="sidebar-actions">
+    <button class="btn" onclick="addFile()">＋ Datei</button>
+    <button class="btn" onclick="removeFile()">−</button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-card">
+      <strong>WebLab Studio</strong>
+      Version 1.0.0<br>
+      Browser Development<br>
+      <span style="color:var(--green)">● Bereit</span>
+    </div>
+  </div>
+</aside>
+
+<!-- EDITOR -->
+
+<section class="workspace">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="editor-title" id="currentFile">index.html</span>
+      <span class="editor-status" id="saveStatus">Nicht gespeichert</span>
+    </div>
+
+    <div class="toolbar-right">
+      <button class="btn" onclick="openExamples()">📚 Beispiele</button>
+      <button class="btn" onclick="formatCode()">✦ Formatieren</button>
+      <button class="btn" onclick="copyCode()">⧉ Kopieren</button>
+      <button class="btn" onclick="downloadFile()">↓ Download</button>
+      <button class="btn primary" onclick="runCode()">▶ Ausführen</button>
+    </div>
+  </div>
+
+  <div class="editor-area">
+    <div class="editor-top">
+      <span style="font-size:11px;font-weight:700" id="editorLanguage">HTML</span>
+      <span class="editor-status" id="cursorPosition">Zeile 1 · Spalte 1</span>
+    </div>
+
+    <div class="editor-content" id="editorContainer"></div>
+  </div>
+
+  <div class="bottom-panel">
+    <div class="panel-header">
+      <div class="panel-tabs">
+        <button class="panel-tab active" onclick="switchPanel('console',this)">KONSOLE</button>
+        <button class="panel-tab" onclick="switchPanel('problems',this)">PROBLEME</button>
+        <button class="panel-tab" onclick="switchPanel('python',this)">PYTHON</button>
+      </div>
+      <button class="btn" style="padding:5px 9px" onclick="clearPanel()">Leeren</button>
+    </div>
+
+    <div class="panel-content" id="consolePanel">
+      <div class="log info">WebLab Console gestartet.</div>
+      <div class="log">Bereit zur Ausführung deines Codes.</div>
+    </div>
+
+    <div class="panel-content" id="problemsPanel" style="display:none">
+      <div class="log success">Keine bekannten Probleme.</div>
+    </div>
+
+    <div class="panel-content" id="pythonPanel" style="display:none">
+      <div class="log">Python wird über Pyodide im Browser ausgeführt.</div>
+      <div id="pythonOutput"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- PREVIEW -->
+
+<section class="preview-wrap">
+  <div class="preview-header">
+    <strong>◉ Live Preview</strong>
+    <div class="preview-controls">
+      <span class="preview-status" id="previewStatus">● Live</span>
+      <button class="icon-btn" onclick="refreshPreview()" title="Aktualisieren">↻</button>
+      <button class="icon-btn" onclick="openPreview()" title="Neuer Tab">↗</button>
+    </div>
+  </div>
+
+  <iframe id="preview" class="preview-frame" sandbox="allow-scripts"></iframe>
+
+  <div class="preview-footer">
+    <span>WebLab Preview Engine</span>
+    <span>Sandbox aktiv</span>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- EXAMPLES MODAL -->
+
+<div class="modal-overlay" id="examplesModal">
+  <div class="modal">
+    <h2>📚 Beispielprojekte</h2>
+    <p>Wähle ein Beispiel, um direkt loszulegen.</p>
+
+    <div class="examples">
+      <button class="example" onclick="loadExample('website')">
+        <strong>🌐 Website</strong>
+        <small>Moderne Startseite</small>
+      </button>
+
+      <button class="example" onclick="loadExample('calculator')">
+        <strong>🧮 Taschenrechner</strong>
+        <small>Interaktiver Rechner</small>
+      </button>
+
+      <button class="example" onclick="loadExample('game')">
+        <strong>🎮 Mini Game</strong>
+        <small>Kleines Klickspiel</small>
+      </button>
+
+      <button class="example" onclick="loadExample('python')">
+        <strong>🐍 Python</strong>
+        <small>Python-Beispiel</small>
+      </button>
+    </div>
+
+    <div class="modal-buttons" style="margin-top:17px">
+      <button class="btn" onclick="closeModal('examplesModal')">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW FILE MODAL -->
+
+<div class="modal-overlay" id="fileModal">
+  <div class="modal">
+    <h2>Neue Datei</h2>
+    <p>Gib deiner Datei einen Namen inklusive Dateiendung.</p>
+    <input id="newFileName" placeholder="z. B. about.html">
+    <div class="modal-buttons">
+      <button class="btn" onclick="closeModal('fileModal')">Abbrechen</button>
+      <button class="btn primary" onclick="createFile()">Erstellen</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+/* ==================================
+   WEBLAB CORE
+================================== */
+
+let files = {
+  "index.html": `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Hallo WebLab! 👋</h1>
+  <p>Deine erste Website funktioniert.</p>
+  <button onclick="sayHello()">Klick mich!</button>
+
+  <script src="script.js"><\/script>
+</body>
+</html>`,
+
+  "style.css": `body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #202431;
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+h1 {
+  color: #ff7a00;
+}
+
+button {
+  background: #ff7a00;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}`,
+
+  "script.js": `function sayHello() {
+  console.log("Hallo aus WebLab!");
+  alert("Deine Website funktioniert! 🚀");
+}`,
+
+  "main.py": `print("Hallo WebLab!")
+
+name = "Entwickler"
+print("Willkommen,", name)
+
+for i in range(5):
+    print("Zahl:", i)`
+};
+
+let activeFile = "index.html";
+let editor = null;
+let currentPanel = "console";
+let pyodide = null;
+let pythonLoading = false;
+let previewTimer = null;
+
+/* ==================================
+   EDITOR
+================================== */
+
+function getMode(filename) {
+  const ext = filename.split(".").pop().toLowerCase();
+
+  return {
+    html:"htmlmixed",
+    htm:"htmlmixed",
+    css:"css",
+    js:"javascript",
+    mjs:"javascript",
+    py:"python",
+    json:"javascript",
+    xml:"xml",
+    txt:"text/plain",
+    md:"markdown"
+  }[ext] || "text/plain";
+}
+
+function getLanguage(filename) {
+  return {
+    html:"HTML",
+    htm:"HTML",
+    css:"CSS",
+    js:"JavaScript",
+    mjs:"JavaScript",
+    py:"Python",
+    json:"JSON",
+    xml:"XML",
+    txt:"TEXT",
+    md:"MARKDOWN"
+  }[filename.split(".").pop().toLowerCase()] || "TEXT";
+}
+
+function initEditor() {
+  editor = CodeMirror(document.getElementById("editorContainer"), {
+    value:files[activeFile],
+    mode:getMode(activeFile),
+    theme:document.body.classList.contains("dark") ? "material-darker" : "default",
+    lineNumbers:true,
+    indentUnit:2,
+    tabSize:2,
+    lineWrapping:true,
+    autofocus:true,
+    extraKeys:{
+      "Cmd-S":saveProject,
+      "Ctrl-S":saveProject,
+      "Tab":function(cm) {
+        cm.replaceSelection("  ","end");
+      }
+    }
+  });
+
+  editor.on("change",function() {
+    files[activeFile] = editor.getValue();
+    document.getElementById("saveStatus").textContent = "Ungespeicherte Änderungen";
+
+    if(activeFile.endsWith(".html") || activeFile.endsWith(".css") || activeFile.endsWith(".js")) {
+      schedulePreview();
+    }
+  });
+
+  editor.on("cursorActivity",updateCursor);
+  updateCursor();
+}
+
+function updateCursor() {
+  if(!editor) return;
+
+  const pos = editor.getCursor();
+
+  document.getElementById("cursorPosition").textContent =
+    `Zeile ${pos.line+1} · Spalte ${pos.ch+1}`;
+}
+
+function switchFile(name) {
+  if(!files.hasOwnProperty(name)) return;
+
+  if(editor) {
+    files[activeFile] = editor.getValue();
+  }
+
+  activeFile = name;
+
+  editor.setOption("mode",getMode(name));
+  editor.setValue(files[name]);
+  editor.clearHistory();
+  editor.focus();
+
+  document.getElementById("currentFile").textContent = name;
+  document.getElementById("editorLanguage").textContent = getLanguage(name);
+  document.getElementById("saveStatus").textContent = "Bereit";
+
+  renderFileList();
+}
+
+function renderFileList() {
+  const list = document.getElementById("fileList");
+  list.innerHTML = "";
+
+  Object.keys(files).forEach(name => {
+    const ext = name.split(".").pop().toLowerCase();
+
+    const icons = {
+      html:"🌐",
+      css:"🎨",
+      js:"⚡",
+      py:"🐍",
+      json:"📋",
+      txt:"📄",
+      md:"📝",
+      xml:"📄"
+    };
+
+    const item = document.createElement("div");
+    item.className = "file" + (name === activeFile ? " active" : "");
+
+    const icon = document.createElement("span");
+    icon.className = "file-icon";
+    icon.textContent = icons[ext] || "📄";
+
+    const label = document.createElement("span");
+    label.className = "file-name";
+    label.textContent = name;
+
+    item.append(icon,label);
+    item.onclick = () => switchFile(name);
+
+    list.appendChild(item);
+  });
+}
+
+/* ==================================
+   FILE MANAGEMENT
+================================== */
+
+function addFile() {
+  document.getElementById("newFileName").value = "";
+  openModal("fileModal");
+  setTimeout(() => document.getElementById("newFileName").focus(),100);
+}
+
+function createFile() {
+  const name = document.getElementById("newFileName").value.trim();
+
+  if(!name || !/^[a-zA-Z0-9._-]+$/.test(name)) {
+    showToast("Ungültiger Dateiname!");
+    return;
+  }
+
+  if(files[name] !== undefined) {
+    showToast("Datei existiert bereits!");
+    return;
+  }
+
+  files[name] = "";
+
+  closeModal("fileModal");
+  switchFile(name);
+  showToast("Datei erstellt!");
+}
+
+function removeFile() {
+  if(Object.keys(files).length <= 1) {
+    showToast("Mindestens eine Datei muss bleiben.");
+    return;
+  }
+
+  if(!confirm(activeFile + " wirklich löschen?")) return;
+
+  delete files[activeFile];
+
+  activeFile = Object.keys(files)[0];
+
+  editor.setOption("mode",getMode(activeFile));
+  editor.setValue(files[activeFile]);
+
+  document.getElementById("currentFile").textContent = activeFile;
+  document.getElementById("editorLanguage").textContent = getLanguage(activeFile);
+
+  renderFileList();
+  refreshPreview();
+  showToast("Datei gelöscht!");
+}
+
+/* ==================================
+   SAVE / DOWNLOAD
+================================== */
+
+function saveProject() {
+  files[activeFile] = editor.getValue();
+
+  const data = {
+    name:document.getElementById("projectName").value,
+    files:files
+  };
+
+  try {
+    localStorage.setItem("weblab-project",JSON.stringify(data));
+    document.getElementById("saveStatus").textContent = "Gespeichert ✓";
+    showToast("Projekt lokal gespeichert!");
+  } catch(e) {
+    showToast("Speichern fehlgeschlagen: Speicher voll?");
+  }
+}
+
+function loadSavedProject() {
+  try {
+    const data = JSON.parse(localStorage.getItem("weblab-project"));
+
+    if(data && data.files && typeof data.files === "object" && Object.keys(data.files).length) {
+      files = data.files;
+      document.getElementById("projectName").value = data.name || "Mein Projekt";
+
+      activeFile = files["index.html"] !== undefined
+        ? "index.html"
+        : Object.keys(files)[0];
+    }
+  } catch(e) {
+    console.error("Projekt konnte nicht geladen werden.",e);
+  }
+}
+
+function downloadFile() {
+  const blob = new Blob([editor.getValue()],{type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = activeFile;
+  a.click();
+
+  URL.revokeObjectURL(url);
+  showToast("Datei heruntergeladen!");
+}
+
+async function copyCode() {
+  try {
+    await navigator.clipboard.writeText(editor.getValue());
+    showToast("Code kopiert!");
+  } catch(e) {
+    showToast("Kopieren nicht möglich. Browser-Berechtigung prüfen.");
+  }
+}
+
+async function exportZip() {
+  if(typeof JSZip === "undefined") {
+    showToast("ZIP-Bibliothek nicht geladen.");
+    return;
+  }
+
+  files[activeFile] = editor.getValue();
+
+  const zip = new JSZip();
+
+  Object.entries(files).forEach(([name,content]) => {
+    zip.file(name,content);
+  });
+
+  zip.file("README.txt",
+`WebLab Projekt
+==============
+
+Projekt: ${document.getElementById("projectName").value}
+
+Erstellt mit WebLab.
+
+Öffne index.html im Browser, um die Website zu starten.
+`);
+
+  try {
+    const blob = await zip.generateAsync({type:"blob"});
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = (document.getElementById("projectName").value || "weblab-project")
+      .replace(/[^a-zA-Z0-9_-]/g,"_") + ".zip";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+    showToast("ZIP erfolgreich erstellt!");
+  } catch(e) {
+    showToast("ZIP-Export fehlgeschlagen.");
+  }
+}
+
+/* ==================================
+   CODE FORMATTING
+================================== */
+
+function formatCode() {
+  const code = editor.getValue();
+  const ext = activeFile.split(".").pop().toLowerCase();
+
+  if(ext === "json") {
+    try {
+      editor.setValue(JSON.stringify(JSON.parse(code),null,2));
+      showToast("JSON formatiert!");
+    } catch(e) {
+      showToast("Ungültiges JSON.");
+    }
+    return;
+  }
+
+  if(ext === "html" || ext === "htm") {
+    const formatted = code
+      .replace(/>\s*</g,">\n<")
+      .split("\n")
+      .map(line => line.trim())
+      .join("\n");
+
+    editor.setValue(formatted);
+    showToast("HTML grundlegend formatiert!");
+    return;
+  }
+
+  showToast("Für diese Sprache ist kein Formatierer integriert.");
+}
+
+/* ==================================
+   PREVIEW ENGINE
+================================== */
+
+function schedulePreview() {
+  clearTimeout(previewTimer);
+
+  previewTimer = setTimeout(refreshPreview,500);
+}
+
+function refreshPreview() {
+  files[activeFile] = editor.getValue();
+
+  const html = files["index.html"] || "";
+  const css = files["style.css"] || "";
+  const js = files["script.js"] || "";
+
+  const frame = document.getElementById("preview");
+
+  const injected = `
+<style>${css.replace(/<\/style/gi,"<\\/style")}</style>
+
+<script>
+(function() {
+  const send = (type,args) => {
+    parent.postMessage({
+      source:"weblab",
+      type:type,
+      args:Array.from(args).map(x => {
+        try {
+          if(typeof x === "object") return JSON.stringify(x);
+          return String(x);
+        } catch(e) {
+          return String(x);
+        }
+      })
+    },"*");
+  };
+
+  ["log","warn","error","info"].forEach(type => {
+    const original = console[type].bind(console);
+
+    console[type] = function() {
+      send(type,arguments);
+      original(...arguments);
+    };
+  });
+
+  window.addEventListener("error",event => {
+    send("error",[event.message]);
+  });
+})();
+<\/script>
+
+<script>
+${JSON.stringify(js).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029")}
+<\/script>
+`;
+
+  let output;
+
+  if(html.includes("</body>")) {
+    output = html.replace("</body>",injected + "</body>");
+  } else {
+    output = html + injected;
+  }
+
+  frame.srcdoc = output;
+
+  document.getElementById("previewStatus").textContent = "● Aktualisiert";
+  document.getElementById("previewStatus").style.color = "var(--green)";
+
+  addLog("info","Vorschau aktualisiert.");
+}
+
+function runCode() {
+  files[activeFile] = editor.getValue();
+
+  if(activeFile.endsWith(".py")) {
+    runPython();
+    return;
+  }
+
+  refreshPreview();
+  showToast("Code ausgeführt!");
+}
+
+function openPreview() {
+  const html = buildPreviewHTML();
+
+  const blob = new Blob([html],{type:"text/html"});
+  const url = URL.createObjectURL(blob);
+
+  window.open(url,"_blank");
+}
+
+function buildPreviewHTML() {
+  const html = files["index.html"] || "";
+  const css = files["style.css"] || "";
+  const js = files["script.js"] || "";
+
+  const injected = `<style>${css.replace(/<\/style/gi,"<\\/style")}</style>
+<script>${js.replace(/<\/script/gi,"<\\/script") }<\/script>`;
+
+  return html.includes("</body>")
+    ? html.replace("</body>",injected+"</body>")
+    : html+injected;
+}
+
+/* ==================================
+   CONSOLE
+================================== */
+
+function addLog(type,message) {
+  const panel = document.getElementById("consolePanel");
+  const line = document.createElement("div");
+
+  line.className = "log " + (
+    type === "error" ? "error" :
+    type === "warn" ? "info" :
+    type === "info" ? "info" : ""
+  );
+
+  line.textContent = "[" + type.toUpperCase() + "] " + message;
+  panel.appendChild(line);
+  panel.scrollTop = panel.scrollHeight;
+}
+
+window.addEventListener("message",event => {
+  const data = event.data;
+
+  if(!data || data.source !== "weblab") return;
+
+  addLog(data.type,(data.args || []).join(" "));
+});
+
+function clearPanel() {
+  document.getElementById("consolePanel").innerHTML = "";
+  document.getElementById("pythonOutput").innerHTML = "";
+}
+
+function switchPanel(name,button) {
+  currentPanel = name;
+
+  document.querySelectorAll(".panel-tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  document.getElementById("consolePanel").style.display =
+    name === "console" ? "block" : "none";
+
+  document.getElementById("problemsPanel").style.display =
+    name === "problems" ? "block" : "none";
+
+  document.getElementById("pythonPanel").style.display =
+    name === "python" ? "block" : "none";
+}
+
+/* ==================================
+   PYTHON ENGINE
+================================== */
+
+async function loadPython() {
+  if(pyodide) return pyodide;
+
+  if(pythonLoading) {
+    while(pythonLoading) {
+      await new Promise(resolve => setTimeout(resolve,200));
+    }
+    if(pyodide) return pyodide;
+  }
+
+  pythonLoading = true;
+
+  try {
+    addLog("info","Python-Laufzeit wird geladen...");
+
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+
+    document.head.appendChild(script);
+
+    await new Promise((resolve,reject) => {
+      script.onload = resolve;
+      script.onerror = reject;
+    });
+
+    pyodide = await loadPyodide();
+
+    addLog("success","Python ist bereit!");
+    return pyodide;
+
+  } catch(e) {
+    addLog("error","Python konnte nicht geladen werden: "+e.message);
+    throw e;
+  } finally {
+    pythonLoading = false;
+  }
+}
+
+async function runPython() {
+  if(!activeFile.endsWith(".py")) {
+    showToast("Öffne zuerst eine .py-Datei.");
+    return;
+  }
+
+  switchPanel("python",document.querySelectorAll(".panel-tab")[2]);
+
+  const output = document.getElementById("pythonOutput");
+  output.innerHTML = "";
+
+  function printOutput(text,type="normal") {
+    const div = document.createElement("div");
+    div.style.whiteSpace = "pre-wrap";
+    div.style.color = type === "error" ? "var(--red)" : "var(--text)";
+    div.textContent = text;
+    output.appendChild(div);
+  }
+
+  try {
+    printOutput("Python wird gestartet...");
+
+    const py = await loadPython();
+
+    py.setStdout({batched:(text) => printOutput(text)});
+    py.setStderr({batched:(text) => printOutput(text,"error")});
+
+    await py.runPythonAsync(editor.getValue());
+
+    printOutput("✓ Ausführung abgeschlossen.","normal");
+    addLog("success","Python erfolgreich ausgeführt.");
+
+  } catch(e) {
+    printOutput(String(e),"error");
+    addLog("error","Python-Fehler: "+e.message);
+  }
+}
+
+/* ==================================
+   EXAMPLES
+================================== */
+
+function openExamples() {
+  openModal("examplesModal");
+}
+
+function loadExample(type) {
+  closeModal("examplesModal");
+
+  if(type === "website") {
+    files = {
+      "index.html":`<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meine Website</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>MY WEBSITE</nav>
+<main>
+<h1>Die Zukunft beginnt hier.</h1>
+<p>Eine moderne Website, gebaut mit WebLab.</p>
+<button onclick="alert('Willkommen!')">Mehr erfahren</button>
+</main>
+<script src="script.js"><\/script>
+</body>
+</html>`,
+      "style.css":`* {box-sizing:border-box}
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#111827;
+ color:white;
+}
+nav {
+ padding:25px 8%;
+ font-weight:bold;
+ color:#ff9638;
+}
+main {
+ min-height:80vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+}
+h1 {font-size:clamp(35px,7vw,65px)}
+p {color:#b6c0d0}
+button {
+ background:#ff7a00;
+ color:white;
+ border:0;
+ padding:14px 25px;
+ border-radius:9px;
+ cursor:pointer;
+}`,
+      "script.js":`console.log("Website gestartet!");`
+    };
+  }
+
+  if(type === "calculator") {
+    files = {
+      "index.html":`<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taschenrechner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="calculator">
+<h2>WebCalc</h2>
+<input id="display" readonly value="0">
+<div id="buttons"></div>
+</div>
+<script src="script.js"><\/script>
+</body>
+</html>`,
+      "style.css":`body {
+ background:#e9edf4;
+ font-family:Arial;
+ display:grid;
+ place-items:center;
+ min-height:100vh;
+ margin:0;
+}
+.calculator {
+ background:#202838;
+ padding:22px;
+ border-radius:18px;
+ width:min(300px,85vw);
+}
+h2 {color:white}
+input {
+ width:100%;
+ box-sizing:border-box;
+ padding:18px;
+ font-size:25px;
+ text-align:right;
+ border:0;
+ border-radius:8px;
+ margin-bottom:12px;
+}
+#buttons {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+button {
+ padding:17px 5px;
+ border:0;
+ border-radius:8px;
+ background:#364256;
+ color:white;
+ font-size:17px;
+ cursor:pointer;
+}
+button.operator {background:#ff7a00}
+`,
+      "script.js":`const display = document.getElementById("display");
+const buttons = document.getElementById("buttons");
+
+const keys = [
+"7","8","9","/",
+"4","5","6","*",
+"1","2","3","-",
+"0",".","C","+",
+"(",")","=",""
+];
+
+keys.forEach(key => {
+ if(!key) return;
+ const button = document.createElement("button");
+ button.textContent = key;
+ if("/*-+=".includes(key)) button.className="operator";
+ button.onclick = () => {
+  if(key === "C") {
+   display.value="0";
+  } else if(key === "=") {
+   try {
+    if(!/^[0-9+*/(). -]+$/.test(display.value)) throw Error();
+    const result = Function("return ("+display.value+")")();
+    if(!Number.isFinite(result)) throw Error();
+    display.value=String(result);
+   } catch(e) {
+    display.value="Fehler";
+   }
+  } else {
+   display.value=display.value==="0" ? key : display.value+key;
+  }
+ };
+ buttons.appendChild(button);
+});`
+    };
+  }
+
+  if(type === "game") {
+    files = {
+      "index.html":`<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klickspiel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game">
+<h1>⚡ Click Challenge</h1>
+<p>Klicke den Button so oft du kannst!</p>
+<h2 id="score">0</h2>
+<button id="click">KLICK!</button>
+<p>Zeit: <span id="time">10</span>s</p>
+<button id="start">Spiel starten</button>
+</div>
+<script src="script.js"><\/script>
+</body>
+</html>`,
+      "style.css":`body {
+ background:#151b2a;
+ color:white;
+ font-family:Arial;
+ display:grid;
+ place-items:center;
+ min-height:100vh;
+ margin:0;
+ text-align:center;
+}
+.game {padding:20px}
+h1 {color:#ff9638}
+#score {font-size:70px}
+button {
+ padding:15px 28px;
+ background:#ff7a00;
+ color:white;
+ border:0;
+ border-radius:10px;
+ cursor:pointer;
+ margin:8px;
+}`,
+      "script.js":`let score=0;
+let time=10;
+let playing=false;
+let timer;
+
+const scoreEl=document.getElementById("score");
+const timeEl=document.getElementById("time");
+const click=document.getElementById("click");
+
+click.disabled=true;
+
+document.getElementById("start").onclick=()=>{
+ if(playing) return;
+ score=0;
+ time=10;
+ playing=true;
+ click.disabled=false;
+ scoreEl.textContent=score;
+ timeEl.textContent=time;
+
+ timer=setInterval(()=>{
+  time--;
+  timeEl.textContent=time;
+  if(time<=0){
+   clearInterval(timer);
+   playing=false;
+   click.disabled=true;
+   alert("Spiel vorbei! Dein Ergebnis: "+score);
+  }
+ },1000);
+};
+
+click.onclick=()=>{
+ if(!playing) return;
+ score++;
+ scoreEl.textContent=score;
+};`
+    };
+  }
+
+  if(type === "python") {
+    files = {
+      "main.py":`# Mein erstes Python-Projekt
+
+name = "WebLab"
+print("Hallo", name)
+
+def addiere(a, b):
+    return a + b
+
+ergebnis = addiere(15, 27)
+
+print("15 + 27 =", ergebnis)
+
+for i in range(1, 6):
+    print("Durchlauf:", i)`
+    };
+  }
+
+  activeFile = Object.keys(files)[0];
+
+  editor.setOption("mode",getMode(activeFile));
+  editor.setValue(files[activeFile]);
+
+  document.getElementById("currentFile").textContent=activeFile;
+  document.getElementById("editorLanguage").textContent=getLanguage(activeFile);
+
+  renderFileList();
+  refreshPreview();
+
+  showToast("Beispiel geladen!");
+}
+
+/* ==================================
+   THEME
+================================== */
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+
+  if(editor) {
+    editor.setOption(
+      "theme",
+      document.body.classList.contains("dark") ? "material-darker" : "default"
+    );
+  }
+
+  try {
+    localStorage.setItem(
+      "weblab-theme",
+      document.body.classList.contains("dark") ? "dark" : "light"
+    );
+  } catch(e) {}
+}
+
+function loadTheme() {
+  try {
+    if(localStorage.getItem("weblab-theme")==="dark") {
+      document.body.classList.add("dark");
+    }
+  } catch(e) {}
+}
+
+/* ==================================
+   MODALS / TOASTS
+================================== */
+
+function openModal(id) {
+  document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+  showToast.timer=setTimeout(()=>{
+    toast.classList.remove("show");
+  },2500);
+}
+
+/* ==================================
+   STARTUP
+================================== */
+
+loadTheme();
+loadSavedProject();
+renderFileList();
+initEditor();
+
+refreshPreview();
+
+console.log("WebLab erfolgreich gestartet!");
+console.log("Version 1.0.0");
+</script>
+
+</body>
+</html>
