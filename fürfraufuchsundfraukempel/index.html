@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -127,19 +128,73 @@ header p {
 .media-frame img,
 .media-frame video {
   display: block;
-
   max-width: 100%;
   max-height: 100%;
-
   width: auto;
   height: auto;
-
   object-fit: contain;
   border-radius: 2px;
 }
 
 .media-frame video {
   background: #000;
+}
+
+/* Text-Zitate */
+
+.quote-container {
+  width: 100%;
+  height: 100%;
+  padding: 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+    radial-gradient(ellipse at top, #fffdf8, transparent 75%),
+    linear-gradient(135deg, #fffaf0, #f8eee3);
+
+  overflow-y: auto;
+}
+
+.quote-mark {
+  font-size: clamp(65px, 12vw, 110px);
+  line-height: .7;
+  color: #d9ad75;
+  font-family: Georgia, serif;
+  opacity: .8;
+  margin-bottom: 15px;
+}
+
+.quote-text {
+  max-width: 530px;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 3.5vw, 34px);
+  line-height: 1.55;
+  color: #8e4b40;
+  font-style: italic;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.quote-author {
+  margin-top: 30px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b28a63;
+}
+
+.quote-decoration {
+  margin-top: 22px;
+  color: #c99c63;
+  font-size: 17px;
+  letter-spacing: 8px;
 }
 
 /* Übergang */
@@ -279,6 +334,14 @@ footer {
   .caption p {
     font-size: 13px;
   }
+
+  .quote-container {
+    padding: 18px;
+  }
+
+  .quote-text {
+    font-size: clamp(17px, 5vw, 25px);
+  }
 }
 </style>
 </head>
@@ -301,8 +364,18 @@ footer {
     </button>
 
     <div class="media-frame" id="mediaFrame">
+
       <img id="image" alt="" hidden>
+
       <video id="video" controls playsinline preload="none" hidden></video>
+
+      <div class="quote-container" id="quote" hidden>
+        <div class="quote-mark">“</div>
+        <div class="quote-text" id="quoteText"></div>
+        <div class="quote-author" id="quoteAuthor"></div>
+        <div class="quote-decoration">✦ ❄ ✦</div>
+      </div>
+
     </div>
 
     <button class="arrow" id="next" aria-label="Nächstes Medium">
@@ -334,10 +407,16 @@ footer {
 
    type: "image" für Bilder
    type: "video" für Videos
+   type: "text" für Zitate und Texte
 
    src: Dateipfad oder Bild-/Video-URL
    title: Überschrift unter dem Medium
-   caption: Bildunterschrift / Beschreibung
+   caption: Beschreibung unter dem Medium
+
+   Bei Texten zusätzlich:
+
+   text: Der eigentliche Zitattext
+   author: Autor / Verfasser (optional)
 
    Du kannst beliebig viele Einträge hinzufügen!
 
@@ -367,10 +446,26 @@ const media = [
   },
 
   {
+    type: "text",
+    text: "Weihnachten ist keine Jahreszeit. Es ist ein Gefühl.",
+    author: "Ein Weihnachtsgedanke",
+    title: "Ein kleiner Weihnachtsgedanke",
+    caption: "Manchmal sind es die kleinen Dinge, die Weihnachten besonders machen."
+  },
+
+  {
     type: "image",
     src: "bilder/foto3.jpg",
     title: "Magischer Winterwald",
     caption: "Ein geheimnisvoller Wald mit verschneiten Tannen."
+  },
+
+  {
+    type: "text",
+    text: "Die schönsten Geschenke kann man nicht einpacken: Liebe, Zeit und gemeinsame Erinnerungen.",
+    author: "Unbekannt",
+    title: "Die schönsten Geschenke",
+    caption: "Was Weihnachten wirklich besonders macht."
   },
 
   {
@@ -395,6 +490,14 @@ const media = [
   },
 
   {
+    type: "text",
+    text: "Möge dein Weihnachten voller kleiner Wunder, großer Freude und unvergesslicher Momente sein.",
+    author: "Mit weihnachtlichen Grüßen",
+    title: "Weihnachtswünsche",
+    caption: "Ein Wunsch für eine wunderschöne Weihnachtszeit."
+  },
+
+  {
     type: "image",
     src: "bilder/foto6.jpg",
     title: "Weihnachtsgeschenke",
@@ -413,6 +516,10 @@ let current = 0;
 const image = document.getElementById("image");
 const video = document.getElementById("video");
 const frame = document.getElementById("mediaFrame");
+
+const quote = document.getElementById("quote");
+const quoteText = document.getElementById("quoteText");
+const quoteAuthor = document.getElementById("quoteAuthor");
 
 const titleElement = document.getElementById("captionTitle");
 const captionElement = document.getElementById("captionText");
@@ -456,7 +563,6 @@ function preload(index) {
 
     cache.set(index, img);
 
-    img.onload = () => {};
     img.onerror = () => {
       cache.delete(index);
       console.warn("Bild konnte nicht geladen werden:", item.src);
@@ -466,7 +572,6 @@ function preload(index) {
 
   } else if (item.type === "video") {
 
-    // Metadaten laden, aber nicht das gesamte Video.
     const vid = document.createElement("video");
 
     vid.preload = "metadata";
@@ -531,13 +636,18 @@ function showMedia(index) {
   video.removeAttribute("src");
   video.load();
   video.hidden = true;
+  video.onloadedmetadata = null;
+  video.onerror = null;
 
-  // Bild ausblenden
+  // Andere Medientypen ausblenden
   image.hidden = true;
+  quote.hidden = true;
 
   // Beschriftung
   titleElement.textContent = item.title || "";
   captionElement.textContent = item.caption || "";
+
+  /* BILD */
 
   if (item.type === "image") {
 
@@ -576,7 +686,11 @@ function showMedia(index) {
 
     }
 
-  } else if (item.type === "video") {
+  }
+
+  /* VIDEO */
+
+  else if (item.type === "video") {
 
     video.src = item.src;
     video.hidden = false;
@@ -600,10 +714,29 @@ function showMedia(index) {
 
     };
 
-    // Falls Metadaten noch nicht verfügbar sind
     video.load();
 
-  } else {
+  }
+
+  /* TEXT / ZITAT */
+
+  else if (item.type === "text") {
+
+    quoteText.textContent = item.text || "";
+    quoteAuthor.textContent = item.author || "";
+
+    // Autor nur anzeigen, wenn vorhanden
+    quoteAuthor.hidden = !item.author;
+
+    quote.hidden = false;
+
+    frame.classList.remove("changing");
+
+  }
+
+  /* UNBEKANNTER MEDIENTYP */
+
+  else {
 
     frame.classList.remove("changing");
 
