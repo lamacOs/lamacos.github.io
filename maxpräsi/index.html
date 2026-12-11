@@ -1,0 +1,1088 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weihnachten weltweit</title>
+
+<style>
+:root {
+  --navy: #142b43;
+  --green: #17604b;
+  --red: #bd3939;
+  --gold: #e8bb59;
+  --cream: #faf7ef;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: var(--navy);
+  color: #26313c;
+  overflow: hidden;
+}
+
+/* SCHNEEFLOCKEN */
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  opacity: 0.8;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 7px white;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(45px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+  }
+}
+
+/* PRÄSENTATION */
+
+.presentation {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide {
+  display: none;
+  position: relative;
+  width: min(1200px, 96vw);
+  height: min(675px, 94dvh);
+  background: var(--cream);
+  padding: 55px 65px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 15px 60px #0005;
+  animation: appear .65s ease;
+}
+
+.slide.active {
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(35px, 5vw, 65px);
+  line-height: 1.12;
+  color: var(--navy);
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: clamp(29px, 3.5vw, 43px);
+  color: var(--navy);
+  margin-bottom: 25px;
+}
+
+h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.subtitle {
+  font-size: 23px;
+  color: #687581;
+  line-height: 1.5;
+}
+
+.footer {
+  position: absolute;
+  bottom: 20px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  color: #77818a;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* TITELFOLIE */
+
+.cover {
+  justify-content: center;
+  background:
+    linear-gradient(90deg, #10243bdf, #10243b91),
+    url("https://prtimes.jp/i/6207/34/resize/d6207-34-873060-4.jpg")
+    center/cover;
+  color: white;
+}
+
+.cover .eyebrow {
+  color: var(--gold);
+}
+
+.cover h1 {
+  color: white;
+  font-size: clamp(48px, 7vw, 85px);
+  max-width: 750px;
+}
+
+.cover .subtitle {
+  color: #f5ead5;
+  max-width: 700px;
+}
+
+.cover-line {
+  width: 90px;
+  height: 5px;
+  background: var(--gold);
+  margin: 25px 0;
+}
+
+.cover .footer {
+  color: white;
+}
+
+/* KARTEN */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 20px;
+  flex: 1;
+}
+
+.cards.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 24px;
+  border-left: 6px solid var(--green);
+  box-shadow: 0 4px 18px #172b4310;
+  animation: cardIn .7s ease both;
+}
+
+.card:nth-child(2) { animation-delay: .12s; }
+.card:nth-child(3) { animation-delay: .24s; }
+.card:nth-child(4) { animation-delay: .36s; }
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card.red { border-color: var(--red); }
+.card.gold { border-color: var(--gold); }
+
+.card h3 { color: var(--green); }
+.card.red h3 { color: var(--red); }
+.card.gold h3 { color: #c18b26; }
+
+.card p, .card li {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+.card li {
+  margin-bottom: 9px;
+}
+
+/* BILDER */
+
+.photo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  background: #e6e3db;
+}
+
+.photo-caption {
+  font-size: 11px;
+  color: #77818a;
+  margin-top: 8px;
+}
+
+.photo-caption a {
+  color: var(--green);
+}
+
+/* LANDESFOLIEN */
+
+.country-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+}
+
+.country-layout .photo {
+  height: 100%;
+  max-height: 420px;
+}
+
+.country-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info {
+  padding: 17px 20px;
+  background: white;
+  border-left: 5px solid var(--green);
+  border-radius: 9px;
+}
+
+.info.red { border-color: var(--red); }
+.info.gold { border-color: var(--gold); }
+
+.info h3 {
+  color: var(--green);
+  font-size: 20px;
+}
+
+.info.red h3 { color: var(--red); }
+.info.gold h3 { color: #bd8c2c; }
+
+.info p {
+  font-size: 16px;
+}
+
+/* VERGLEICH */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 15px;
+  font-size: 15px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+  text-align: left;
+}
+
+th, td {
+  padding: 16px 13px;
+  border-bottom: 1px solid #e8e5de;
+}
+
+tr:nth-child(even) {
+  background: #f0eee7;
+}
+
+/* FAZIT */
+
+.final {
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+
+.final h1 {
+  max-width: 850px;
+}
+
+.final p {
+  max-width: 780px;
+  margin: 10px auto;
+}
+
+.star {
+  color: var(--gold);
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+  position: fixed;
+  bottom: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 30;
+  background: #ffffffee;
+  padding: 9px 16px;
+  border-radius: 40px;
+  box-shadow: 0 4px 20px #0003;
+}
+
+.navigation button {
+  border: none;
+  background: var(--navy);
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.navigation button:hover {
+  background: var(--green);
+}
+
+#counter {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  min-width: 55px;
+  text-align: center;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: var(--gold);
+  z-index: 40;
+  transition: width .4s;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+  .slide {
+    padding: 35px 25px 65px;
+    height: 96dvh;
+    overflow-y: auto;
+  }
+
+  .cards, .cards.three,
+  .country-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .country-layout .photo {
+    height: 190px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .photo {
+    height: 170px;
+  }
+
+  p { font-size: 16px; }
+
+  .footer {
+    display: none;
+  }
+
+  table {
+    font-size: 11px;
+  }
+
+  th, td {
+    padding: 9px 5px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+<div class="progress" id="progress"></div>
+
+<main class="presentation">
+
+<!-- FOLIE 1 -->
+<section class="slide active cover">
+  <div class="eyebrow">Eine Reise um die Welt</div>
+  <h1>Weihnachten<br>WELTWEIT</h1>
+  <div class="cover-line"></div>
+  <p class="subtitle">
+    Bräuche, Essen und besondere Traditionen
+    rund um die Welt
+  </p>
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>01</span>
+  </div>
+</section>
+
+<!-- FOLIE 2 -->
+<section class="slide">
+  <div class="eyebrow">01 | Einstieg</div>
+  <h2>Weihnachten – was wird gefeiert?</h2>
+  <p class="subtitle">
+    Weihnachten ist für Christinnen und Christen
+    das Fest der Geburt Jesu Christi.
+    Heute feiern es auch viele Menschen,
+    für die vor allem Familie und Gemeinschaft wichtig sind.
+  </p>
+
+  <div class="cards three">
+    <div class="card gold">
+      <h3>Familie</h3>
+      <p>Viele Menschen verbringen die Feiertage mit Familie oder Freunden.</p>
+    </div>
+
+    <div class="card">
+      <h3>Gemeinschaft</h3>
+      <p>Man besucht Gottesdienste, singt oder trifft sich zu einem Festessen.</p>
+    </div>
+
+    <div class="card red">
+      <h3>Traditionen</h3>
+      <p>Dekoration, Musik und Geschenke unterscheiden sich von Land zu Land.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>02</span>
+  </div>
+</section>
+
+<!-- FOLIE 3 -->
+<section class="slide">
+  <div class="eyebrow">02 | Deutschland</div>
+  <h2>Weihnachten in Deutschland</h2>
+
+  <div class="country-layout">
+    <div>
+      <img class="photo"
+        src="https://prtimes.jp/i/6207/34/resize/d6207-34-873060-4.jpg"
+        alt="Weihnachtsmarkt in Dresden"
+        onerror="this.style.display='none'">
+      <div class="photo-caption">
+        Weihnachtsmarkt Dresden –
+        <a href="https://prtimes.jp/main/html/rd/p/000000034.000006207.html" target="_blank">Bildquelle</a>
+      </div>
+    </div>
+
+    <div class="country-text">
+      <div class="info gold">
+        <h3>Die Adventszeit</h3>
+        <p>
+          Vier Adventssonntage, Adventskranz,
+          Adventskalender und Weihnachtsmärkte
+          mit Gebäck und Handwerk.
+        </p>
+      </div>
+
+      <div class="info red">
+        <h3>Heiligabend – 24. Dezember</h3>
+        <p>
+          Für viele Familien der wichtigste Abend.
+          Es gibt einen geschmückten Weihnachtsbaum
+          und die Bescherung.
+        </p>
+      </div>
+
+      <div class="info">
+        <h3>Die Feiertage</h3>
+        <p>
+          Am 25. und 26. Dezember gibt es
+          Familienbesuche und gemeinsames Essen.
+          Beliebt sind Gans, Kartoffelsalat mit Würstchen
+          oder Raclette.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>03</span>
+  </div>
+</section>
+
+<!-- FOLIE 4 -->
+<section class="slide">
+  <div class="eyebrow">03 | Deutschland</div>
+  <h2>Typisch deutsche Weihnachtsbräuche</h2>
+
+  <div class="cards">
+    <div class="card gold">
+      <h3>Weihnachtsbaum</h3>
+      <p>
+        Der geschmückte Tannenbaum steht in vielen
+        Wohnungen. Häufig hängen Kugeln,
+        Sterne und Lichter daran.
+      </p>
+    </div>
+
+    <div class="card red">
+      <h3>Nikolaustag</h3>
+      <p>
+        Am 6. Dezember stellen Kinder oft Schuhe
+        oder Stiefel vor die Tür. Über Nacht
+        gibt es kleine Süßigkeiten oder Geschenke.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Plätzchen backen</h3>
+      <p>
+        Vanillekipferl, Zimtsterne und
+        Ausstechplätzchen gehören für viele
+        zur Vorweihnachtszeit.
+      </p>
+    </div>
+
+    <div class="card gold">
+      <h3>Krippe und Lieder</h3>
+      <p>
+        Manche Familien stellen eine Krippe auf.
+        Weihnachtslieder werden zu Hause,
+        in Schulen oder in Kirchen gesungen.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>04</span>
+  </div>
+</section>
+
+<!-- FOLIE 5 -->
+<section class="slide">
+  <div class="eyebrow">04 | Ein Nachbarland</div>
+  <h2>Weihnachten in Österreich</h2>
+  <p class="subtitle">
+    Viele Bräuche ähneln denen in Deutschland –
+    es gibt aber auch regionale Besonderheiten.
+  </p>
+
+  <div class="country-layout" style="margin-top:20px">
+    <div>
+      <img class="photo"
+        src="https://hkrobild.com/img/s/v-10/p1235175678-4.jpg"
+        alt="Krampuslauf in Österreich"
+        onerror="this.style.display='none'">
+      <div class="photo-caption">
+        Krampuslauf –
+        <a href="https://www.meinbezirk.at/kufstein/c-lokales/am-05-dezember-ist-die-hoelle-los_a120004" target="_blank">Weitere Informationen</a>
+      </div>
+    </div>
+
+    <div class="country-text">
+      <div class="info red">
+        <h3>Christkind und Krampus</h3>
+        <p>
+          In vielen Regionen bringt das Christkind
+          die Geschenke. Rund um den 5. und
+          6. Dezember gibt es Nikolaus- und
+          Krampusbräuche.
+        </p>
+      </div>
+
+      <div class="info">
+        <h3>Krampusläufe</h3>
+        <p>
+          Krampusläufe gehören in manchen Orten
+          zur Adventszeit. Dabei ziehen verkleidete
+          Menschen durch die Straßen.
+        </p>
+      </div>
+
+      <div class="info gold">
+        <h3>Advent und Essen</h3>
+        <p>
+          Weihnachtsmärkte heißen oft
+          Christkindlmärkte. Beliebt sind Kekse,
+          Lebkuchen und Vanillekipferl.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>05</span>
+  </div>
+</section>
+
+<!-- FOLIE 6 -->
+<section class="slide">
+  <div class="eyebrow">05 | Nordeuropa</div>
+  <h2>Weihnachten in Schweden</h2>
+
+  <div class="country-layout">
+    <div>
+      <img class="photo"
+        src="https://images.squarespace-cdn.com/content/v1/56aa3705c21b862fcfdb0996/1481572741233-OQG9649PKOO8NQYQVU59/image-asset.jpeg"
+        alt="Luciafest in Schweden"
+        onerror="this.style.display='none'">
+      <div class="photo-caption">
+        Lucia-Prozession –
+        <a href="https://www.julieseestheworld.com/blog/2016/12/13/santa-lucia-a-swedish-tradition-of-lights" target="_blank">Bildquelle</a>
+      </div>
+    </div>
+
+    <div class="country-text">
+      <div class="info gold">
+        <h3>Luciafest – 13. Dezember</h3>
+        <p>
+          Lucia-Umzüge mit weißen Gewändern,
+          Kerzen und Liedern bringen Licht
+          in die dunkle Jahreszeit.
+        </p>
+      </div>
+
+      <div class="info red">
+        <h3>Julafton – 24. Dezember</h3>
+        <p>
+          Der Heiligabend ist der zentrale Familientag.
+          Viele Familien essen gemeinsam und schauen
+          traditionell eine bekannte Weihnachtssendung.
+        </p>
+      </div>
+
+      <div class="info">
+        <h3>Julbord</h3>
+        <p>
+          Das schwedische Weihnachtsbuffet kann
+          eingelegten Hering, Fleischbällchen,
+          Kartoffelgerichte und Weihnachtsschinken enthalten.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>06</span>
+  </div>
+</section>
+
+<!-- FOLIE 7 -->
+<section class="slide">
+  <div class="eyebrow">06 | Mittelamerika</div>
+  <h2>Weihnachten in Mexiko</h2>
+
+  <div class="country-layout">
+    <div>
+      <img class="photo"
+        src="https://wp.en.aleteia.org/wp-content/uploads/sites/2/2021/12/WEB3-Posada-PROCESSION-Wiki.jpg"
+        alt="Las Posadas in Mexiko"
+        onerror="this.style.display='none'">
+      <div class="photo-caption">
+        Las Posadas –
+        <a href="https://aleteia.org/2021/12/22/the-beloved-tradition-of-re-enacting-joseph-and-marys-search-for-shelter/" target="_blank">Bildquelle</a>
+      </div>
+    </div>
+
+    <div class="country-text">
+      <div class="info red">
+        <h3>Las Posadas</h3>
+        <p>
+          In den Tagen vor Weihnachten finden
+          vielerorts Posadas statt. Sie erinnern
+          an die Suche von Maria und Josef
+          nach einer Unterkunft.
+        </p>
+      </div>
+
+      <div class="info">
+        <h3>Musik und Festessen</h3>
+        <p>
+          Häufig gibt es festliche Treffen
+          mit Familie und Nachbarschaft.
+          Dazu gehören gemeinsames Singen
+          und Feiern.
+        </p>
+      </div>
+
+      <div class="info gold">
+        <h3>Typische Speisen</h3>
+        <p>
+          Typische Speisen können Tamales
+          oder Bacalao sein. In manchen Gegenden
+          gehören Piñatas zu den Feiern.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>07</span>
+  </div>
+</section>
+
+<!-- FOLIE 8 -->
+<section class="slide">
+  <div class="eyebrow">07 | Ostasien</div>
+  <h2>Weihnachten in Japan</h2>
+
+  <div class="country-layout">
+    <div>
+      <img class="photo"
+        src="https://byfood.b-cdn.net/api/public/assets/58573/content?optimizer=image"
+        alt="Weihnachtsbeleuchtung in Tokio"
+        onerror="this.style.display='none'">
+      <div class="photo-caption">
+        Weihnachtsbeleuchtung in Tokio –
+        <a href="https://www.byfood.com/blog/christmas-in-tokyo-p-785" target="_blank">Bildquelle</a>
+      </div>
+    </div>
+
+    <div class="country-text">
+      <div class="info">
+        <h3>Ein eher weltliches Fest</h3>
+        <p>
+          In Japan ist Weihnachten für viele
+          Menschen vor allem eine stimmungsvolle
+          Zeit. Straßen und Geschäfte werden
+          beleuchtet und dekoriert.
+        </p>
+      </div>
+
+      <div class="info red">
+        <h3>Weihnachtskuchen</h3>
+        <p>
+          Beliebt ist japanischer Weihnachtskuchen,
+          oft mit Erdbeeren.
+        </p>
+      </div>
+
+      <div class="info gold">
+        <h3>Besondere Gewohnheiten</h3>
+        <p>
+          Ein bekanntes modernes Essensmotiv
+          ist frittiertes Hähnchen.
+          Kleine Geschenke und festliche
+          Beleuchtung gehören für viele dazu.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>08</span>
+  </div>
+</section>
+
+<!-- FOLIE 9 -->
+<section class="slide">
+  <div class="eyebrow">08 | Vergleich</div>
+  <h2>Was ist ähnlich – was ist anders?</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Land</th>
+        <th>Wichtiger Zeitpunkt</th>
+        <th>Typischer Brauch</th>
+        <th>Besonderheit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Deutschland</td>
+        <td>24. Dezember</td>
+        <td>Bescherung</td>
+        <td>Adventskranz und Märkte</td>
+      </tr>
+      <tr>
+        <td>Österreich</td>
+        <td>24. Dezember</td>
+        <td>Christkind und Krampus</td>
+        <td>Christkindlmärkte</td>
+      </tr>
+      <tr>
+        <td>Schweden</td>
+        <td>13. & 24. Dezember</td>
+        <td>Luciafest und Julafton</td>
+        <td>Julbord</td>
+      </tr>
+      <tr>
+        <td>Mexiko</td>
+        <td>Vorweihnachtszeit</td>
+        <td>Las Posadas</td>
+        <td>Singen und Feiern</td>
+      </tr>
+      <tr>
+        <td>Japan</td>
+        <td>Dezember</td>
+        <td>Beleuchtung und Geschenke</td>
+        <td>Weihnachtskuchen</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info" style="margin-top:25px">
+    <p>
+      In allen Ländern spielen Gemeinschaft und
+      festliche Stimmung eine Rolle – die Bräuche
+      sind jedoch von Geschichte, Religion und
+      Kultur geprägt.
+    </p>
+  </div>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>09</span>
+  </div>
+</section>
+
+<!-- FOLIE 10 -->
+<section class="slide final">
+  <div class="star">✦ ✧ ✦</div>
+  <div class="eyebrow">Unser Fazit</div>
+  <h1>Weihnachten wird weltweit unterschiedlich gefeiert.</h1>
+
+  <p>
+    In Deutschland prägen Advent, Weihnachtsmärkte
+    und Heiligabend das Fest.
+    Andere Länder haben eigene Traditionen –
+    vom Luciafest in Schweden bis zu Las Posadas
+    in Mexiko.
+  </p>
+
+  <p>
+    <strong>
+      Die wichtigste Gemeinsamkeit:
+      Für viele Menschen ist Weihnachten
+      eine Zeit des Zusammenseins.
+    </strong>
+  </p>
+
+  <div class="cover-line"></div>
+  <h2 style="color:var(--green)">Vielen Dank fürs Zuhören!</h2>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>10</span>
+  </div>
+</section>
+
+<!-- FOLIE 11 -->
+<section class="slide">
+  <div class="eyebrow">09 | Zum Nachlesen</div>
+  <h2>Quellen und Hinweise</h2>
+
+  <p style="margin-bottom:20px">
+    Die Präsentation fasst verbreitete Bräuche zusammen.
+    Sie gelten nicht für jede Familie oder jede Region.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Deutschland</h3>
+      <p><a href="https://www.unesco.de/" target="_blank">Deutsche UNESCO-Kommission</a></p>
+      <p><a href="https://www.germany.travel/" target="_blank">Germany Travel</a></p>
+    </div>
+
+    <div class="card">
+      <h3>Schweden</h3>
+      <p><a href="https://sweden.se/" target="_blank">Sweden.se – Christmas in Sweden</a></p>
+    </div>
+
+    <div class="card">
+      <h3>Mexiko</h3>
+      <p><a href="https://visitmexico.com/" target="_blank">Visit Mexico</a></p>
+    </div>
+
+    <div class="card">
+      <h3>Japan und Allgemeines</h3>
+      <p><a href="https://www.japan.travel/" target="_blank">Japan National Tourism Organization</a></p>
+      <p><a href="https://www.britannica.com/topic/Christmas" target="_blank">Encyclopaedia Britannica</a></p>
+    </div>
+  </div>
+
+  <p style="margin-top:20px;color:var(--green);font-weight:bold">
+    Tipp: Ergänze auf der Titelfolie deinen Namen,
+    deine Klasse und das Datum.
+  </p>
+
+  <div class="footer">
+    <span>WEIHNACHTEN WELTWEIT</span>
+    <span>11</span>
+  </div>
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+<nav class="navigation">
+  <button onclick="previousSlide()" aria-label="Vorherige Folie">‹</button>
+  <span id="counter">1 / 11</span>
+  <button onclick="nextSlide()" aria-label="Nächste Folie">›</button>
+  <button onclick="toggleFullscreen()" aria-label="Vollbild" style="font-size:15px">⛶</button>
+</nav>
+
+<script>
+/* SCHNEEFLOCKEN ERZEUGEN */
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 75; i++) {
+  const flake = document.createElement("div");
+  flake.className = "snowflake";
+  flake.textContent = Math.random() > 0.5 ? "❄" : "❅";
+
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.fontSize = (8 + Math.random() * 17) + "px";
+  flake.style.animationDuration = (7 + Math.random() * 13) + "s";
+  flake.style.animationDelay = (-Math.random() * 20) + "s";
+  flake.style.opacity = 0.25 + Math.random() * 0.65;
+
+  snow.appendChild(flake);
+}
+
+/* FOLIENSTEUERUNG */
+
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function showSlide(index) {
+  current = Math.max(0, Math.min(index, slides.length - 1));
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === current);
+  });
+
+  document.getElementById("counter").textContent =
+    (current + 1) + " / " + slides.length;
+
+  document.getElementById("progress").style.width =
+    ((current + 1) / slides.length * 100) + "%";
+}
+
+function nextSlide() {
+  if (current < slides.length - 1) {
+    showSlide(current + 1);
+  }
+}
+
+function previousSlide() {
+  if (current > 0) {
+    showSlide(current - 1);
+  }
+}
+
+/* TASTATUR */
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "ArrowRight" || e.key === " ") {
+    e.preventDefault();
+    nextSlide();
+  }
+
+  if (e.key === "ArrowLeft") {
+    previousSlide();
+  }
+
+  if (e.key === "Home") {
+    showSlide(0);
+  }
+
+  if (e.key === "End") {
+    showSlide(slides.length - 1);
+  }
+});
+
+/* TOUCH-GESTEN */
+
+let touchStart = 0;
+
+document.addEventListener("touchstart", e => {
+  touchStart = e.changedTouches[0].screenX;
+}, {passive:true});
+
+document.addEventListener("touchend", e => {
+  const distance =
+    e.changedTouches[0].screenX - touchStart;
+
+  if (distance < -70) nextSlide();
+  if (distance > 70) previousSlide();
+}, {passive:true});
+
+/* VOLLBILD */
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+}
+
+showSlide(0);
+</script>
+
+</body>
+</html>
