@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
+<title>Weihnachten – Winter Wonderland</title>
+<style>
+:root{--navy:#071a35;--blue:#102b50;--ice:#dff4ff;--white:#f8fcff;--gold:#f4d58d;--muted:#b8cde0}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--navy);color:var(--white)}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 15% 15%,#244d75 0,transparent 42%),radial-gradient(ellipse at 85% 80%,#173b60 0,transparent 45%),linear-gradient(135deg,#06152d,#102d4d 60%,#071a35);z-index:-3}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.snowflake{position:absolute;top:-12px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.1}}
+.deck{height:100%;width:100%;position:relative}
+.slide{position:absolute;inset:0;padding:clamp(24px,5vw,76px) clamp(24px,7vw,110px) 100px;display:grid;align-content:center;gap:22px;opacity:0;visibility:hidden;transform:translateX(55px) scale(.985);transition:opacity .65s ease,transform .75s cubic-bezier(.2,.8,.2,1),visibility .75s;overflow-y:auto}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0) scale(1);z-index:2}
+.slide.exit-left{transform:translateX(-55px) scale(.985);opacity:0}
+.kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;font-weight:800}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(3.3rem,9vw,8.4rem);line-height:.96;letter-spacing:-.065em;max-width:1000px}h2{font-size:clamp(2.1rem,5vw,4.5rem);line-height:1.02;letter-spacing:-.045em}h3{font-size:clamp(1.15rem,2vw,1.55rem);color:#fff;margin-bottom:8px}
+.lead{font-size:clamp(1.1rem,2.2vw,1.65rem);line-height:1.5;color:#d9eaf7;max-width:850px}
+.gold{color:var(--gold)}.ice{color:#bdeaff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,42px);align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.panel{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055));border:1px solid rgba(220,242,255,.2);border-radius:24px;padding:clamp(18px,2.5vw,30px);backdrop-filter:blur(12px);box-shadow:0 18px 55px #00112655}
+.panel p,.panel li{color:#d7e8f5;line-height:1.55;font-size:clamp(.96rem,1.35vw,1.12rem)}
+ul{padding-left:1.2em;margin:12px 0 0}li{margin:.45em 0}
+.photo{width:100%;height:clamp(230px,38vh,440px);object-fit:cover;border-radius:26px;border:1px solid #dff4ff55;box-shadow:0 22px 60px #0006}
+.photo.tall{height:clamp(260px,48vh,500px)}
+.caption{font-size:.78rem;color:#a9c3d9;margin-top:8px}
+.tag{display:inline-flex;padding:8px 13px;border-radius:999px;border:1px solid #c5e9ff55;background:#c5e9ff14;color:#dff4ff;font-size:.85rem;margin:4px}
+.big-number{font-size:3rem;color:var(--gold);font-weight:800;line-height:1}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.timeline .panel{padding:18px}
+.timeline b{display:block;font-size:1.5rem;color:var(--gold);margin-bottom:8px}
+.quote{font-size:clamp(1.4rem,3vw,2.5rem);line-height:1.3;font-weight:650;max-width:950px}
+.controls{position:fixed;z-index:10;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 13px;border:1px solid #dff4ff40;border-radius:999px;background:#06162bdc;backdrop-filter:blur(16px)}
+button{border:0;color:#09203b;background:#dff4ff;border-radius:999px;padding:11px 17px;font-weight:800;cursor:pointer;transition:.2s}
+button:hover{background:#fff;transform:translateY(-2px)}button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+#counter{font-size:.9rem;color:#c6d9e9;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.progress{position:fixed;z-index:9;bottom:0;left:0;height:4px;background:linear-gradient(90deg,#9bdcff,#f4d58d);width:0;transition:width .4s}
+.source-list a{color:#bdeaff;text-decoration:none;border-bottom:1px solid #bdeaff66}
+.source-list a:hover{color:white}
+.icon{font-size:2.3rem;margin-bottom:12px}
+.center{text-align:center;justify-items:center}
+.center .lead{text-align:center}
+.note{font-size:.88rem;color:#a9c3d9}
+@media(max-width:760px){.slide{padding:28px 22px 100px;gap:16px}.grid2,.grid3{grid-template-columns:1fr}.photo{height:220px}.photo.tall{height:240px}.timeline{grid-template-columns:1fr 1fr}.panel{padding:17px}.controls{bottom:12px;gap:7px}button{padding:10px 13px}h1{font-size:clamp(3rem,16vw,5rem)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main class="deck" id="deck">
+<section class="slide active center">
+ <div class="kicker">Eine Reise durch die Weihnachtszeit</div>
+ <h1>Weihnachten<br><span class="gold">im Winter</span><br>Wonderland</h1>
+ <p class="lead">Bräuche, Geschichten, Essen und Weihnachtsstimmung – und wie Menschen auf der Welt feiern.</p>
+ <div><span class="tag">❄️ Winter</span><span class="tag">🕯️ Traditionen</span><span class="tag">🎄 Gemeinsamkeit</span></div>
+ <p class="note">Präsentation · Mit den Pfeiltasten oder den Buttons weiterblättern</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">01 · Überblick</div><h2>Was erwartet uns?</h2>
+ <div class="grid2">
+  <div class="panel"><ul><li>Was Weihnachten bedeutet</li><li>Die Weihnachtsgeschichte</li><li>Advent und seine Bräuche</li><li>So feiern viele Familien in Deutschland</li><li>Essen, Dekoration und Musik</li><li>Weihnachten in anderen Ländern</li><li>Werte und interessante Fakten</li></ul></div>
+  <img class="photo" src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1500&q=85" alt="Festlich geschmückter Weihnachtsbaum">
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">02 · Bedeutung</div><h2>Was ist Weihnachten?</h2>
+ <div class="grid2">
+  <div><p class="lead">Weihnachten ist ein Fest, das jedes Jahr im Dezember gefeiert wird. Für Christinnen und Christen steht die <b class="gold">Geburt von Jesus Christus</b> im Mittelpunkt.</p><p class="lead" style="margin-top:15px">Heute ist Weihnachten für viele Menschen außerdem eine Zeit für Familie, Freundschaft, Ruhe und gegenseitige Aufmerksamkeit.</p></div>
+  <img class="photo tall" src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=1200&q=85" alt="Weihnachtliche Lichter und Dekoration">
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">03 · Die Geschichte</div><h2>Die Weihnachtsgeschichte</h2>
+ <div class="grid2">
+  <img class="photo tall" src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1200&q=85" alt="Weihnachtliche Krippenszene">
+  <div class="panel"><p>Nach der biblischen Erzählung reisen Maria und Josef nach Bethlehem. Dort wird Jesus geboren und in eine Krippe gelegt, weil sie keinen passenden Platz zum Übernachten finden.</p><p style="margin-top:12px">Engel verkünden Hirten die Geburt. Später kommen Weise aus dem Morgenland, um das Kind zu besuchen.</p><p class="caption">Die Erzählung steht unter anderem im Lukasevangelium, Kapitel 2.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">04 · Wann?</div><h2>Die wichtigsten Weihnachtstage</h2>
+ <div class="timeline">
+  <div class="panel"><b>24.</b><h3>Heiligabend</h3><p>In Deutschland werden oft am Abend Geschenke ausgepackt und Familien kommen zusammen.</p></div>
+  <div class="panel"><b>25.</b><h3>1. Feiertag</h3><p>Der erste Weihnachtstag ist der eigentliche christliche Festtag der Geburt Jesu.</p></div>
+  <div class="panel"><b>26.</b><h3>2. Feiertag</h3><p>Ein weiterer Feiertag, den viele für Besuche und gemeinsame Zeit nutzen.</p></div>
+  <div class="panel"><b>6. Jan.</b><h3>Dreikönigstag</h3><p>In manchen Regionen ziehen Sternsinger von Haus zu Haus.</p></div>
+ </div>
+ <p class="note">Die konkreten Gewohnheiten unterscheiden sich je nach Familie und Region.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">05 · Vorfreude</div><h2>Die Adventszeit</h2>
+ <div class="grid2">
+  <div class="panel"><p class="lead">Die vier Sonntage vor Weihnachten heißen Adventssonntage. Das Wort „Advent“ bedeutet Ankunft.</p><ul><li>Viele Menschen schmücken ihre Wohnungen.</li><li>Es werden Plätzchen gebacken.</li><li>Weihnachtsmärkte öffnen.</li><li>Ein Adventskalender verkürzt das Warten.</li></ul></div>
+  <img class="photo" src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1400&q=85" alt="Adventskranz mit Kerzen">
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">06 · Tradition</div><h2>Der Adventskranz</h2>
+ <div class="grid2">
+  <img class="photo tall" src="https://images.unsplash.com/photo-1544273677-c433136021d4?auto=format&fit=crop&w=1200&q=85" alt="Kerzen und winterliche Dekoration">
+  <div><p class="lead">Ein Adventskranz besteht meistens aus Tannengrün und <b class="gold">vier Kerzen</b>.</p><div class="panel" style="margin-top:16px"><p>An jedem Adventssonntag wird eine weitere Kerze angezündet. So leuchten nach und nach alle vier.</p><p style="margin-top:10px">Der Brauch wird häufig mit dem Hamburger Theologen Johann Hinrich Wichern verbunden, der 1839 einen Kranz mit Kerzen verwendete.</p></div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">07 · Jeden Tag ein Türchen</div><h2>Der Adventskalender</h2>
+ <div class="grid2">
+  <div class="panel"><p>Ein Adventskalender hat meistens 24 Türchen – vom 1. bis zum 24. Dezember.</p><ul><li>Hinter den Türchen stecken oft Schokolade oder kleine Überraschungen.</li><li>Es gibt auch Kalender mit Geschichten, Rätseln oder Bildern.</li><li>Er macht die Wartezeit bis Heiligabend spannender.</li></ul></div>
+  <img class="photo" src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=1400&q=85" alt="Geschenkverpackungen und Weihnachtsdekoration">
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">08 · Dekoration</div><h2>Der Weihnachtsbaum</h2>
+ <div class="grid2">
+  <img class="photo tall" src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=85" alt="Geschmückter Weihnachtsbaum">
+  <div><p class="lead">Ein geschmückter Tannenbaum gehört für viele Familien fest zu Weihnachten.</p><div class="panel"><h3>Typischer Schmuck</h3><p>✨ Lichterketten oder Kerzen</p><p>⭐ Sterne und Kugeln</p><p>🎀 Schleifen und Figuren</p><p>🎁 Geschenke darunter</p></div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">09 · Der Abend</div><h2>Wie wird Heiligabend gefeiert?</h2>
+ <div class="grid2">
+  <div class="panel"><ol><li>Die Wohnung und der Baum werden vorbereitet.</li><li>Viele Familien essen gemeinsam.</li><li>Manche besuchen einen Weihnachtsgottesdienst.</li><li>Oft folgt die Bescherung.</li><li>Geschenke werden ausgepackt und der Abend klingt gemeinsam aus.</li></ol><p class="caption">Nicht jede Familie feiert gleich – manche haben ganz eigene Traditionen.</p></div>
+  <img class="photo" src="https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21b?auto=format&fit=crop&w=1400&q=85" alt="Gemütlich dekorierter Weihnachtstisch">
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">10 · Geschenke</div><h2>Wer bringt die Geschenke?</h2>
+ <div class="grid3">
+  <div class="panel"><div class="icon">🎅</div><h3>Weihnachtsmann</h3><p>Eine bekannte Figur mit rotem Mantel, die in vielen Regionen und Ländern Geschenke bringt.</p></div>
+  <div class="panel"><div class="icon">👼</div><h3>Christkind</h3><p>In vielen Familien, besonders in Teilen Deutschlands, übernimmt das Christkind die Bescherung.</p></div>
+  <div class="panel"><div class="icon">🎁</div><h3>Familientradition</h3><p>Manche Familien schenken sich gegenseitig etwas oder feiern ganz ohne große Bescherung.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">11 · Leckereien</div><h2>Was isst man an Weihnachten?</h2>
+ <div class="grid2">
+  <img class="photo tall" src="https://images.unsplash.com/photo-1514516870926-2059897f4f3f?auto=format&fit=crop&w=1200&q=85" alt="Weihnachtliches Gebäck">
+  <div class="panel"><h3>Beliebte Speisen und Süßigkeiten</h3><ul><li>Plätzchen und Zimtsterne</li><li>Lebkuchen und Spekulatius</li><li>Stollen</li><li>Gänsebraten oder andere Festessen</li><li>In manchen Familien Kartoffelsalat mit Würstchen</li></ul><p class="caption">Was auf den Tisch kommt, hängt stark von Region und Familie ab.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">12 · Weihnachtsmärkte</div><h2>Lichter, Buden und Musik</h2>
+ <div class="grid2">
+  <div><p class="lead">Auf Weihnachtsmärkten gibt es festliche Beleuchtung, Dekoration, Kunsthandwerk und viele Leckereien.</p><p class="lead" style="margin-top:14px">Sie sind Treffpunkte, an denen Menschen gemeinsam die Adventszeit genießen.</p></div>
+  <img class="photo tall" src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=85" alt="Stimmungsvoller Weihnachtsmarkt">
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">13 · Rund um die Welt</div><h2>Weihnachten in anderen Ländern</h2>
+ <div class="grid3">
+  <div class="panel"><div class="icon">🇸🇪</div><h3>Schweden</h3><p>Am 13. Dezember wird das Luciafest mit Lichtern und Liedern gefeiert.</p></div>
+  <div class="panel"><div class="icon">🇦🇺</div><h3>Australien</h3><p>Weihnachten liegt im Sommer. Manche feiern draußen oder am Strand.</p></div>
+  <div class="panel"><div class="icon">🇺🇸</div><h3>USA</h3><p>Viele Häuser werden mit Lichtern geschmückt; Strümpfe am Kamin sind bekannt.</p></div>
+ </div>
+ <p class="note">Das sind Beispiele – auch innerhalb eines Landes feiern Menschen unterschiedlich.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">14 · Musik</div><h2>Weihnachtslieder</h2>
+ <div class="grid2">
+  <img class="photo" src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1400&q=85" alt="Musikinstrument im warmen Licht">
+  <div class="panel"><p class="lead">Musik gehört für viele zur Weihnachtszeit.</p><ul><li>Weihnachtslieder werden zu Hause, in Schulen und in Kirchen gesungen.</li><li>Bekannte Lieder erzählen von Winter, Freude, Frieden oder der Weihnachtsgeschichte.</li><li>Musik schafft eine festliche Atmosphäre und verbindet Generationen.</li></ul></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">15 · Mehr als Geschenke</div><h2>Was ist vielen Menschen wichtig?</h2>
+ <div class="grid2">
+  <div class="panel"><p class="quote">„Es geht nicht nur darum, <span class="gold">was unter dem Baum liegt</span> – sondern auch darum, wer danebensteht.“</p><p style="margin-top:20px">Für viele stehen gemeinsame Zeit, Hilfsbereitschaft, Dankbarkeit und Frieden im Mittelpunkt.</p></div>
+  <img class="photo" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85" alt="Familie verbringt gemeinsam Zeit">
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">16 · Kleine Faktenrunde</div><h2>Schon gewusst?</h2>
+ <div class="grid3">
+  <div class="panel"><div class="big-number">4</div><h3>Kerzen</h3><p>Auf vielen Adventskränzen stehen vier Kerzen – eine für jeden Adventssonntag.</p></div>
+  <div class="panel"><div class="big-number">24</div><h3>Türchen</h3><p>Der klassische Adventskalender zählt die Tage bis Heiligabend.</p></div>
+  <div class="panel"><div class="big-number">1818</div><h3>„Stille Nacht“</h3><p>Das Lied wurde 1818 erstmals in Oberndorf bei Salzburg aufgeführt.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">17 · Zusammenfassung</div><h2>Weihnachten auf einen Blick</h2>
+ <div class="panel"><p class="lead">Weihnachten ist ein Fest mit religiöser Bedeutung und vielen kulturellen Traditionen.</p><ul><li>Christinnen und Christen feiern die Geburt Jesu.</li><li>Die Adventszeit bereitet auf Weihnachten vor.</li><li>Familien feiern mit eigenen Bräuchen, Essen, Musik und Dekoration.</li><li>In anderen Ländern gibt es unterschiedliche Traditionen.</li><li>Für viele zählen besonders Gemeinschaft, Freude und Hilfsbereitschaft.</li></ul></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">18 · Quellen</div><h2>Woher stammen die Informationen?</h2>
+ <div class="panel source-list">
+  <p>Die Inhalte wurden anhand dieser Informationsseiten zusammengestellt:</p>
+  <ul>
+   <li><a href="https://www.erzbistum-paderborn.de/themen-angebote/themenspecials/themenspecials-zum-kirchenjahr/weihnachten/" target="_blank" rel="noopener">Erzbistum Paderborn – Bedeutung, Geschichte und Bräuche</a></li>
+   <li><a href="https://www.ndr.de/geschichte/Weihnachten-und-Advent-Braeuche-und-ihre-Geschichte,weihnachten2098.html" target="_blank" rel="noopener">NDR – Advent und Weihnachten: Bräuche und ihre Geschichte</a></li>
+   <li><a href="https://www.goethe.de/ins/ph/de/kul/mag/20452116.html" target="_blank" rel="noopener">Goethe-Institut – Weihnachtsbräuche</a></li>
+   <li><a href="https://www.ekd.de/Weihnachten-10816.htm" target="_blank" rel="noopener">Evangelische Kirche in Deutschland – Weihnachten</a></li>
+   <li><a href="https://www.dw.com/downloads/41927389/nachrichten-mit-vokabeln-20171226-so-feiert-deutschland-weihnachtenmanuskript.pdf" target="_blank" rel="noopener">Deutsche Welle – So feiert Deutschland Weihnachten</a></li>
+  </ul>
+  <p style="margin-top:14px">Bilder: Unsplash-Bilddateien. Die Fotos werden beim Öffnen der Präsentation über das Internet geladen.</p>
+ </div>
+ <p class="note">Bildnachweise und Nutzungsbedingungen: Bitte die jeweilige Bildseite auf Unsplash prüfen, wenn die Präsentation veröffentlicht wird.</p>
+</section>
+
+<section class="slide center">
+ <div class="kicker">Das war's</div><h1 class="gold">Frohe<br>Weihnachten!</h1>
+ <p class="lead">Ich wünsche euch eine wunderschöne Weihnachtszeit. ❄️</p>
+ <div class="tag">🎄 Danke fürs Zuhören!</div>
+</section>
+</main>
+<div class="controls">
+ <button id="prev" aria-label="Vorherige Folie">←</button>
+ <span id="counter">1 / 19</span>
+ <button id="next" aria-label="Nächste Folie">Weiter →</button>
+</div>
+<div class="progress" id="progress"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let index=0;
+const counter=document.getElementById('counter'),progress=document.getElementById('progress');
+function show(n){
+ const old=index; index=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.classList.toggle('exit-left',i<index);});
+ counter.textContent=`${index+1} / ${slides.length}`;
+ progress.style.width=`${(index+1)/slides.length*100}%`;
+ document.getElementById('prev').disabled=index===0;
+ document.getElementById('next').textContent=index===slides.length-1?'Am Anfang ↺':'Weiter →';
+}
+document.getElementById('prev').addEventListener('click',()=>show(index-1));
+document.getElementById('next').addEventListener('click',()=>show(index===slides.length-1?0:index+1));
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(index+1)}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}
+ if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);
+});
+let startX=0;
+document.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>55)show(index+(dx<0?1:-1))},{passive:true});
+const snow=document.getElementById('snow');
+for(let i=0;i<55;i++){const f=document.createElement('span');f.className='snowflake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(8+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=(.25+Math.random()*.65);snow.appendChild(f)}
+show(0);
+</script>
+</body>
+</html>
