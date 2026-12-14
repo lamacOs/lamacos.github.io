@@ -24,6 +24,11 @@ body {
     linear-gradient(135deg, #fffaf0, #f8eee3, #fff9f0);
 }
 
+/* WICHTIG: Hidden-Elemente wirklich ausblenden */
+[hidden] {
+  display: none !important;
+}
+
 /* Weihnachtslichter */
 
 .lights {
@@ -86,6 +91,7 @@ header p {
   letter-spacing: 3px;
   font-size: 12px;
   text-transform: uppercase;
+  line-height: 1.8;
 }
 
 /* Galerie */
@@ -123,6 +129,8 @@ header p {
 
   overflow: hidden;
   position: relative;
+
+  transition: opacity .25s ease, transform .25s ease;
 }
 
 .media-frame img,
@@ -138,6 +146,8 @@ header p {
 
 .media-frame video {
   background: #000;
+  width: 100%;
+  max-height: 100%;
 }
 
 /* Text-Zitate */
@@ -202,10 +212,6 @@ header p {
 .media-frame.changing {
   opacity: .3;
   transform: scale(.98);
-}
-
-.media-frame {
-  transition: opacity .25s ease, transform .25s ease;
 }
 
 /* Pfeile */
@@ -307,6 +313,7 @@ footer {
 /* Mobil */
 
 @media(max-width: 600px) {
+
   header {
     padding-top: 55px;
   }
@@ -343,6 +350,7 @@ footer {
     font-size: clamp(17px, 5vw, 25px);
   }
 }
+
 </style>
 </head>
 
@@ -430,13 +438,14 @@ const media = [
     title: "Merry Christmas",
     caption: "Frohe Weihnachten für Frau Fuchs und Frau Kempel."
   },
-  
+
   {
     type: "image",
     src: "bilder/Gedicht Für Weihnachten-2.jpeg",
     title: "Ein Weihnachtsgedicht",
     caption: "Ein Weihnachtsgedicht für Frau Fuchs und Frau Kempel."
   },
+
 ];
 
 
@@ -612,6 +621,8 @@ function showMedia(index) {
         if (token === renderToken) {
           frame.classList.remove("changing");
           image.alt = "Bild konnte nicht geladen werden.";
+          captionElement.textContent =
+            (item.caption || "") + " (Bild konnte nicht geladen werden.)";
         }
       };
 
