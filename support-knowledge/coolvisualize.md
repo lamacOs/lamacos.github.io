@@ -4,124 +4,133 @@
 
 # coolvisualize – Support-Dokumentation
 
-- **Website-Name:** coolvisualize
-- **Vermuteter Zweck:** Browserbasierter Musik-Visualizer für macOS, der ein Hintergrundvideo, zeitgestempelte Lyrics, ein optionales Coverbild und eine animierte Kreis-Anzeige kombiniert.
-- **Quellcode-Pfad:** `coolvisualize`
-- **Datum der Erstellung:** 14.03.2025
-- **Hauptdatei:** `coolvisualize/index.html`
-- **Zusatzdatei:** `coolvisualize/shortcut.txt`
+**Website:** coolvisualize  
+**Vermuteter Zweck:** lokaler Musik-Visualizer für Lyrics, Hintergrundvideo, Coverbild und eine simulierte pulsierende Kreis-Animation. Optional kann eine Apple-Music-Playlist geöffnet werden.  
+**Quellcode-Pfad:** `coolvisualize`  
+**Datum der Erstellung:** 18.02.2025  
 
-> **Bestätigungsgrundlage:** Diese Dokumentation basiert auf den bereitgestellten Quellcode-Auszügen. Der Quellcode kann unvollständig sein. Funktionen, die sich daraus nicht eindeutig ergeben, sind entsprechend gekennzeichnet.
+> **Bestätigungsstand:** Die folgenden Funktionen wurden direkt aus dem Quellcode in `coolvisualize/index.html` abgeleitet. Details über die Inhalte des macOS-Kurzbefehls „Start“ sind im Quellcode nicht eindeutig erkennbar.
 
 ---
 
 ## 1. Überblick
 
-Bei **coolvisualize** handelt es sich um eine einzelne, lokal im Browser laufende Visualizer-Seite. Der Besucher kann:
+Bei **coolvisualize** handelt es sich um eine einzelne, clientseitig ausgeführte Weboberfläche. Sie dient dazu, Musik mit folgenden Elementen darzustellen:
 
-- ein Hintergrundvideo auswählen,
-- eine einzelne Lyrics-Datei laden,
-- einen Ordner mit mehreren Lyrics-Dateien auswählen,
-- ein optionales Coverbild festlegen,
-- die Farbe der Kreis-Animation ändern,
-- einen optionalen Apple-Music-Playlist-Link öffnen,
-- den Visualizer starten, pausieren und fortsetzen,
-- zwischen geladenen Lyrics-Dateien wechseln,
-- den Vollbildmodus aktivieren,
-- einen macOS-Kurzbefehl mit dem Namen **„Start“** aufrufen.
+- zeitlich synchronisierten Lyrics,
+- einem lokal ausgewählten Hintergrundvideo,
+- einem optionalen Coverbild,
+- einer fest wählbaren Animationsfarbe,
+- einer pulsierenden Kreis-Animation,
+- einer optional in Apple Music geöffneten Playlist.
 
-Die wichtigste Einschränkung: Der Visualizer ist offenbar für **macOS im Browser** konzipiert. Beim Start wird versucht, der macOS-Kurzbefehl **„Start“** über die_scheme `shortcuts://` aufzurufen.
+Die Seite arbeitet überwiegend lokal im Browser. Für Video, Cover und Lyrics werden Dateien vom Gerät des Besuchers verwendet.
+
+**Im Quellcode nicht eindeutig erkennbar:**
+
+- ob und in welchem Umfang Daten an einen Server übertragen werden,
+- welche genaue Funktion der eingebundene macOS-Kurzbefehl „Start“ ausführt,
+- ob der Kurzbefehl das Audio selbst startet, die Playlist steuert oder lediglich Apple Music öffnet,
+- ob eine Apple-Music-Wiedergabe automatisch mit den Lyrics synchronisiert wird.
+
+Der Quellcode enthält keine erkennbare Implementierung, die laufende Apple-Music-Wiedergabe automatisch mit den lokalen Lyrics zu synchronisieren. Die Lyrics werden anhand der lokalen Laufzeit beziehungsweise der Videolaufzeit gesteuert.
 
 ---
 
 ## 2. Voraussetzungen
 
-### 2.1 Unterstütztes Betriebssystem
+### Für die grundlegende Nutzung
 
-Die Anwendung versucht beim Klick auf **„▶ Alles starten“** einen macOS-Kurzbefehl aufzurufen:
+- Ein aktueller Browser mit Unterstützung für:
+  - lokale Dateiauswahl,
+  - HTML5-Video,
+  - JavaScript,
+  - optional Fullscreen.
+- Eine lokale Videodatei für die sichtbare Animation.
+- Eine oder mehrere lokale Lyrics-Dateien im Format `.lrc` oder `.lcr`.
 
-```text
-shortcuts://run-shortcut?name=Start
-```
+### Für den macOS-Kurzbefehl
 
-Daher ist für den vollständigen vorgesehenen Ablauf ein Mac mit installierter Kurzbefehle-App erforderlich.
+- Ein Apple-Betriebssystem mit Unterstützung für die im Quellcode verwendete `shortcuts://`-Verknüpfung.
+- Ein in den Apple-Kurzbefehlen eingerichteter und verfügbarer Kurzbefehl mit der Bezeichnung **„Start“**.
+- Der Kurzbefehl muss auf diesem Gerät beziehungsweise in der Apple-Shortcuts-App freigegeben sein.
 
-**Im Quellcode nicht eindeutig erkennbar:**
-
-- ob die Website unter Windows oder Linux abgesehen vom nicht ausführenden Kurzbefehl verwendet werden kann,
-- ob andere Browser den Aufruf zuverlässig an macOS übergeben,
-- welche genaue macOS- und Browser-Version benötigt wird.
-
-### 2.2 Apple-Music-Playlist-Link
-
-Der optionale Playlist-Link muss eine URL mit einem der folgenden Hostnamen verwenden:
-
-- `music.apple.com`
-- `itunes.apple.com`
-
-Andere Hostnamen werden abgelehnt.
-
-### 2.3 Unterstützte Lyrics-Formate
-
-Als Lyrics-Dateien werden nur Dateien mit folgenden Endungen erkannt:
-
-- `.lrc`
-- `.lcr`
-
-Die Endungen dürfen auch in Großschreibung angegeben werden. Die Dateinamen werden vor der Prüfung getrimmt, sodass versehentliche Leerzeichen am Ende toleriert werden.
-
-### 2.4 Unterstützte Video- und Bildformate
-
-Der Quellcode enthält keine technische Einschränkung auf bestimmte Video- oder Bildformate. Es wird lediglich der vom Browser unterstützte Medientyp verwendet.
-
-**Im Quellcode nicht eindeutig erkennbar:**
-
-- welche Videoformate alle Browser unterstützen,
-- ob MP4, WebM oder MOV in allen vorgesehenen Browsern gleich zuverlässig funktionieren,
-- ob Coverbilder in einem bestimmten Format erwartet werden.
+**Im Quellcode nicht eindeutig erkennbar:** Die vollständige Konfiguration des Kurzbefehls „Start“. Im Repository ist lediglich ein Verweis auf eine externe Shortcut-Ressource vorhanden. Deren Inhalt und mögliche Berechtigungen können aus dem gezeigten Quellcode nicht nachvollzogen werden.
 
 ---
 
 ## 3. Sichtbare Bereiche der Website
 
-### 3.1 Hauptanzeige
+### 3.1 Hintergrund
 
-Die Hauptanzeige ist dunkel gehalten und besteht aus mehreren fest positionierten Elementen:
+Die Website verwendet einen dunklen Seitenhintergrund. Oberhalb des Hintergrunds liegt eine leichte dunkle Schattierung, damit Texte und Bedienelemente besser lesbar bleiben.
 
-- **Coverbild oben links:**  
-  Zeigt das ausgewählte Coverbild. Ohne Auswahl bleibt der vorgesehene leere oder neutrale Bereich sichtbar.
+### 3.2 Coverbild oben links
 
-- **Titel und Statusanzeige oben links:**  
-  Der zunächst sichtbare Titel lautet **„lamacOs Visualizer“**.  
-  Direkt darunter befindet sich die Statusanzeige, die je nach Vorgang verschiedene Meldungen anzeigt, beispielsweise:
-  - „Bereit zum Starten“
-  - „… Lyrics-Datei(en) geladen“
-  - „Visualizer läuft“
-  - „Visualizer pausiert“
+Oben links befindet sich ein quadratisches Coverbild.
 
-- **Kreis oben rechts:**  
-  Ein farbiger Kreis bildet die visuelle Pulsanimation. Seine Farbe kann über die Einstellung **„Feste Animationsfarbe“** geändert werden.
+- Es ist zunächst ohne sichtbares Bild.
+- Nach Auswahl eines Coverbilds wird das gewählte Bild dort angezeigt.
+- Das Bild ist abgerundet und erhält einen Schatten.
 
-- **Lyrics in der Bildmitte:**  
-  Hier wird der aktuell zeitgestempelte Liedtext angezeigt. Beim Start oder vor dem ersten Zeitstempel bleibt der Bereich leer.
+### 3.3 Track-Anzeige
 
-- **Hintergrundvideo:**  
-  Das ausgewählte Video wird als Vollbild-Hintergrund verwendet und in einer Schleife wiedergegeben.
+Neben dem Coverbild steht zunächst:
 
-- **Fortschrittsanzeige am unteren Rand:**  
-  Ein schmaler, farbiger Balken zeigt den Fortschritt des Hintergrundvideos an. Die Anzeige beruht auf der Videolaufzeit, nicht auf der Lyrics-Zeit.
+**lamacOs Visualizer**
 
-### 3.2 Einstellungsbereich
+Darunter befindet sich eine Statusanzeige. Mögliche sichtbare Zustände sind unter anderem:
 
-Das mittig angeordnete Panel trägt die Überschrift:
+- „Bereit zum Starten“
+- „Lyrics-Datei(en) geladen“
+- „Keine Lyrics geladen“
+- „Visualizer läuft“
+- „Visualizer pausiert“
+- „Video konnte nicht automatisch starten.“
+- „Vollbild nicht verfügbar – bitte über das Browsermenü aktivieren.“
 
-**„🎵 Music Visualizer“**
+Sobald eine Lyrics-Datei ausgewählt wurde, wird hier der Dateiname der aktuell ausgewählten Lyrics-Datei angezeigt.
 
-Darunter stehen der Untertitel **„Deine Musik. Dein Video. Dein Style.“** sowie die Eingabefelder und Schaltflächen.
+### 3.4 Kreis-Animation oben rechts
 
-### 3.3 Werkzeugleiste
+Oben rechts befindet sich ein leuchtender Kreis.
 
-Nach dem Start wird am unteren Bildschirmrand eine Werkzeugleiste mit folgenden sichtbaren Schaltflächen eingeblendet:
+- Die Farbe entspricht der im Einstellungsbereich gewählten Animationsfarbe.
+- Während der Visualizer läuft, wird der Kreis regelmäßig vergrößert und wieder verkleinert.
+- Die Pulsbewegung ist zeitgesteuert und simuliert.
+- Sie analysiert im Quellcode nicht automatisch die tatsächliche Musik.
+
+**Bestätigt:** Die Pulsanimation ist simuliert und nicht an eine echte Audioanalyse gekoppelt.
+
+### 3.5 Lyrics-Anzeige
+
+In der Mitte der Seite wird der aktuelle Liedtext groß angezeigt.
+
+Vor dem Start steht dort:
+
+> Wähle deine Lyrics aus
+
+Bei einer laufenden Anzeige erscheinen dort die synchronisierten Textzeilen.
+
+### 3.6 Einstellungsbereich
+
+Beim ersten Aufruf ist ein mittig positioniertes Panel mit der Überschrift **„🎵 Music Visualizer“** sichtbar. Darunter befindet sich der Untertitel:
+
+> Deine Musik. Dein Video. Dein Style.
+
+Das Panel enthält:
+
+- das Eingabefeld **„Apple-Music-Playlist-Link (optional, öffnet zusätzlich die Playlist)“**,
+- die Dateiauswahl **„Hintergrundvideo auswählen“**,
+- die Dateiauswahl **„Einzelne Lyrics-Datei (.lrc oder .lcr)“**,
+- die Ordnerauswahl **„Lyrics-Ordner mit Unterordnern auswählen“**,
+- die Dateiauswahl **„Coverbild (optional)“**,
+- die Farbauswahl **„Feste Animationsfarbe“**,
+- die Schaltflächen **„▶ Alles starten“** und **„⛶ Vollbild“**.
+
+### 3.7 Untere Werkzeugleiste
+
+Nach dem Start wird das Einstellungsfenster ausgeblendet. Stattdessen erscheint am unteren Bildschirmrand eine Werkzeugleiste mit:
 
 - **„▶ Start“**
 - **„Ⅱ Pause“**
@@ -130,211 +139,188 @@ Nach dem Start wird am unteren Bildschirmrand eine Werkzeugleiste mit folgenden 
 - **„⚙“**
 - **„⛶ Vollbild“**
 
-Die Werkzeugleiste ist zunächst ausgeblendet.
+Die Schaltfläche **„⚙“** öffnet das Einstellungsfenster erneut.
+
+### 3.8 Queue-Anzeige
+
+Über der Werkzeugleiste wird der aktuelle Stand der Lyrics-Liste angezeigt, beispielsweise:
+
+> Lyrics 1 / 3 · 1/song.lrc
+
+Diese Information erscheint nur, wenn mindestens eine Lyrics-Datei geladen wurde.
+
+### 3.9 Fortschrittsanzeige
+
+Am unteren Seitenrand befindet sich eine dünne grüne Linie. Sie zeigt den Fortschritt des ausgewählten Videos an, sofern das Video eine gültige Dauer besitzt.
 
 ---
 
-## 4. Eingaben und ihre Ausgabe
+## 4. Unterstützte Dateiformate
 
-### 4.1 Apple-Music-Playlist-Link
+### 4.1 Lyrics
 
-#### Feld
+Bestätigt unterstützt werden:
 
-**„Apple-Music-Playlist-Link (optional, öffnet zusätzlich die Playlist)“**
+- `.lrc`
+- `.lcr`
 
-Dieses Feld ist als URL-Eingabefeld angelegt. Beispielhafte Platzhalterangabe:
+Die Endung wird unabhängig von Groß- und Kleinschreibung erkannt. Unerwartete Leerzeichen am Ende des Dateinamens werden beim Prüfen toleriert.
+
+Andere Dateitypen werden in der Lyrics-Auswahl ignoriert.
+
+### 4.2 LRC-Zeitstempel
+
+Der Parser erkennt Zeitstempel im Format:
 
 ```text
-https://music.apple.com/...
+[mm:ss]
+[mm:ss.x]
+[mm:ss.xxx]
 ```
 
-#### Funktion
-
-Beim Start wird der Link zusätzlich in einem neuen Browser-Tab geöffnet. Voraussetzung ist, dass der Hostname exakt `music.apple.com` oder `itunes.apple.com` lautet.
-
-#### Ausgabe
-
-- Bei einem gültigen Link: Öffnen der Apple-Music-Seite in einem neuen Tab.
-- Bei einem ungültigen Link: Meldung **„Bitte einen gültigen Apple-Music-Link eingeben.“**
-
-#### Hinweis
-
-Der Playlist-Link steuert im Quellcode nicht die Lyrics-Zeitsteuerung. Die Zeitsteuerung basiert ausschließlich auf den Zeitangaben innerhalb der geladenen LRC-/LCR-Dateien.
-
----
-
-### 4.2 Hintergrundvideo
-
-#### Feld
-
-**„Hintergrundvideo auswählen“**
-
-#### Bedienung
-
-1. Auf **„Hintergrundvideo auswählen“** klicken.
-2. Im Dateidialog ein Video auswählen.
-3. Das Video wird als lokale Vorschau geladen.
-4. Mit **„▶ Alles starten“** wird die Wiedergabe gestartet.
-
-#### Ausgabe
-
-- Das Video erscheint als Hintergrund.
-- Es wird in einer Schleife wiedergegeben.
-- Beim Start wird die Videowiedergabe auf den Anfang gesetzt.
-- Die Fortschrittsanzeige am unteren Rand wird mit dem Video fortgeschrieben.
-
-#### Fehlermeldung
-
-Wenn die automatische Videowiedergabe nicht startet, erscheint in der Statusanzeige:
-
-**„Video konnte nicht automatisch starten.“**
-
----
-
-### 4.3 Einzelne Lyrics-Datei
-
-#### Feld
-
-**„Einzelne Lyrics-Datei (.lrc oder .lcr)“**
-
-#### Bedienung
-
-1. Auf **„Einzelne Lyrics-Datei (.lrc oder .lcr)“** klicken.
-2. Eine `.lrc`- oder `.lcr`-Datei auswählen.
-3. Die Datei wird automatisch geladen.
-
-#### Ausgabe
-
-- Die Statusanzeige meldet die Anzahl der geladenen Lyrics-Dateien.
-- Die Infobox am unteren Rand zeigt die aktuelle Datei und ihre Position in der Liste.
-- Der Dateiname wird in der Titelanzeige dargestellt.
-- Die zeitgestempelten Textzeilen werden beim Start nacheinander angezeigt.
-
-#### Besonderheiten
-
-- Eine einzelne Datei bildet eine Queue mit einem Element.
-- Vor dem ersten Zeitstempel bleibt der Lyrics-Bereich leer.
-- Enthält die Datei keine gültigen Zeitstempel, erscheint:
-
-**„Keine zeitgestempelten Lyrics gefunden.“**
-
----
-
-### 4.4 Lyrics-Ordner
-
-#### Feld
-
-**„Lyrics-Ordner mit Unterordnern auswählen“**
-
-Dieses Feld verwendet die browsereigene Ordnerauswahl und kann mehrere Dateien auswählen.
-
-#### Bedienung
-
-1. Auf **„Lyrics-Ordner mit Unterordnern auswählen“** klicken.
-2. Einen Ordner auswählen.
-3. Die enthaltenen `.lrc`- und `.lcr`-Dateien werden geladen.
-
-#### Sortierung
-
-Die Dateien werden anhand ihres relativen Pfades natürlich numerisch sortiert. Dadurch entsteht beispielsweise folgende Reihenfolge:
+Der Doppelpunkt und ein optionaler Bruchteil können alternativ auch als Punkt verwendet werden. Beispiel:
 
 ```text
-1/song.lrc
-2/song.lrc
-10/song.lrc
+[00:12.50]Beispieltext
 ```
 
-statt:
+Mehrere Zeitstempel in derselben Zeile werden unterstützt. Der Text wird für jeden gefundenen Zeitstempel als eigener Eintrag in die Anzeige aufgenommen.
 
-```text
-1/song.lrc
-10/song.lrc
-2/song.lrc
-```
+Zeilen ohne Zeitstempel und ohne verwertbaren Text werden nicht angezeigt. Dateien ohne zeitgestempelte Lyrics gelten als geladen, zeigen jedoch:
 
-#### Ausgabe
+> Keine zeitgestempelten Lyrics gefunden.
 
-- Die Statusanzeige meldet die Anzahl der geladenen Lyrics-Dateien.
-- Die Infobox zeigt:
-  - die aktuelle Position,
-  - die Gesamtzahl,
-  - den relativen Pfad der aktuellen Datei.
+### 4.3 Video
 
-#### Besonderheiten
+Das Video wird über die übliche Browser-Dateiauswahl geladen. Die konkreten unterstützten Container- und Codec-Formate sind im Quellcode nicht ausdrücklich eingeschränkt. Sie hängen daher von der Unterstützung des verwendeten Browsers ab.
 
-- Dateien mit anderen Endungen werden ignoriert.
-- Doppelte relative Pfade werden nur einmal übernommen.
-- Eine einzelne nicht lesbare Datei verhindert im Quellcode nicht das Laden der übrigen Dateien.
-- Beim Einlesen werden relative Pfade normalisiert und für die Sortierung numerisch verglichen.
+### 4.4 Coverbild
 
----
-
-### 4.5 Coverbild
-
-#### Feld
-
-**„Coverbild (optional)“**
-
-#### Bedienung
-
-1. Auf **„Coverbild (optional)“** klicken.
-2. Ein Bild auswählen.
-3. Das Bild erscheint oben links in der Hauptanzeige.
-
-Das Coverbild ist optional. Ohne Auswahl wird kein spezieller Titel oder Interpret aus dem Cover abgeleitet.
-
----
-
-### 4.6 Feste Animationsfarbe
-
-#### Feld
-
-**„Feste Animationsfarbe“**
-
-Es handelt sich um ein Farbauswahlfeld. Der Standardwert ist:
-
-```text
-#55ff9b
-```
-
-#### Funktion
-
-Die gewählte Farbe steuert:
-
-- den Kreis oben rechts,
-- dessen Leuchteffekt,
-- die Fortschrittsanzeige am unteren Rand,
-- die Farbe der primären Startschaltfläche.
-
-#### Wichtiger Hinweis
-
-Die Farbe bleibt fest. Es gibt keine automatische, musikalische Farbwechsel- oder Farbzyklusfunktion.
-
-Die im Quellcode enthaltene Beschreibung der Kreis-Pulse als „simuliert“ ist bestätigt: Die Pulsanimation läuft in einem festen Intervall und basiert nicht auf einer echten Audioanalyse.
+Für das Coverbild wird ebenfalls eine lokale Datei verwendet. Das Quellcode-Limit für Bildgrößen und Bildformate ist nicht ausdrücklich festgelegt; dieDarstellung hängt von der Browserunterstützung ab.
 
 ---
 
 ## 5. Bedienung Schritt für Schritt
 
-## 5.1 Vorbereitung
+### Schritt 1: Hintergrundvideo auswählen
 
-1. Öffnen Sie die Website in einem aktuellen Browser.
-2. Wählen Sie bei Bedarf ein Hintergrundvideo aus.
-3. Wählen Sie entweder:
-   - eine einzelne `.lrc`-/`.lcr`-Datei oder
-   - einen Ordner mit einer oder mehreren solchen Dateien.
-4. Wählen Sie optional ein Coverbild.
-5. Passen Sie bei Bedarf die Animationsfarbe an.
-6. Tragen Sie optional einen gültigen Apple-Music-Playlist-Link ein.
+1. Öffnen Sie das mittig angezeigte Panel **„🎵 Music Visualizer“**.
+2. Wählen Sie unter **„Hintergrundvideo auswählen“** eine lokale Videodatei aus.
 
-## 5.2 Visualizer starten
+Die Datei wird für die Vorschau beziehungsweise Wiedergabe geladen. Im Quellcode ist kein Upload-Vorgang erkennbar.
+
+### Schritt 2: Coverbild auswählen
+
+1. Wählen Sie unter **„Coverbild (optional)“** ein lokales Bild aus.
+2. Das Bild erscheint sofort oben links.
+
+Der Schritt ist optional. Das Coverbild wird unabhängig vom Startvorgang angezeigt.
+
+### Schritt 3: Lyrics auswählen
+
+Es stehen zwei Möglichkeiten zur Verfügung.
+
+#### Einzelne Datei
+
+1. Wählen Sie unter **„Einzelne Lyrics-Datei (.lrc oder .lcr)“** eine Datei aus.
+2. Die Datei wird geladen und als einzelner Eintrag in die Lyrics-Liste aufgenommen.
+
+#### Ordner mit Unterordnern
+
+1. Wählen Sie unter **„Lyrics-Ordner mit Unterordnern auswählen“** einen Ordner aus.
+2. Alle enthaltenen `.lrc`- und `.lcr`-Dateien werden übernommen.
+3. Die Dateien werden anhand ihres relativen Pfades natürlich sortiert.
+
+Die Sortierung versteht numerische Bestandteile. Dadurch wird beispielsweise folgende Reihenfolge erzeugt:
+
+```text
+1/song.lrc
+2/song.lrc
+10/song.lrc
+```
+
+und nicht:
+
+```text
+1/song.lrc
+10/song.lrc
+2/song.lrc
+```
+
+Beim Einlesen der Dateien wird ein fehlerhafter Einzelfall nicht automatisch beendet. Eine nicht lesbare Datei wird übersprungen; die übrigen Dateien können weiterhin geladen werden.
+
+### Schritt 4: Animationsfarbe festlegen
+
+1. Öffnen Sie das Feld **„Feste Animationsfarbe“**.
+2. Wählen Sie eine Farbe.
+
+Die ausgewählte Farbe wird für:
+
+- die Kreis-Animation,
+- die Fortschrittsanzeige,
+- die Farbe der Schaltfläche **„▶ Alles starten“**
+
+verwendet.
+
+Die Farbe wechselt nicht automatisch. Die angezeigte Pulsbewegung bleibt ebenfalls fest in der gewählten Farbe.
+
+### Schritt 5: Optionalen Apple-Music-Link eingeben
+
+1. Geben Sie unter **„Apple-Music-Playlist-Link (optional, öffnet zusätzlich die Playlist)“** einen Apple-Music-Link ein.
+2. Das Feld akzeptiert URLs mit den Hostnamen:
+   - `music.apple.com`
+   - `itunes.apple.com`
+
+Das Eingabefeld steuert nicht die lokale Lyrics-Zeitsteuerung. Es dient ausschließlich dazu, beim Start zusätzlich die Playlist in einem neuen Browser-Tab zu öffnen.
+
+### Schritt 6: Alles starten
 
 1. Klicken Sie auf **„▶ Alles starten“**.
 2. Die Website versucht, den macOS-Kurzbefehl **„Start“** aufzurufen.
-3. Bei einem gültigen Playlist-Link öffnet sich zusätzlich die Apple-Music-Seite in einem neuen Tab.
-4. Die Website versucht, den Vollbildmodus zu aktivieren.
-5. Falls ein Video ausgewählt wurde, beginnt dessen Wiedergabe.
-6. Das Einstellungsfenster wird ausgeblendet.
-7. Die Werkzeugleiste erscheint am unteren Rand.
-8. Die Statusanzeige meldet **„Visualizer läuft“**.
-9. Die zeit
+3. Falls ein Playlist-Link eingetragen wurde, wird die Apple-Music-Seite zusätzlich in einem neuen Tab geöffnet.
+4. Der Browser versucht, in den Vollbildmodus zu wechseln.
+5. Das Video wird ab dem Beginn gestartet.
+6. Das Einstellungsfenster wird ausgeblendet und die Werkzeugleiste erscheint.
+
+macOS kann beim ersten Aufruf des Kurzbefehls eine Bestätigung anzeigen. Diese Bestätigung muss auf dem Apple-Gerät erteilt werden.
+
+---
+
+## 6. Bedienung während der laufenden Anzeige
+
+### 6.1 Start und Pause
+
+- **„▶ Start“** setzt eine pausierte Anzeige fort.
+- **„Ⅱ Pause“** hält Video, Lyrics-Zeitberechnung und Kreis-Animation an.
+
+Beim Pausieren wird die bereits verstrichene Zeit gespeichert. Beim Fortsetzen läuft die Lyrics-Anzeige ab dem gespeicherten Zeitpunkt weiter.
+
+### 6.2 Lyrics weiterschalten
+
+**„Lyrics weiter ⏭“** wechselt zur nächsten geladenen Lyrics-Datei.
+
+- Der Zeitpunkt der Lyrics-Anzeige wird auf null zurückgesetzt.
+- Der nächste Eintrag wird in der Queue-Anzeige und oben als aktueller Dateiname angezeigt.
+- Wenn bereits die letzte Datei aktiv ist, passiert nichts.
+
+### 6.3 Lyrics zurück
+
+**„⏮ Lyrics zurück“** wechselt zur vorherigen geladenen Lyrics-Datei.
+
+- Der Zeitpunkt der Lyrics-Anzeige wird auf null zurückgesetzt.
+- Wenn bereits die erste Datei aktiv ist, passiert nichts.
+
+### 6.4 Einstellungen öffnen
+
+Klicken Sie auf **„⚙“**, um das Einstellungsfenster erneut anzuzeigen.
+
+Die laufende Anzeige wird dabei nicht ausdrücklich pausiert.
+
+### 6.5 Vollbild
+
+Sie können den Vollbildmodus auf zwei Arten aktivieren:
+
+- über **„⛶ Vollbild“** im Einstellungsfenster,
+- über **„⛶ Vollbild“** in der unteren Werkzeugleiste.
+
+Nach erfolgreichem Wechsel lautet die
