@@ -109,8 +109,14 @@ header p {
   gap: 20px;
 
   .quote-container {
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
   justify-content: flex-start;
+
+  text-align: center;
+  overflow-y: auto;
 }
 }
 
@@ -186,6 +192,8 @@ header p {
 }
 
 .quote-text {
+  width: 100%;
+  text-align: center;
   max-width: 530px;
   font-family: Georgia, serif;
   font-size: clamp(20px, 3.5vw, 34px);
