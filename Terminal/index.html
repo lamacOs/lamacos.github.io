@@ -1,0 +1,1115 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lamacOS Studio</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+:root {
+  --bg:#f5f6f8;
+  --panel:#ffffff;
+  --text:#202124;
+  --muted:#858b96;
+  --border:#e7e9ed;
+  --accent:#ff7a00;
+  --hover:#f2f3f5;
+  --terminal:#17191e;
+  --terminal-text:#e5e7eb;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  height:100dvh;
+  overflow:hidden;
+}
+
+button,input,textarea {font:inherit}
+
+button {
+  border:0;
+  cursor:pointer;
+}
+
+.app {
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+
+header {
+  height:58px;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  gap:14px;
+  flex-shrink:0;
+}
+
+.logo {
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.logo span {color:var(--accent)}
+
+.header-right {
+  margin-left:auto;
+  display:flex;
+  gap:8px;
+}
+
+.btn {
+  background:var(--hover);
+  color:var(--text);
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:13px;
+}
+
+.btn.primary {
+  background:var(--accent);
+  color:white;
+}
+
+.btn:hover {filter:brightness(.96)}
+
+.workspace {
+  display:flex;
+  flex:1;
+  min-height:0;
+}
+
+.sidebar {
+  width:250px;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+
+.side-title {
+  padding:18px 16px 10px;
+  font-size:11px;
+  font-weight:800;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+.project-name {
+  padding:10px 16px;
+  font-size:13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.file-tree {
+  flex:1;
+  overflow:auto;
+  padding:5px 8px;
+}
+
+.file-row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px;
+  border-radius:6px;
+  font-size:13px;
+  cursor:pointer;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.file-row:hover,.file-row.active {
+  background:var(--hover);
+}
+
+.file-row.active {
+  color:var(--accent);
+  font-weight:600;
+}
+
+.file-row .name {
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.file-actions {
+  padding:12px;
+  border-top:1px solid var(--border);
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.file-actions button {
+  background:var(--hover);
+  border-radius:7px;
+  padding:9px;
+  flex:1;
+  font-size:12px;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.tabs {
+  height:42px;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  overflow-x:auto;
+  flex-shrink:0;
+}
+
+.tab {
+  height:100%;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 15px;
+  border-right:1px solid var(--border);
+  font-size:12px;
+  color:var(--muted);
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.tab.active {
+  color:var(--text);
+  border-bottom:2px solid var(--accent);
+}
+
+.editor {
+  flex:1;
+  min-height:0;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+
+.editor-toolbar {
+  background:var(--panel);
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+
+#editor {
+  flex:1;
+  width:100%;
+  resize:none;
+  border:0;
+  outline:0;
+  background:var(--panel);
+  color:var(--text);
+  padding:20px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;
+  line-height:1.7;
+  tab-size:2;
+}
+
+.welcome {
+  margin:auto;
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+
+.welcome h1 {
+  color:var(--text);
+  font-size:28px;
+}
+
+.terminal {
+  height:260px;
+  min-height:130px;
+  background:var(--terminal);
+  color:var(--terminal-text);
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid #333;
+  flex-shrink:0;
+}
+
+.terminal-head {
+  height:38px;
+  display:flex;
+  align-items:center;
+  padding:0 14px;
+  border-bottom:1px solid #30333a;
+  font-size:12px;
+  gap:10px;
+}
+
+.terminal-head button {
+  margin-left:auto;
+  background:transparent;
+  color:#aaa;
+}
+
+.terminal-output {
+  flex:1;
+  overflow:auto;
+  padding:12px 14px;
+  font-family:monospace;
+  font-size:12px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.terminal-input {
+  display:flex;
+  padding:10px 14px;
+  border-top:1px solid #30333a;
+  gap:9px;
+}
+
+.terminal-input span {color:#ff9b42}
+
+.terminal-input input {
+  flex:1;
+  min-width:0;
+  background:transparent;
+  border:0;
+  outline:0;
+  color:white;
+  font-family:monospace;
+  font-size:12px;
+}
+
+.status {
+  height:25px;
+  background:var(--accent);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  font-size:10px;
+  flex-shrink:0;
+}
+
+.mobile-nav {display:none}
+
+.empty {
+  color:var(--muted);
+  padding:20px;
+  text-align:center;
+  font-size:12px;
+}
+
+@media(max-width:700px) {
+  header {height:54px;padding:0 12px}
+  .logo {font-size:17px}
+  .header-right .desktop {display:none}
+
+  .workspace {position:relative}
+
+  .sidebar {
+    position:absolute;
+    inset:0;
+    width:100%;
+    z-index:5;
+    display:none;
+  }
+
+  .sidebar.show {display:flex}
+
+  .main {width:100%}
+
+  .terminal {height:35%;min-height:140px}
+
+  #editor {padding:13px;font-size:12px}
+
+  .mobile-nav {
+    display:flex;
+    height:52px;
+    background:var(--panel);
+    border-top:1px solid var(--border);
+    flex-shrink:0;
+  }
+
+  .mobile-nav button {
+    flex:1;
+    background:transparent;
+    color:var(--muted);
+    font-size:11px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:3px;
+  }
+
+  .mobile-nav button.active {color:var(--accent)}
+
+  .tabs {height:36px}
+  .editor-toolbar {padding:8px}
+  .btn {padding:8px;font-size:11px}
+}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">lamac<span>OS</span> Studio</div>
+  <div class="header-right">
+    <button class="btn desktop" onclick="document.getElementById('upload').click()">↑ Upload</button>
+    <button class="btn desktop" onclick="newFile()">+ Datei</button>
+    <button class="btn primary" onclick="downloadProject()">↓ Export</button>
+  </div>
+</header>
+
+<div class="workspace">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-title">EXPLORER</div>
+
+    <div class="project-name">
+      <span>📁</span>
+      <span id="projectName">Mein Projekt</span>
+    </div>
+
+    <div class="file-tree" id="fileTree"></div>
+
+    <div class="file-actions">
+      <button onclick="newFile()">+ Datei</button>
+      <button onclick="newFolder()">+ Ordner</button>
+      <button onclick="document.getElementById('upload').click()">↑ Upload</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="tabs" id="tabs">
+      <div class="tab active">⌘ Willkommen</div>
+    </div>
+
+    <div class="editor">
+
+      <div class="editor-toolbar">
+        <span id="currentFile">Willkommen</span>
+        <span style="margin-left:auto;color:var(--muted)" id="saveState">Bereit</span>
+        <button class="btn" onclick="saveCurrent()">Speichern</button>
+        <button class="btn" onclick="downloadCurrent()">Download</button>
+      </div>
+
+      <div class="welcome" id="welcome">
+        <div style="font-size:48px">⌘</div>
+        <h1>Willkommen in Studio.</h1>
+        <p>Deine Entwicklungsumgebung im Browser.</p>
+        <p>Erstelle eine Datei oder lade ein Projekt hoch.</p>
+        <button class="btn primary" onclick="newFile()">Datei erstellen</button>
+      </div>
+
+      <textarea id="editor" spellcheck="false"
+        placeholder="Wähle eine Datei aus..."
+        style="display:none"
+        oninput="editorChanged()"></textarea>
+
+    </div>
+
+    <section class="terminal">
+      <div class="terminal-head">
+        <span>⌘</span>
+        <b>TERMINAL</b>
+        <span style="color:#777">Browser Shell</span>
+        <button onclick="clearTerminal()">Löschen</button>
+      </div>
+
+      <div class="terminal-output" id="output">
+lamacOS Studio Terminal
+Browserbasierte Entwicklungsumgebung.
+Gib 'help' ein, um alle verfügbaren Befehle zu sehen.
+      </div>
+
+      <div class="terminal-input">
+        <span>➜</span>
+        <input id="command" placeholder="Befehl eingeben..."
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter')runCommand()">
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" onclick="showFiles()">📁<span>Files</span></button>
+  <button onclick="showEditor()">📝<span>Editor</span></button>
+  <button onclick="showTerminal()">⌘<span>Terminal</span></button>
+</nav>
+
+<div class="status">
+  <span>● Browser Workspace</span>
+  <span id="statusText">IndexedDB | Ready</span>
+</div>
+
+</div>
+
+<input type="file" id="upload" multiple hidden>
+<input type="file" id="folderUpload" webkitdirectory multiple hidden>
+
+<script>
+const DB_NAME = "lamacos-studio";
+let db;
+let files = {};
+let current = null;
+let cwd = "/";
+let history = [];
+let historyIndex = -1;
+let saveTimer;
+
+const $ = id => document.getElementById(id);
+
+function normalize(path) {
+  let parts = path.startsWith("/") ? [] : cwd.split("/").filter(Boolean);
+
+  for (let p of path.split("/")) {
+    if (!p || p === ".") continue;
+    if (p === "..") parts.pop();
+    else parts.push(p);
+  }
+
+  return "/" + parts.join("/");
+}
+
+function parent(path) {
+  let p = path.substring(0,path.lastIndexOf("/"));
+  return p || "/";
+}
+
+function basename(path) {
+  return path.split("/").filter(Boolean).pop() || "/";
+}
+
+function exists(path) {
+  return !!files[path];
+}
+
+function isDirectory(path) {
+  return files[path]?.type === "directory";
+}
+
+function initDB() {
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME,1);
+
+    request.onupgradeneeded = e => {
+      e.target.result.createObjectStore("workspace");
+    };
+
+    request.onsuccess = async e => {
+      db = e.target.result;
+
+      const tx = db.transaction("workspace","readonly");
+      const req = tx.objectStore("workspace").get("files");
+
+      req.onsuccess = () => {
+        files = req.result || {
+          "/": {type:"directory"},
+          "/hello.txt": {
+            type:"file",
+            content:"Willkommen bei lamacOS Studio!"
+          }
+        };
+
+        if(!files["/"]) files["/"]={type:"directory"};
+
+        resolve();
+      };
+    };
+
+    request.onerror = reject;
+  });
+}
+
+function persist() {
+  if(!db) return;
+
+  const tx = db.transaction("workspace","readwrite");
+  tx.objectStore("workspace").put(files,"files");
+
+  $("statusText").textContent = "Gespeichert";
+}
+
+function renderTree() {
+  const tree = $("fileTree");
+  tree.innerHTML = "";
+
+  const paths = Object.keys(files).filter(p=>p!=="/");
+
+  paths.sort((a,b)=>{
+    const da = isDirectory(a) ? 0 : 1;
+    const dbb = isDirectory(b) ? 0 : 1;
+    if(parent(a)===parent(b)) return da-dbb || a.localeCompare(b);
+    return a.localeCompare(b);
+  });
+
+  function renderDir(dir,depth=0) {
+    const children = paths.filter(p=>parent(p)===dir);
+
+    for(const path of children) {
+      const div = document.createElement("div");
+      div.className = "file-row" + (current===path?" active":"");
+      div.style.paddingLeft = (8+depth*15)+"px";
+
+      const icon = isDirectory(path) ? "📁" : getIcon(path);
+      div.innerHTML = `<span>${icon}</span>`;
+
+      const name = document.createElement("span");
+      name.className="name";
+      name.textContent=basename(path);
+
+      div.appendChild(name);
+
+      div.onclick = () => {
+        if(isDirectory(path)) {
+          cwd=path;
+          renderTree();
+        } else {
+          openFile(path);
+        }
+      };
+
+      div.oncontextmenu = e => {
+        e.preventDefault();
+        const action = prompt(
+          basename(path)+"\n1 = Umbenennen\n2 = Löschen"
+        );
+
+        if(action==="1") renameFile(path);
+        if(action==="2") deleteFile(path);
+      };
+
+      tree.appendChild(div);
+
+      if(isDirectory(path)) renderDir(path,depth+1);
+    }
+  }
+
+  renderDir("/");
+}
+
+function getIcon(path) {
+  const ext=path.split(".").pop().toLowerCase();
+  const icons={
+    html:"🌐",css:"🎨",js:"🟨",json:"📋",
+    java:"☕",gradle:"🐘",md:"📝",txt:"📄",
+    png:"🖼️",jpg:"🖼️",pdf:"📕"
+  };
+  return icons[ext] || "📄";
+}
+
+function openFile(path) {
+  if(!exists(path)||isDirectory(path)) return;
+
+  saveCurrent();
+
+  current=path;
+  $("welcome").style.display="none";
+  $("editor").style.display="block";
+
+  $("editor").value=files[path].content || "";
+  $("currentFile").textContent=path;
+  $("saveState").textContent="Geöffnet";
+
+  $("tabs").innerHTML="";
+  const tab=document.createElement("div");
+  tab.className="tab active";
+  tab.textContent=getIcon(path)+" "+basename(path);
+  $("tabs").appendChild(tab);
+
+  renderTree();
+  showEditor();
+}
+
+function saveCurrent() {
+  if(!current) return;
+
+  files[current].content=$("editor").value;
+  persist();
+
+  $("saveState").textContent="Gespeichert";
+}
+
+function editorChanged() {
+  $("saveState").textContent="Ungespeichert";
+
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(saveCurrent,500);
+}
+
+function newFile() {
+  const name=prompt("Dateiname:");
+  if(!name) return;
+
+  const path=normalize(name);
+
+  if(exists(path)) return alert("Datei existiert bereits.");
+
+  files[path]={
+    type:"file",
+    content:""
+  };
+
+  persist();
+  renderTree();
+  openFile(path);
+}
+
+function newFolder() {
+  const name=prompt("Ordnername:");
+  if(!name) return;
+
+  const path=normalize(name);
+
+  if(exists(path)) return alert("Existiert bereits.");
+
+  files[path]={type:"directory"};
+  persist();
+  renderTree();
+}
+
+function deleteFile(path) {
+  if(!confirm("Wirklich löschen?")) return;
+
+  Object.keys(files).filter(p=>p===path||p.startsWith(path+"/"))
+    .forEach(p=>delete files[p]);
+
+  if(current===path) current=null;
+
+  persist();
+  renderTree();
+
+  if(!current) {
+    $("editor").style.display="none";
+    $("welcome").style.display="block";
+  }
+}
+
+function renameFile(path) {
+  const name=prompt("Neuer Name:",basename(path));
+  if(!name) return;
+
+  const destination=parent(path)+"/"+name;
+
+  if(exists(destination)) return alert("Name bereits vergeben.");
+
+  const entries=Object.keys(files).filter(p=>p===path||p.startsWith(path+"/"));
+
+  entries.forEach(old=>{
+    const next=destination+old.slice(path.length);
+    files[next]=files[old];
+    delete files[old];
+  });
+
+  if(current===path) current=destination;
+
+  persist();
+  renderTree();
+
+  if(current) openFile(current);
+}
+
+$("upload").addEventListener("change",async e=>{
+  await importFiles([...e.target.files]);
+  e.target.value="";
+});
+
+$("folderUpload").addEventListener("change",async e=>{
+  await importFiles([...e.target.files]);
+  e.target.value="";
+});
+
+async function importFiles(list) {
+  for(const file of list) {
+    const path="/"+(file.webkitRelativePath||file.name);
+    const parts=path.split("/");
+    let dir="";
+
+    for(let i=1;i<parts.length-1;i++) {
+      dir+="/"+parts[i];
+      if(!files[dir]) files[dir]={type:"directory"};
+    }
+
+    const content=await file.text().catch(()=>"");
+
+    files[path]={
+      type:"file",
+      content,
+      size:file.size,
+      mime:file.type
+    };
+  }
+
+  persist();
+  renderTree();
+}
+
+function downloadCurrent() {
+  if(!current) return alert("Keine Datei geöffnet.");
+
+  const blob=new Blob([files[current].content||""],{
+    type:"text/plain;charset=utf-8"
+  });
+
+  downloadBlob(blob,basename(current));
+}
+
+function downloadBlob(blob,name) {
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function downloadProject() {
+  if(!window.JSZip) return alert("ZIP-Bibliothek nicht geladen. Bitte Internetverbindung prüfen.");
+
+  saveCurrent();
+
+  const zip=new JSZip();
+
+  for(const [path,data] of Object.entries(files)) {
+    if(path==="/") continue;
+
+    if(data.type==="directory") {
+      zip.folder(path.substring(1));
+    } else {
+      zip.file(path.substring(1),data.content||"");
+    }
+  }
+
+  const blob=await zip.generateAsync({type:"blob"});
+  downloadBlob(blob,"lamacos-project.zip");
+}
+
+function print(text,color) {
+  const output=$("output");
+  const line=document.createElement("div");
+  line.textContent=text;
+  if(color) line.style.color=color;
+  output.appendChild(line);
+  output.scrollTop=output.scrollHeight;
+}
+
+function clearTerminal() {
+  $("output").innerHTML="";
+}
+
+function tokenize(input) {
+  return input.match(/"[^"]*"|'[^']*'|\S+/g)?.map(x=>
+    x.replace(/^["']|["']$/g,"")
+  ) || [];
+}
+
+async function runCommand() {
+  const input=$("command").value.trim();
+  if(!input) return;
+
+  $("command").value="";
+  history.push(input);
+  historyIndex=history.length;
+
+  print("➜ "+input,"#ff9b42");
+
+  const args=tokenize(input);
+  const cmd=args.shift();
+
+  const path=args[0] ? normalize(args[0]) : cwd;
+
+  switch(cmd) {
+
+    case "help":
+      print(`
+Verfügbare Befehle:
+
+FILES
+  ls [path]          Dateien anzeigen
+  cd [path]          Ordner wechseln
+  pwd                Aktueller Ordner
+  cat <file>         Datei lesen
+  mkdir <name>       Ordner erstellen
+  touch <file>       Datei erstellen
+  rm <path>          Datei/Ordner löschen
+  mv <alt> <neu>     Umbenennen
+  write <file> <text> Datei schreiben
+
+PROJECT
+  tree               Verzeichnisbaum
+  clear              Terminal löschen
+  echo <text>        Text ausgeben
+  download <file>    Datei herunterladen
+
+EXECUTION
+  js <file>          JavaScript ausführen
+  gradle build       Nicht verfügbare Gradle-Laufzeit
+  java -version      Nicht verfügbare Java-Laufzeit
+
+  help               Hilfe
+      `);
+      break;
+
+    case "pwd":
+      print(cwd);
+      break;
+
+    case "ls": {
+      const dir=args[0]?normalize(args[0]):cwd;
+
+      if(!isDirectory(dir)) {
+        print("Kein Ordner: "+dir,"#ff6666");
+        break;
+      }
+
+      const children=Object.keys(files).filter(p=>p!=="/"&&parent(p)===dir);
+
+      print(children.map(p=>
+        (isDirectory(p)?"📁 ":"📄 ")+basename(p)
+      ).join("\n")||"(leer)");
+      break;
+    }
+
+    case "cd":
+      if(!args[0]) cwd="/";
+      else if(isDirectory(path)) cwd=path;
+      else print("Ordner nicht gefunden: "+path,"#ff6666");
+      renderTree();
+      break;
+
+    case "cat":
+      if(exists(path)&&!isDirectory(path))
+        print(files[path].content||"");
+      else print("Datei nicht gefunden.","#ff6666");
+      break;
+
+    case "mkdir":
+      if(!args[0]) {print("Verwendung: mkdir name");break;}
+      if(exists(path)) print("Existiert bereits.");
+      else {
+        files[path]={type:"directory"};
+        persist();
+        renderTree();
+        print("Ordner erstellt.");
+      }
+      break;
+
+    case "touch":
+      if(!args[0]) {print("Verwendung: touch datei");break;}
+      if(!exists(path)) {
+        files[path]={type:"file",content:""};
+        persist();
+        renderTree();
+      }
+      print("Datei bereit: "+path);
+      break;
+
+    case "rm":
+      if(!args[0]) {print("Verwendung: rm datei");break;}
+      if(exists(path)) {
+        Object.keys(files)
+          .filter(p=>p===path||p.startsWith(path+"/"))
+          .forEach(p=>delete files[p]);
+        persist();
+        renderTree();
+        print("Gelöscht.");
+      } else print("Nicht gefunden.");
+      break;
+
+    case "mv": {
+      if(args.length<2) {print("Verwendung: mv alt neu");break;}
+
+      const old=normalize(args[0]);
+      const dest=normalize(args[1]);
+
+      if(!exists(old)||exists(dest)) {
+        print("Quelle fehlt oder Ziel existiert.");
+        break;
+      }
+
+      const entries=Object.keys(files).filter(p=>p===old||p.startsWith(old+"/"));
+
+      entries.forEach(p=>{
+        files[dest+p.slice(old.length)]=files[p];
+        delete files[p];
+      });
+
+      persist();
+      renderTree();
+      print("Verschoben.");
+      break;
+    }
+
+    case "write": {
+      if(args.length<2) {print("Verwendung: write datei text");break;}
+      const p=normalize(args.shift());
+      files[p]={type:"file",content:args.join(" ")};
+      persist();
+      renderTree();
+      print("Geschrieben.");
+      break;
+    }
+
+    case "echo":
+      print(args.join(" "));
+      break;
+
+    case "clear":
+      clearTerminal();
+      break;
+
+    case "tree":
+      print(Object.keys(files).sort().join("\n"));
+      break;
+
+    case "download":
+      if(exists(path)&&!isDirectory(path)) {
+        downloadBlob(
+          new Blob([files[path].content||""]),
+          basename(path)
+        );
+      } else print("Datei nicht gefunden.");
+      break;
+
+    case "js":
+      if(!args[0]) {print("Verwendung: js datei.js");break;}
+
+      if(!exists(path)||isDirectory(path)) {
+        print("Datei nicht gefunden.");
+        break;
+      }
+
+      try {
+        const source=files[path].content||"";
+
+        // Isolierter Worker ohne DOM- oder Dateisystemzugriff.
+        const workerCode=`
+          self.onmessage=e=>{
+            try {
+              const logs=[];
+              const original=console.log;
+              console.log=(...a)=>logs.push(a.join(" "));
+              const result=(new Function(e.data))();
+              Promise.resolve(result).then(r=>{
+                self.postMessage({logs,result:String(r??"")});
+              }).catch(err=>self.postMessage({error:String(err)}));
+            } catch(err) {
+              self.postMessage({error:String(err)});
+            }
+          };
+        `;
+
+        const url=URL.createObjectURL(
+          new Blob([workerCode],{type:"text/javascript"})
+        );
+
+        const worker=new Worker(url);
+
+        worker.onmessage=e=>{
+          if(e.data.error) print(e.data.error,"#ff6666");
+          else {
+            e.data.logs.forEach(x=>print(x));
+            if(e.data.result) print(e.data.result);
+            if(!e.data.logs.length&&!e.data.result) print("Ausführung abgeschlossen.");
+          }
+          worker.terminate();
+          URL.revokeObjectURL(url);
+        };
+
+        worker.onerror=e=>{
+          print("JavaScript-Fehler: "+e.message,"#ff6666");
+          worker.terminate();
+          URL.revokeObjectURL(url);
+        };
+
+        worker.postMessage(source);
+        print("JavaScript wird ausgeführt...");
+      } catch(e) {
+        print(String(e),"#ff6666");
+      }
+      break;
+
+    case "gradle":
+    case "java":
+    case "javac":
+      print(
+        "Laufzeit nicht verfügbar: "+cmd+
+        "\nDiese Website besitzt keine native Java-/Gradle-Laufzeit."+
+        "\nEin echter Build benötigt eine externe JVM und Gradle-Installation.",
+        "#ff7777"
+      );
+      break;
+
+    default:
+      print("Unbekannter Befehl: "+cmd+"\nGib help ein.","#ff7777");
+  }
+}
+
+function showFiles() {
+  $("sidebar").classList.add("show");
+}
+
+function showEditor() {
+  $("sidebar").classList.remove("show");
+}
+
+function showTerminal() {
+  $("sidebar").classList.remove("show");
+  $("command").focus();
+}
+
+$("command").addEventListener("keydown",e=>{
+  if(e.key==="ArrowUp") {
+    historyIndex=Math.max(0,historyIndex-1);
+    $("command").value=history[historyIndex]||"";
+  }
+
+  if(e.key==="ArrowDown") {
+    historyIndex=Math.min(history.length,historyIndex+1);
+    $("command").value=history[historyIndex]||"";
+  }
+});
+
+initDB().then(()=>{
+  renderTree();
+  print("Workspace geladen.","#7dd3a5");
+}).catch(()=>{
+  print("Datenbank konnte nicht geladen werden.","#ff6666");
+});
+
+</script>
+</body>
+</html>
