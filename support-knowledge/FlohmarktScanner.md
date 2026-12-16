@@ -4,326 +4,283 @@
 
 # FlohmarktScanner – Support-Dokumentation
 
-- **Website:** FlohmarktScanner
-- **Vermuteter Zweck:** Eine Website mit dem Namen „FlohmarktScanner“, die vermutlich beim Auffinden oder Organisieren von Flohmarktangeboten unterstützt. Der vorliegende Quellcode-Auszug zeigt jedoch ausschließlich einen eingebetteten KI-gestützten Kundenservice. Die eigentlichen Scan-, Such- oder Angebotsfunktionen sind im Quellcode nicht eindeutig erkennbar.
-- **Quellcode-Pfad:** `FlohmarktScanner`
-- **Datum der Erstellung:** 31. März 2026
-- **Dokumentationsgrundlage:** `FlohmarktScanner/index.html`; der Quellcode-Auszug ist ausdrücklich gekürzt.
+**Website:** FlohmarktScanner  
+**Vermuteter Zweck:** Der Name lässt vermuten, dass die Website bei der Suche nach Flohmarktangeboten oder der Organisation von Flohmarktbesuchen unterstützt. Der vorliegende Quellcode-Auszug enthält jedoch überwiegend den eingebetteten Kundenservice-Chat; die eigentlichen Funktionen der Website sind **im Quellcode nicht eindeutig erkennbar**.  
+**Quellcode-Pfad:** `FlohmarktScanner/index.html`  
+**Datum der Erstellung:** 18.03.2025
+
+> **Hinweis zur Quellcodelage:** Der bereitgestellte Auszug ist gekürzt. Die nachfolgende Dokumentation beschreibt die sichtbaren und im gezeigten Code eindeutig erkennbaren Funktionen des Kundenservice-Chats. Aussagen über weitere Bereiche von FlohmarktScanner, eine Anmeldung, Suchfunktionen, Kontoverwaltung oder Preise sind nicht belegbar und werden daher nicht behauptet.
 
 ---
 
 ## 1. Überblick
 
-Der gezeigte Quellcode fügt in die Website einen fest positionierten Kundenservice ein. Besucher können diesen über eine runde grüne Schaltfläche öffnen und Fragen in einem Chat-Fenster einreichen.
+In `FlohmarktScanner/index.html` ist ein Kundenservice-Widget mit der Bezeichnung **„lamacHub Kundenservice“** und dem Untertitel **„KI-gestützter Support“** eingebunden.
 
-Der Kundenservice wird in der Oberfläche als **„lamacHub Kundenservice“** bezeichnet. Unter dieser Bezeichnung steht **„KI-gestützter Support“**.
+Der Support-Chat befindet sich standardmäßig geschlossen in der rechten unteren Ecke der Seite. Er kann über eine runde Schaltfläche mit einem Smiley-Symbol geöffnet werden.
 
-### Bestätigte Bestandteile
+### Bestätigte sichtbare Bestandteile
 
-- Öffnen und Schließen des Support-Chats
-- Eingabefeld für Nachrichten
-- Senden von Nachrichten
-- Anzeige eigener und serverseitiger Nachrichten
-- Anzeige eines Schreibindikators während der Antwort
-- Übergabe des Chatverlaufs an einen externen KI-Dienst
-- Darstellung formatierter Antworten mit verschiedenen Markdown-Elementen
-- Verlinkung von HTTP- und HTTPS-Adressen
-- Anpassung an kleinere Bildschirmgrößen
-- Berücksichtigung der Systemeinstellung für reduzierte Bewegung
-
-### Im Quellcode nicht eindeutig erkennbar
-
-Die folgenden Funktionen sind aus dem bereitgestellten Auszug nicht ersichtlich:
-
-- Inhalte und Bedienung der eigentlichen FlohmarktScanner-Seite
-- Suche nach Flohmarktangeboten
-- Standort- oder Regionsauswahl
-- Preise oder Benachrichtigungen
-- Anmeldung, Benutzerkonten oder Profile
-- Favoriten oder gespeicherte Angebote
-- Datenimport oder -export
-- Zahlungsfunktionen
-- Serverseitige Datenspeicherung
-- Bearbeitung oder Löschung bereits gesendeter Chatnachrichten
-- Weitere Kontaktmöglichkeiten
+- runde Schaltfläche **„💬“** zum Öffnen des Chats;
+- Chat-Fenster mit der Überschrift **„lamacHub Kundenservice“**;
+- Untertitel **„KI-gestützter Support“**;
+- Schaltfläche **„×“** zum Schließen;
+- begrenzter Nachrichtenverlauf mit scrollbarem Bereich;
+- Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**;
+- Pfeil-Schaltfläche zum Absenden der Nachricht;
+- Hinweis **„Hallo! Wie kann ich dir weiterhelfen?“**;
+- animierte Statusanzeige **„Kundenservice antwortet“** während eine Antwort verarbeitet wird.
 
 ---
 
-# 2. Voraussetzungen
+## 2. Voraussetzungen
 
-Für die sichtbare Support-Funktion gelten folgende bestätigte Voraussetzungen:
+Für die Nutzung des eingebetteten Chats benötigen Besucher:
 
-1. Die Seite muss in einem aktuellen Browser mit aktiviertem JavaScript geladen werden.
-2. Das Dokument muss die Elemente mit den IDs `lamac-ai`, `lamac-ai-window`, `lamac-ai-form` und `lamac-ai-input` enthalten.
-3. Für den Empfang einer Antwort muss eine Netzwerkverbindung zum im Quellcode konfigurierten externen Worker-Dienst bestehen.
-4. Für die Nutzung auf kleinen Bildschirmen wird zusätzlich CSS-Unterstützung für `100dvh` vorausgesetzt. Ältere Browser könnten das Chatfenster in diesen Fällen weniger passend darstellen.
+1. einen aktuellen Browser mit JavaScript-Unterstützung;
+2. eine Internetverbindung, sofern der Support tatsächlich über den im Code vorgesehenen externen Dienst antwortet;
+3. eine Bildschirmfläche, auf der das Chat-Fenster sinnvoll dargestellt werden kann.
 
-Es ist **im Quellcode nicht eindeutig erkennbar**, ob die eigentliche Website ohne JavaScript oder bei gestörter Netzwerkverbindung weiterhin nutzbar ist.
+Die Einbettung verwendet eine für alle Seiten bestimmte externe Worker-Adresse. Der konkrete Konfigurationswert wird aus Sicherheitsgründen nicht wiedergegeben.
 
----
-
-# 3. Sichtbare Bereiche der Website
-
-## 3.1 Kundenservice-Schaltfläche
-
-In der rechten unteren Ecke der Seite befindet sich eine feste runde grüne Schaltfläche mit einem Arm- und ausgestreckten Hand-Symbol.
-
-Die Schaltfläche dient zum Öffnen des Kundenservice-Chats.
-
-Auf kleinen Bildschirmen wird sie näher an den Rand des Browserfensters positioniert.
-
-### Bedienung
-
-1. Die Seite öffnen.
-2. Die grüne Schaltfläche unten rechts anklicken.
-3. Der Kundenservice öffnet sich unmittelbar über der Schaltfläche.
+Ob der Dienst ohne Konto, Anmeldung oder andere Berechtigung nutzbar ist, ist **im Quellcode nicht eindeutig erkennbar**. Im sichtbaren Bereich gibt es jedoch weder ein Anmeldefeld noch eine Anforderung, sich auszuweisen.
 
 ---
 
-## 3.2 Kundenservice-Fenster
+## 3. Sichtbare Bereiche der Website
 
-Das geöffnete Fenster trägt die Überschrift:
+## 3.1 Hauptbereich von FlohmarktScanner
 
-- **„lamacHub Kundenservice“**
-- **„KI-gestützter Support“**
+Der bereitgestellte Auszug zeigt keinen eindeutig lesbaren normalen Seiteninhalt von FlohmarktScanner. Daher sind folgende Informationen nicht belegbar:
 
-Es besitzt:
+- Art der Startseite;
+- Navigationseinträge;
+- Suchfunktion;
+- Filter oder Kategorien;
+- Angebotsdarstellung;
+- Konto- oder Profilbereich;
+- Favoriten oder Merkliste;
+- Kontaktmöglichkeiten;
+- Footer oder Datenschutzerklärung.
 
-- einen Kopfbereich,
-- einen scrollbaren Nachrichtenbereich,
-- ein Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**,
-- eine runde Senden-Schaltfläche mit einem Pfeilsymbol,
-- eine Schließen-Schaltfläche mit dem Zeichen **„×“**.
+Diese Bereiche sollten nicht als Bestandteil der Website vorausgesetzt werden.
 
-Die Breite und Höhe des Fensters werden an die verfügbare Bildschirmgröße angepasst. Auf Mobilgeräten nimmt es fast die gesamte Breite ein.
+## 3.2 Öffnungsschaltfläche
 
----
+In der rechten unteren Ecke befindet sich eine feste runde grüne Schaltfläche mit dem Smiley-Symbol **„💬“**.
 
-## 3.3 Nachrichtenbereich
+Sie dient zum Öffnen des Kundenservice-Fensters. Der HTML-Zugriffsname lautet `lamac-ai-open`; die sichtbare Bezeichnung der Schaltfläche ist das Smiley-Symbol.
 
-Zu Beginn ist im Chat eine Begrüßung des Dienstes sichtbar:
+## 3.3 Chat-Fenster
 
-> Hallo! Wie kann ich dir weiterhelfen?
+Beim Öffnen erscheint ein Fenster mit der Überschrift **„lamacHub Kundenservice“** und dem Untertitel **„KI-gestützter Support“**.
 
-Der Bereich ist scrollbar. Neue Nachrichten werden automatisch am unteren Rand angezeigt.
+Das Fenster enthält:
 
-### Nachrichtentypen
+- einen Kopfbereich;
+- eine Schaltfläche **„×“** zum Schließen;
+- einen Nachrichtenbereich;
+- ein Eingabeformular mit Textfeld und Sendeschaltfläche.
 
-- **Eigene Nachrichten** erscheinen rechts in einem hellgrünen Bereich.
-- **Antworten des Kundenservice** erscheinen links in einem weißen Bereich.
-- Während die Antwort vorbereitet wird, ist links eine Animation mit drei Punkten sichtbar. Sie dient als Statusanzeige und hat die Bezeichnung **„Kundenservice antwortet“**.
+Die Größe wird an die verfügbare Bildschirmbreite angepasst. Auf kleinen Bildschirmen wird das Fenster fast über die gesamte Breite dargestellt.
 
-Die Chat-Historie wird im Browser für die laufende Sitzung gespeichert und bei weiteren Anfragen an den Supportdienst übermittelt. Wie lange sie serverseitig erhalten bleibt, ist **im Quellcode nicht eindeutig erkennbar**.
+## 3.4 Nachrichtenbereich
 
----
+Der Nachrichtenbereich zeigt:
 
-## 3.4 Eingabefeld
+- die Begrüßung **„Hallo! Wie kann ich dir weiterhelfen?“**;
+- spätere Nachrichten des Besuchers;
+- Antworten des Kundenservice;
+- während der Verarbeitung eine animierte Statusanzeige.
 
-Das Eingabefeld trägt den Platzhalter:
+Der Bereich ist scrollbar. Nach dem Hinzufügen einer Nachricht wird automatisch zum unteren Ende gescrollt.
 
-> Nachricht schreiben …
+Die Statusanzeige ist mit **„Kundenservice antwortet“** ausgezeichnet und zeigt drei animierte Punkte. Sie signalisiert, dass der Kundenservice gerade eine Antwort verarbeitet.
 
-Bestätigte Eigenschaften:
+## 3.5 Eingabe- und Sendebereich
 
-- Es ist erforderlich; eine leere Nachricht kann nicht abgeschickt werden.
-- Die maximale Länge beträgt **1.800 Zeichen**.
-- Der Browserverlauf wird für dieses Feld nicht automatisch gespeichert.
-- Der Fokuszustand ist grün hervorgehoben.
+Am unteren Rand des Chat-Fensters befindet sich ein Eingabefeld mit dem Platzhalter **„Nachricht schreiben …“**.
 
----
+Zusätzliche Eigenschaften:
 
-## 3.5 Senden-Schaltfläche
-
-Rechts neben dem Eingabefeld befindet sich eine grüne runde Schaltfläche mit einem Pfeilsymbol.
-
-Während eine Anfrage verarbeitet wird, wird die Schaltfläche deaktiviert. Dadurch kann der Kundenservice parallel keine weitere Nachricht verarbeiten.
-
----
-
-## 3.6 Schließen-Schaltfläche
-
-Im Kopfbereich befindet sich oben rechts die Schaltfläche **„×“** mit derARIA-Beschriftung **„Chat schließen“**.
-
-Nach dem Schließen wird der Chat ausgeblendet. Er kann über die grüne Schaltfläche am rechten unteren Rand erneut geöffnet werden.
-
-Ob beim erneuten Öffnen der bisherige Chatverlauf wieder sichtbar ist, ist im gekürzten Quellcode nicht vollständig erkennbar. Der Code legt die Historie jedoch in einer Variablen ab, was eine erneute Nutzung innerhalb derselben Seiten Sitzung nahelegt. Dies ist eine **begründete Vermutung**, keine vollständig bestätigte Aussage.
+- Das Feld ist erforderlich.
+- Die maximale Länge beträgt 1800 Zeichen.
+- Eine automatische Vervollständigung ist deaktiviert.
+- Rechts befindet sich eine runde grüne Pfeil-Schaltfläche zum Absenden.
+- Während einer laufenden Anfrage wird die Sendeschaltfläche deaktiviert.
+- Beim Absenden wird die Nachricht als Nutzer Nachricht dargestellt und an den Kundenservice übermittelt.
 
 ---
 
-# 4. Support-Chat schritt für Schritt verwenden
+## 4. Bedienung des Kundenservice-Chats
 
-## 4.1 Chat öffnen
+## 4.1 Support-Chat öffnen
 
-1. Öffnen Sie die FlohmarktScanner-Website.
-2. Klicken Sie unten rechts auf die grüne Schaltfläche mit dem Arm-Symbol.
-3. Der Chat **„lamacHub Kundenservice“** öffnet sich.
+1. Rufen Sie FlohmarktScanner auf.
+2. Suchen Sie die runde grüne Schaltfläche **„💬“** in der rechten unteren Bildschirmecke.
+3. Klicken Sie auf die Schaltfläche.
+4. Das Fenster **„lamacHub Kundenservice“** wird geöffnet.
 
-## 4.2 Frage eingeben
+## 4.2 Eine Frage stellen
 
-1. Klicken Sie in das Feld **„Nachricht schreiben …“**.
-2. Tippen Sie Ihre Frage oder Beschreibung Ihres Problems ein.
-3. Achten Sie darauf, dass die Nachricht höchstens 1.800 Zeichen lang ist.
-4. Senden Sie keine geheimen Daten wie Passwörter, API-Schlüssel, Tokens oder personenbezogene Zahlungsdaten.
+1. Tippen Sie Ihre Frage in das Feld **„Nachricht schreiben …“**.
+2. Senden Sie die Nachricht mit der Pfeil-Schaltfläche oder über die Eingabetaste im Eingabefeld.
+3. Ihre Nachricht erscheint im Chatverlauf.
+4. Während der Verarbeitung wird **„Kundenservice antwortet“** angezeigt.
+5. Die Antwort erscheint anschließend als Bot-Nachricht.
 
-## 4.3 Nachricht senden
+Wenn die Pfeil-Schaltfläche während der Verarbeitung ausgegraut ist, wartet der Chat bereits auf eine Serverantwort. Senden Sie in diesem Zustand keine weitere Nachricht.
 
-1. Klicken Sie auf die runde Pfeil-Schaltfläche oder drücken Sie die Eingabetaste, sofern das Formular diese Tastatureingabe unterstützt. Die Unterstützung der Enter-Taste ist im vorliegenden Auszug nicht vollständig erkennbar.
-2. Ihre Nachricht erscheint rechts im Chat.
-3. Während die Bearbeitung läuft, erscheint die Statusanzeige mit drei animierten Punkten.
-4. Die Antwort erscheint anschließend links.
-5. Das Eingabefeld und die Senden-Schaltfläche werden wieder für die nächste Nachricht freigegeben.
+## 4.3 Antworten lesen
 
-## 4.4 Antwort lesen
+- Neue Nachrichten erscheinen am unteren Ende des Chatverlaufs.
+- Der Verlauf kann mit dem Mausrad, dem Finger oder einer Bildlaufleiste gelesen werden.
+- Unterbrochende Codeblöcke und breite Tabellen sind innerhalb einer Antwort horizontal beziehungsweise vertikal scrollbar.
 
-Antworten können je nach Inhalt formatiert dargestellt werden:
+## 4.4 Chat schließen
 
-- Überschriften
-- Absätze
-- fett oder kursiv gesetzter Text
-- durchgestrichener Text
-- Aufzählungs- und nummerierte Listen
-- Inline-Code
-- mehrzeilige Codeblöcke
-- Tabellen
-- Zitate
-- Links
-- horizontale Trennlinien
+1. Klicken Sie oben rechts im Chat-Fenster auf **„×“**.
+2. Das Chat-Fenster wird ausgeblendet.
+3. Die Schaltfläche **„💬“** bleibt in der rechten unteren Ecke sichtbar.
+4. Ein erneuter Klick auf **„💬“** öffnet den Support erneut.
 
-HTTP- und HTTPS-Links öffnen in einem neuen Tab. Andere Linkarten werden nicht als klickbarer Hyperlink übernommen.
-
-## 4.5 Chat schließen
-
-1. Klicken Sie oben rechts im Chatfenster auf **„×“**.
-2. Der Chat wird ausgeblendet.
-3. Öffnen Sie ihn bei Bedarf erneut über die grüne Schaltfläche unten rechts.
+Ob beim Schließen der Chatverlauf vollständig gelöscht oder für einen späteren Besuch zwischengespeichert wird, ist **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
-# 5. Eingaben und Ausgaben
+## 5. Eingaben und Ausgaben
 
-## 5.1 Eingegebene Daten
+## 5.1 Zulässige Eingaben
 
-Der Kundenservice nimmt ausschließlich die im Chat eingegebene Nachricht entgegen. Bestätigt unterstützt werden:
+Besucher können im Eingabefeld freitext eingeben.
 
-- Freitextfragen
-- Fehlerbeschreibungen
-- technische Informationen
-- Links
-- formatiert erzeugte Antworten
+Bestätigte Einschränkungen:
 
-Es gibt im gezeigten Code kein sichtbares Formular für:
+- maximal 1800 Zeichen pro Nachricht;
+- das Eingabefeld darf nicht leer sein;
+- automatische Browserergänzung ist deaktiviert.
 
-- Name,
-- E-Mail-Adresse,
-- Benutzerkonto,
-- Bestellnummer,
-- Anhänge,
-- Datei-Uploads,
-- Bewertungen,
-- Zustimmung zur Datenverarbeitung.
+Ob Anhänge, Bilder, Sprachnachrichten, Dateien oder strukturierte Formulare unterstützt werden, ist **im Quellcode nicht eindeutig erkennbar**.
 
-## 5.2 Angezeigte Ausgaben
+## 5.2 Darstellung der Nutzer Nachricht
 
-Der Chat zeigt:
+Eingereichte Nachrichten erscheinen rechtsbündig in einem hellgrünen Feld. Der Inhalt wird als normaler Text dargestellt und nicht als HTML interpretiert.
 
-1. die initiale Begrüßung,
-2. die vom Besucher eingegebene Nachricht,
-3. eine Statusanzeige während der Verarbeitung,
-4. die Antwort des Supportdienstes.
+Mehrzeilige Eingaben bleiben mit Zeilenumbrüchen erhalten.
 
-Ob nach einem Neuladen der Seite eine neue leere Unterhaltung beginnt, ist im gekürzten Auszug nicht vollständig erkennbar.
+## 5.3 Darstellung der Antworten
 
----
+Antworten des Kundenservice erscheinen linksbündig in einem weißen Feld. Sie können folgende Markdown-Elemente enthalten:
 
-# 6. Technischer Ablauf der Anfrage
+- Überschriften der Ebenen 1 bis 4;
+- fett, kursiv, fett-kursiv und durchgestrichen;
+- Inline-Code;
+- Codeblöcke;
+- nummerierte und unnummerierte Listen;
+- Blockzitate;
+- Tabellen;
+- Links;
+- Linien.
 
-Der bestätigte Kommunikationsablauf lautet:
+Der Inhalt einer Antwort wird vor der Darstellung maskiert. Dadurch kann HTML aus einer Antwort nicht unmittelbar als frei formatierter HTML-Code eingefügt werden.
 
-1. Der Chat wird geöffnet.
-2. Der Besucher gibt eine Nachricht ein.
-3. Die Nachricht wird lokal als Chatnachricht angezeigt.
-4. Die Nachricht und die bisherige Chat-Historie werden an einen externen, im Quellcode konfigurierten Worker-Dienst übertragen.
-5. Der Dienst liefert eine Antwort.
-6. Die Antwort wird in zulässiges HTML übersetzt und im Chat dargestellt.
+## 5.4 Links in Antworten
 
-Der Quellcode enthält außerdem eine Prüfung, ob der Support bereits initialisiert wurde. Dadurch soll eine doppelte Einbindung desselben Chatcodes auf einer Seite vermieden werden.
+Links dürfen nur mit den Protokollen `http://` oder `https://` erzeugt werden. Sie öffnen sich in einem neuen Tab und verwenden den Zusatz `noopener noreferrer`, um den verlinkten Inhalt nicht direkt auf die Herkunftsseite zugreifen zu lassen.
 
 ---
 
-# 7. Datenschutz und Berechtigungen
+## 6. Typische Probleme und Fehlerbehebung
 
-## 7.1 Übermittlung an einen externen Dienst
+## 6.1 Die Schaltfläche **„💬“** ist nicht sichtbar
 
-Die Anfrage wird nicht ausschließlich lokal im Browser verarbeitet. Der JavaScript-Code sendet die Nachricht zusammen mit dem bisherigen Chatverlauf an einen externen Worker-Dienst.
+1. Scrollen Sie zum rechten unteren Seitenrand.
+2. Prüfen Sie, ob eine andere Anwendung, ein Browserfenster oder ein mobiles Bedienelement den Bereich überdeckt.
+3. Verkleinern Sie gegebenenfalls den Zoomfaktor.
+4. Laden Sie die Seite neu.
 
-Daraus folgt:
+Sollte das Widget danach weiterhin fehlen, ist **im Quellcode nicht eindeutig erkennbar**, ob es sich um ein Problem mit der Seiteneinbettung, dem Browser oder einem fehlenden Server-Asset handelt.
 
-- Der eingegebene Text verlassen den Browser.
-- Der externe Dienst erhält nach dem Quellcode mindestens die aktuelle Nachricht und die Chat-Historie.
-- Auch die Antwort wird von diesem Dienst bezogen.
+## 6.2 Das Chat-Fenster öffnet sich nicht
 
-Die konkrete Empfängerorganisation, Speicherfristen, Löschregeln, Serverstandort und Auftragsverarbeitungsverhältnisse sind **im Quellcode nicht eindeutig erkennbar**.
+1. Klicken Sie direkt auf das Smiley-Symbol **„💬“**.
+2. Laden Sie die Seite vollständig neu.
+3. Deaktivieren Sie vorübergehend Browser-Erweiterungen, die Seiteninhalte verändern.
+4. Prüfen Sie, ob JavaScript im Browser aktiviert ist.
+5. Testen Sie die Seite in einem aktuellen Browser.
 
-## 7.2 Verarbeitung von Links
+Der Quellcode initialisiert das Widget automatisch, sofern das erforderliche Wurzelelement vorhanden ist. Eine doppelte Initialisierung auf derselben Seite wird verhindert.
 
-Der Supportdienst kann Links in Antworten erzeugen. Verarbeitet und verlinkt werden nur HTTP- beziehungsweise HTTPS-Adressen.
+## 6.3 Eine Nachricht wird nicht gesendet
 
-Zusätzliche Sicherheitsmerkmale:
+1. Prüfen Sie, ob das Eingabefeld leer ist. Leere Nachrichten sind nicht zulässig.
+2. Prüfen Sie, ob die maximale Länge von 1800 Zeichen erreicht wurde.
+3. Warten Sie, falls die Statusanzeige **„Kundenservice antwortet“** sichtbar ist.
+4. Klicken Sie anschließend erneut auf die Pfeil-Schaltfläche.
+5. Prüfen Sie Ihre Internetverbindung und laden Sie die Seite bei Bedarf neu.
 
-- Antworttext wird vor der HTML-Darstellung escaped.
-- Eingebettetes HTML aus der Antwort wird nicht ungeprüft übernommen.
-- Links öffnen in einem neuen Tab.
-- Die Linkattribute `noopener` und `noreferrer` werden gesetzt.
-- Links, die nicht dem erlaubten URL-Schema entsprechen, werden nicht als Hyperlink erzeugt.
+Ob beim Erreichen von 1800 Zeichen eine sichtbare Zähleranzeige erscheint, ist **im Quellcode nicht eindeutig erkennbar**. Die Browser-Oberfläche kann die Zeichenbegrenzung je nach Eingabefeld zusätzlich anzeigen.
 
-Diese Maßnahmen reduzieren das Risiko einer direkten HTML-Injektion durch den Antworttext. Sie ersetzen jedoch keine Prüfung der inhaltlichen Richtigkeit von Antworten oder Links.
+## 6.4 Es erscheint keine Antwort
 
-## 7.3 Lokale Speicherung
+1. Warten Sie, solange die animierte Statusanzeige sichtbar ist.
+2. Prüfen Sie die Internetverbindung.
+3. Scrollen Sie im Nachrichtenbereich nach unten.
+4. Laden Sie die Seite neu, falls die Antwort ausbleibt.
+5. Prüfen Sie, ob der externe Supportdienst erreichbar ist.
 
-Im gezeigten Code wird kein Zugriff auf `localStorage`, `sessionStorage` oder Cookies für den Chat erkennbar. Die Chat-Historie liegt in einer JavaScript-Variablen der laufenden Seite.
+Ein Fehlertext für eine fehlgeschlagene Serververbindung ist im gezeigten Auszug **nicht eindeutig erkennbar**.
 
-Ob serverseitig Daten gespeichert werden und für wie lange, ist **im Quellcode nicht eindeutig erkennbar**.
+## 6.5 Eine Antwort sieht unvollständig oder unformatiert aus
 
-## 7.4 Berechtigungen
+1. Scrollen Sie innerhalb des Antwortfelds nach unten.
+2. Prüfen Sie, ob die Antwort einen eigenen scrollbaren Codeblock oder eine breite Tabelle enthält.
+3. Öffnen Sie bei Bedarf einen Link in einem neuen Tab.
+4. Laden Sie die Seite neu und stellen Sie dieselbe Frage erneut.
 
-Für den gezeigten Support-Chat ist keine Anmeldung und keine ausdrückliche Berechtigungsprüfung erkennbar. Damit lassen sich folgende Aussagen treffen:
+Markdown wird automatisch verarbeitet. Ein manueller Bearbeitungsmodus ist nicht vorhanden.
 
-- Der Chat ist im gezeigten Code grundsätzlich für Besucher erreichbar.
-- Es ist kein Zugangsschutz für den Supportdienst implementiert.
-- Eine serverseitige Limitierung, Rate-Begrenzung oder Zugriffskontrolle ist im gekürzten Quellcode nicht eindeutig erkennbar.
+## 6.6 Das Chat-Fenster ist auf dem Mobilgerät zu groß
 
-Es ist nicht erkennbar, ob die eigentliche FlohmarktScanner-Funktion weitere Berechtigungen benötigt.
+Das Fenster passt sich der verfügbaren Bildschirmhöhe an. Wenn Inhalte verdeckt erscheinen:
 
-## 7.5 Umgang mit sensiblen Informationen
-
-Obwohl keine explizite Datenschutzhinweis-Oberfläche im gezeigten Code vorhanden ist, wird empfohlen:
-
-- keine Passwörter oder Zugangsdaten einzugeben,
-- keine API-Schlüssel oder Tokens zu senden,
-- keine vollständigen Zahlungs- oder Bankdaten zu übermitteln,
-- personenbezogene Daten nur zu nennen, wenn sie für die konkrete Supportfrage erforderlich sind.
-
-Ein möglicher Geheimniswert wird in dieser Dokumentation aus Sicherheitsgründen nicht wiedergegeben.
+1. drehen Sie das Gerät bei Bedarf in eine andere Ausrichtung;
+2. reduzieren Sie den Zoomfaktor;
+3. scrollen Sie im Nachrichtenbereich;
+4. schließen und öffnen Sie das Fenster erneut.
 
 ---
 
-# 8. Typische Probleme und Fehlerbehebung
+## 7. Datenschutz und Berechtigungen
 
-## 8.1 Der Support-Chat öffnet sich nicht
+## 7.1 Übermittlung von Nachrichten
 
-### Mögliche Ursachen
+Der Chatcode ist für die Übermittlung von Supportanfragen an einen externen KI-gestützten Dienst vorgesehen. Dabei werden die im Chat eingegebenen Nachrichten verarbeitet.
 
-- JavaScript ist im Browser deaktiviert.
-- Der Browser unterstützt die verwendeten JavaScript-Funktionen nicht vollständig.
-- Die erforderlichen HTML-Elemente wurden beim Einbinden verändert oder entfernt.
-- Eine Erweiterung blockiert Skripte.
+Ob zusätzlich technische Informationen wie IP-Adresse, Gerätinformationen, Cookies oder Sitzungsdaten verarbeitet werden, ist **im Quellcode-Auszug nicht eindeutig erkennbar**.
 
-### Vorgehen
+## 7.2 Keine automatische Kontrolle auf personenbezogene Daten
 
-1. Laden Sie die Seite vollständig neu.
-2. Prüfen Sie, ob JavaScript für diese Website zugelassen ist.
-3. Deaktivieren Sie testweise störende Browser-Erweiterungen.
-4. Öffnen Sie die Website in einem aktuellen Browser.
-5. Prüfen Sie die JavaScript-Konsole auf gemeldete Fehler, wenn Sie technisch versiert sind.
+Der Code enthält keine erkennbare Filterung, die folgende Angaben vor dem Absenden blockiert:
 
-Ein öffentlich sichtbarer
+- Namen;
+- Adressen;
+- Telefonnummern;
+- E-Mail-Adressen;
+- Bestell- oder Kontodaten;
+- Ausweisdaten;
+- Zahlungsdaten.
+
+Es ist daher empfehlenshaft, keine unnötigen persönlichen oder vertraulichen Informationen in den Support-Chat zu schreiben.
+
+## 7.3 Sichtbarkeit für andere Personen
+
+Der Support-Chat ist Bestandteil der öffentlichen Website. Auf einem gemeinsam genutzten oder öffentlich zugänglichen Gerät kann die gesamte Unterhaltung sichtbar bleiben.
+
+Vor dem Verlassen eines Geräts sollten Sie daher:
+
+1. offene Chats schließen;
+2. den Browserverlauf bei Bedarf löschen;
+3. das verwendete Gerät sicher sperren.
+
+Ob
