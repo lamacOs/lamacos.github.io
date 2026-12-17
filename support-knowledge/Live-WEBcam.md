@@ -2,183 +2,187 @@
 <!-- source-path: Live-WEBcam -->
 <!-- source-files: ["Live-WEBcam/index.html"] -->
 
-# Live-WEBcam — Support-Dokumentation
+# Live-WEBcam – Support-Dokumentation
 
-**Website:** Live-WEBcam (Seitentitel laut Quellcode: „lamacOs — Live Kamera")
-**Vermuteter Zweck:** Eine browserbasierte Live-Kamera-Seite, über die eine (mobil-) Kamera als Webcam-Stream auf einem anderen Gerät angezeigt wird. Die Seite stellt dafür eine Eingabe für einen Verbindungs-/Kopplungscode bereit und zeigt Statusmeldungen zum Verbindungsaufbau. Zusätzlich ist ein KI-gestützter Kundensupport-Chat integriert.
-**Repository-Pfad:** `Live-WEBcam`
-**Erstellt am:** 2026-06-11 (Ableitung aus dem bereitgestellten Quellcode-Auszug)
+**Website:** Live-WEBcam
+**Vermuteter Zweck:** Eine Single-Page-Webseite, über die eine Live-Webcam bzw. ein Kamerastream (vermutlich per WebRTC/Streaming) bezogen und über einen Pairing-/Zugangscode verbunden wird. Ergänzend ist ein KI-gestützter Kundensupport-Chat („lamacHub Kundenservice“) integriert.
+**Quellcode-Pfad:** `Live-WEBcam/index.html` (Auszug, teilweise gekürzt)
+**Dokumentationsstand:** 12. Februar 2026
 
-> **Wichtiger Hinweis zur Quellcode-Lage:** Der Quellcode-Auszug ist ausdrücklich als unvollständig gekennzeichnet und enthält zudem einen eingebetteten RTF-Block, der den HTML-Teil der Seite (Body, Skripte der Kamerasteuerung) enthält. Nicht alle im Code erkennbaren Elemente sind im Ausszug vollständig lesbar. Aussagen, die über die bestätigten Elemente hinausgehen, sind entsprechend gekennzeichnet.
+> **Hinweis zur Quellcode-Lage:** Der Quellcode-Auszug ist unvollständig. Die Seitenstruktur und das Styling sind vollständig sichtbar; die JavaScript-Logik für Kamera, Verbindungsaufbau und Code-Verifikation wurde **nicht vollständig analysiert**. Alle entsprechenden Aussagen sind unten als „Im Quellcode nicht eindeutig erkennbar“ bzw. als Vermutung gekennzeichnet.
 
 ---
 
-## 1. Überblick
+## 1. Was ist Live-WEBcam?
 
-Die Seite besteht aus mehreren sichtbaren Bereichen:
+Live-WEBcam ist eine statische Webseite mit orangefarbener Akzentgestaltung (`#ff7a00`), die zwei Dinge zusammenführt:
 
-| Bereich | Zweck | Im Quellcode bestätigt |
-|---|---|---|
-| Navigationsleiste (oben, fixiert) | Logo, Seitentitel, Umschalter für helle/dunkle Darstellung | Ja |
-| Start-/Auswahlbereich | Überschrift und Schaltflächen-Gruppe zur Auswahl einer Aktion | Ja (Struktur bestätigt, Beschriftungen nicht im Ausszug) |
-| Verbindungs-/Code-Bereich | Anzeige eines Codes in großer Schreibschrift, Eingabefeld für einen Code, Statusanzeige | Ja |
-| Videobereich | Videokarte mit eingebettetem `<video>`-Element (Vorschau/Stream) | Ja |
-| Steuerungs-Schaltflächen | Gruppe von Schaltflächen unterhalb des Videos | Ja (Beschriftungen nicht im Ausszug) |
-| Footer | Zentrierter Hinweistext am Seitenende | Ja (Text nicht im Ausszug) |
-| KI-Support-Chat | Schwebender Button unten rechts, Chatfenster mit Verlauf und Eingabefeld | Ja |
-| Lamac-Logo-Bild (`navbar-logo`) | Bildelement 36×36 px | Ja (Bildquelle nicht im Ausszug) |
+1. **Eine Live-Kamera-Ansicht** – ein Video-Element in einer Karte, das laut CSS mit schwarzem Hintergrund und einer Mindesthöhe von 200 px dargestellt wird.
+2. **Ein Zugangs-/Verbindungscode** – ein hervorgehobenes, orangefarben umrandetes Feld mit monospaced, versal gesetzter Anzeige, über das ein Code eingegeben wird.
+3. **Einen KI-Support-Chat** – ein schwebendes Chat-Fenster unten rechts mit der Bezeichnung „lamacHub Kundenservice / KI-gestützter Support“.
+
+Die Seite trägt den Seitentitel **„lamacOs — Live Kamera“** und wird in der Navigation mit „lamacOs“ bzw. einem Logo-Element gekennzeichnet. Der Footer enthält einen zentralen, grauen Hinweistext (der genaue Wortlaut ist im Auszug nicht enthalten).
+
+**Bestätigt:** Layout, Farben, sichtbare Bereiche, Formulare, Chat-Fenster.
+**Vermutung:** Das Gesamtziel ist der Zugriff auf einen Live-Kamerastream über einen per QR-/Link übermittelten Code.
 
 ---
 
 ## 2. Voraussetzungen
 
-Bestätigt aus dem Quellcode:
-
-- Ein moderner Browser mit Unterstützung für CSS Custom Properties, Flexbox und `dvh`-Einheiten (Chrome/Edge/Safari/Firefox aktuelle Generation).
-- JavaScript muss aktiviert sein, sonst bleibt die Seite in der Startansicht ohne Funktion.
-- Für den Live-Stream wird ein `<video>`-Element verwendet. Ob und wie eine Kamera per WebRTC (`getUserMedia`), WebSocket oder sonstigem Verfahren angebunden wird, ist **im Quellcode-Auszug nicht eindeutig erkennbar**, da das zugehörige Skript nicht vollständig vorliegt.
-- Der Support-Chat benötigt eine Internetverbindung, da er Anfragen an einen externen Dienst sendet.
-- Die Schriftart „Inter“ wird von Google Fonts geladen; ohne Internetverbindung fällt die Seite auf eine generische Sans-Serif-Schrift zurück. Das ändert die Funktion nicht.
-
----
-
-## 3. Bedienung Schritt für Schritt
-
-### 3.1 Navigation und Darstellung
-
-1. Öffnen Sie die Seite im Browser.
-2. Oben befindet sich eine sticky Navigationsleiste: links ein Logo und der Titel, rechts die Schaltfläche zum Umschalten der Darstellung.
-3. Klicken Sie auf die Schaltfläche in der Navigationsleiste, um zwischen heller und dunkler Darstellung zu wechseln. Der Zustand wird über das Attribut `data-theme` am Wurzelelement gesteuert und wirkt auf Hintergrund, Text, Karten und Rahmen.
-
-> **Vermutung:** Ob die gewählte Darstellung dauerhaft gespeichert wird (z. B. im `localStorage`), ist im Ausszug **nicht eindeutig erkennbar**.
-
-### 3.2 Verbindungscode eingeben
-
-1. Im Verbindungsbereich wird ein großer Code angezeigt (monospace, Großbuchstaben, in orangefarbenem Rahmen). Er dient vermutlich als Kopplungscode für ein externes Gerät oder einen zweiten Browser.
-2. Tippen Sie den erhaltenen Code in das Eingabefeld. Das Feld:
-   - wandelt Eingaben automatisch in Großbuchstaben um (`text-transform: uppercase`),
-   - erlaubt maximal 180 Zeichen? *(Nein — das Chat-Eingabefeld hat `maxlength="1800"`; für das Code-Eingabefeld ist im Ausszug kein `maxlength` ersichtlich, das ist **nicht eindeutig erkennbar**),*
-   - zeigt beim Fokussieren einen orangefarbenen Rand.
-3. Bestätigen Sie die Eingabe (Formular oder Schaltfläche). Der genaue Auslöser ist **im Ausszug nicht eindeutig erkennbar**.
-
-### 3.3 Statusanzeige beobachten
-
-Unterhalb des Eingabefelds befindet sich ein Statusbereich. Abhängig vom Verbindungszustand wechselt er seine Farbe:
-
-| Statusklasse | Farbe | Bedeutung (abgeleitet aus CSS) |
-|---|---|---|
-| `.status` (Standard) | gedämpftes Grau | neutraler Hinweis |
-| `.status.connecting` | Bernstein/Gelb | Verbindung wird hergestellt |
-| `.status.connected` | Grün | Verbindung erfolgreich |
-| `.status.error` | Rot | Fehlerfall |
-
-Der konkrete Statustext ist im Ausszug nicht enthalten.
-
-### 3.4 Video ansehen
-
-1. Nach erfolgreicher Verbindung wird im Videobereich das Bild in einer Karte mit schwarzem Hintergrund angezeigt.
-2. Das `<video>`-Element füllt die Breite der Karte und besitzt eine Mindesthöhe von 200 px, sodass der Bereich auch ohne laufenden Stream als schwarze Fläche sichtbar bleibt.
-
-### 3.5 Steuerung nutzen
-
-Unterhalb des Videos liegt eine senkrecht angeordnete Gruppe von Schaltflächen (`.control-buttons`). Die Beschriftungen und Funktionen sind **im Quellcode-Auszug nicht eindeutig erkennbar**.
-
-### 3.6 KI-Support-Chat nutzen
-
-1. Unten rechts befindet sich ein runder grüner Button („💬 2"). Ein roter Zähler mit der Zahl **2** ist sichtbar — er deutet auf zwei ungelesene oder offene Hinweise hin; die genaue Semantik ist **nicht eindeutig erkennbar**.
-2. Klicken Sie auf den Button, um das Chatfenster „lamacHub Kundenservice“ zu öffnen. Das Fenster erscheint rechts unten, ca. 390 px breit.
-3. Im Fenster finden Sie:
-   - eine Kopfzeile „lamacHub Kundenservice / KI-gestützter Support“ und ein Schließen-Symbol „✕“,
-   - den Nachrichtenverlauf mit der Begrüßung „Hallo! Wie kann ich dir weiterhelfen?“,
-   - ein Eingabefeld „Nachricht schreiben …“ mit Senden-Schaltfläche „➤“.
-4. Schreiben Sie Ihre Frage in das Eingabefeld (maximal 1800 Zeichen) und senden Sie sie ab. Ihre Nachricht erscheint rechts in grüner Sprechblase.
-5. Während die Antwort erzeugt wird, zeigt eine animierte Tipp-Anzeige (drei punkte) den Status an.
-6. Antworten werden als Markdown formatiert dargestellt (Überschriften, Listen, Tabellen, Codeblöcke, Zitate, Links). Der Linktext wird in HTML umgewandelt; die Quelle vermerkt, dass HTML zuvor escaped wird.
-7. Zum Schließen klicken Sie auf „✕“ oben rechts im Chatfenster.
-
-> **Datenschutzhinweis:** Der Chat sendet Ihre eingegebenen Nachrichten an einen externen, auf einer Cloud-Worker-Domain gehosteten Dienst. Eine konkrete Serveradresse wird hier bewusst nicht wiedergegeben. Ob und wie die Gesprächsdaten gespeichert werden, ist **im Quellcode nicht eindeutig erkennbar**. Geben Sie daher keine Passwörter, Schlüssel oder personenbezogenen Daten in den Chat ein.
-
----
-
-## 4. Eingaben und Ausgaben
-
-### 4.1 Eingabefelder
-
-| Feld | Typ | Sichtbare Beschriftung | Bestätigte Eigenschaften |
-|---|---|---|---|
-| Code-Eingabe | Textfeld | keine im Ausszug | zentriert, Großbuchstaben, Buchstabenabstand, fokussierbar mit orangefarbener Umrandung |
-| Chat-Eingabe | Textfeld | „Nachricht schreiben …“ | `maxlength="1800"`, Pflichtfeld, Autocomplete aus, aria-Beschriftung „Deine Nachricht“ |
-
-### 4.2 Ausgaben
-
-- **Videobild** im Videobereich.
-- **Statuszeile** mit Zustandsfarbe.
-- **Angezeigter Kopplungscode** in großer Schreibschrift.
-- **Chatantworten** mit Markdown-Formatierung und laufender Tipp-Anzeige.
-
-### 4.3 Verhalten der Schaltflächen
-
-- Hauptaktionen (`.btn`) sind orange, weiß beschriftet, mit Schatteneffekt beim Überfahren.
-- Sekundäraktionen (`.btn-secondary`) sind transparent mit Rahmen.
-- Deaktivierte Schaltflächen (`:disabled`) werden transparenter dargestellt und der Cursor wechselt auf „nicht erlaubt“.
-
----
-
-## 5. Gestaltung und Anpassung
-
-Die Seite verwendet CSS-Variablen für die Farbgestaltung. Zentraler Akzent ist Orange (`--accent`); helle und dunkle Variante definieren je eigene Werte für Hintergrund, Text, Karten und Rahmen.
-
-Anpassbare Punkte (ohne Quellcode-Änderung, z. B. über den Browser-Inspektor):
-
-| Variable | Wirkung |
+| Voraussetzung | Bestätigt? |
 |---|---|
-| `--accent` | Akzentfarbe für Überschriften, Fokusrahmen, Code-Rahmen, Statusbalken |
-| `--bg`, `--text`, `--muted` | Grundfarben der Seite |
-| `--card-bg`, `--border` | Hintergrund und Rahmen von Karten, Eingabefeldern, Footer |
+| Webbrowser mit JavaScript-Aktivierung | Ja (Script im Quellcode vorhanden) |
+| Webcam bzw. Kamera-Quelle des Geräts | Vermutung – im Auszug nicht eindeutig belegt |
+| HTTPS bzw. sichere Umgebung für Kamera-/Stream-Zugriff | Vermutung – Browser-Sicherheitsregeln |
+| Erreichbarkeit des Support-Backends | Ja – der Chat ruft eine externe Worker-Adresse auf |
+| Benutzerkonto / Login | **Im Quellcode nicht eindeutig erkennbar** – kein Login-Formular sichtbar |
+| Speicherort für Kamera- oder Videoaufnahmen | **Im Quellcode nicht eindeutig erkennbar** |
+
+---
+
+## 3. Aufbau der Seite (sichtbare Bereiche)
+
+### 3.1 Navigationsleiste (oben, fixiert beim Scrollen)
+- Links: Logo (abgerundetes Quadrat) und der Text **„lamacOs“**.
+- Rechts: eine Schaltfläche zum Umschalten des Farbschemas (hell/dunkel), dargestellt als schmaler Button mit Rahmen.
+- Die Leiste bleibt beim Scrollen sichtbar (`position: sticky`) und ist leicht transparent mit weichem Hintergrund-Blur.
+
+### 3.2 Hauptbereich
+Der Hauptbereich ist zentriert, hat eine maximale Breite von 1200 px und wird als „Sektion“-Container eingeblendet. Es gibt **mehrere wechselnde Sektionen** (`section` / `section.active`), von denen jeweils nur eine gleichzeitig sichtbar ist – typisch für einen mehrstufigen Ablauf (Start → Code → Live-Bild).
+
+### 3.3 Start-/Auswahlbereich (Sektion 1)
+- Überschrift mit Akzentfarbe.
+- Eine senkrechte Button-Gruppe (`button-group`) mit mindestens einer Hauptaktion und mindestens einer sekundären Aktion (`btn-secondary`, transparenter Hintergrund mit Rahmen).
+- **Die sichtbaren Beschriftungen der Buttons sind im Auszug nicht enthalten** – im Quellcode nur als `.btn` / `.btn-secondary` geführt. Bitte die tatsächliche Beschriftung in der Oberfläche verwenden.
+
+### 3.4 Code-Eingabebereich
+- Textzeile in gedämpfter Farbe (vermutlich eine Anweisung wie „Code eingeben“).
+- Darunter das große, orangefarben umrandete **Code-Feld** mit der Anzeige des Codes in Versalien und weiter Letterabständen.
+- Darunter bzw. darüber ein Eingabefeld: zentriert, mindestens 16 px Innenabstand, `text-transform: uppercase`, Fokusrahmen in Akzentfarbe. Es dient sehr wahrscheinlich der **Eingabe eines Zugangs-/Kamera-Codes**.
+- Ein Statusbereich (`.status`) mit Varianten:
+  - `connecting` – orange/gelb (Verbindung wird hergestellt),
+  - `connected` – grün (Verbindung steht),
+  - `error` – rot, mit rotem linken Rand.
+
+### 3.5 Live-Video-Bereich
+- Karte mit Hintergrund, Rahmen, runden Ecken und Schatten.
+- Darin ein `<video>`-Element, das 100 % der Kartenbreite einnimmt, schwarzen Hintergrund hat und mindestens 200 px hoch ist.
+- Eine Schaltflächengruppe unterhalb des Videos (`control-buttons`, vertikal angeordnet). Die konkreten Aktionen und Beschriftungen sind im Auszug nicht sichtbar.
+
+### 3.6 Fußbereich
+- Hintergrund in Kartenfarbe, obere Rahmenlinie, zentrierter grauer Hinweistext.
+
+### 3.7 KI-Support-Chat (fixed, unten rechts)
+- Grüner runder Button (**„💬 2“**) – die Zahl „2“ deutet auf einen (offenen) Support-Ticket-/Chat-Indikator hin; die genaue Semantik ist nicht belegt.
+- Beim Öffnen erscheint ein Fenster mit:
+  - Kopfzeile **„lamacHub Kundenservice“** und Untertitel **„KI-gestützter Support“**,
+  - Schließen-Button **„×“**,
+  - Nachrichtenbereich mit Begrüßung: *„Hallo! Wie kann ich dir weiterhelfen?“*,
+  - Eingabefeld mit Platzhalter **„Nachricht schreiben …“** (max. 1800 Zeichen, Pflichtfeld) und Senden-Button (Pfeil).
+- Antworten werden als Markdown formatiert (Überschriften, Listen, Tabellen, Codeblöcke, Zitate, Links).
+
+---
+
+## 4. Bedienung Schritt für Schritt
+
+### Schritt 1: Seite öffnen
+Öffnen Sie die Adresse der Live-WEBcam-Seite. Die Seite startet in der Start-Sektion.
+
+### Schritt 2: Farbschema wählen (optional)
+Klicken Sie oben rechts auf die Umschalt-Schaltfläche. Der Hintergrund wechselt zwischen hell und dunkel; die Einstellung wird für die laufende Sitzung gespeichert (eine dauerhafte Speicherung ist **im Quellcode nicht eindeutig erkennbar**).
+
+### Schritt 3: Verbindung herstellen
+1. Klicken Sie in der Start-Sektion auf die Hauptaktion (orange Schaltfläche).
+2. Geben Sie den angezeigten bzw. erhaltenen Code in das Eingabefeld ein. Die Eingabe wird automatisch in Versalien dargestellt.
+3. Bestätigen Sie die Eingabe. Der Statusbereich wechselt von *connecting* (orange) zu *connected* (grün) oder *error* (rot).
+
+### Schritt 4: Live-Bild ansehen
+Sobald die Verbindung steht, wird die Live-Sektion eingeblendet und das Video beginnt zu laufen.
+
+### Schritt 5: Video steuern
+Unterhalb des Videos stehen Schaltflächen (`control-buttons`). Welche Funktionen (z. B. Vollbild, Stills, Mikrofon) hier angeboten werden, ist **im Quellcode nicht eindeutig erkennbar**, da die Beschriftungen im Auszug fehlen.
+
+### Schritt 6: Support-Chat nutzen
+1. Klicken Sie unten rechts auf den grünen Button **„💬 2“**.
+2. Schreiben Sie Ihre Frage in das Feld **„Nachricht schreiben …“** und senden Sie sie mit dem Pfeil-Button ab (oder über die Eingabetaste, da das Formular ein `submit`-Formular ist).
+3. Während der Bearbeitung erscheint eine animierte Tipp-Anzeige (drei Punkte).
+4. Schließen Sie das Fenster über **„×“**.
+
+---
+
+## 5. Eingaben und Ausgaben
+
+| Element | Eingabe | Ausgabe / Rückmeldung |
+|---|---|---|
+| Code-Eingabefeld | Zugangs-/Kamera-Code (Großschreibung erzwungen) | Statuszeile: connecting / connected / error; Einblendung der Video-Sektion |
+| Video-Element | – | Live-Bild der Kamera |
+| Chat-Eingabefeld | Freitext, max. 1800 Zeichen, Pflicht | Eigene Nachricht (grün) und Antwort des KI-Bots (weiß) |
+| Theme-Schaltfläche | Klick | Hell/Dunkel-Umschaltung |
 
 ---
 
 ## 6. Typische Probleme und Fehlerbehebung
 
-| Symptom | Mögliche Ursache | Abhilfe |
-|---|---|---|
-| Seite lädt, aber die Kamera zeigt nur ein schwarzes Feld | Kein Stream verbunden oder Browser blockiert den Kamerazugriff | Prüfen, ob der Status „verbunden“ anzeigt; im Browser die Kameraberechtigung erlauben; Seite neu laden |
-| Der Verbindungscode wird nicht angenommen | Falscher oder zu alter Code | Code erneut vom Gegensteck erzeugen lassen und exakt eingeben; Tippfehler bei „0/O“ und „1/I“ beachten (Eingabe wird automatisch großgeschrieben) |
-| Status bleibt dauerhaft gelb (Verbindung wird hergestellt) | Verbindung kommt nicht zustande | Netzwerkverbindung prüfen, Browser neu starten, andere Kameraauswahl prüfen |
-| Status wird rot | Verbindung fehlgeschlagen | Erneut verbinden; anderes Gerät/Netzwerk testen; Hinweis: genaue Fehlerursache **im Quellcode nicht eindeutig erkennbar** |
-| Chat antwortet nicht | Worker-Dienst nicht erreichbar oder Nachricht länger als zulässig | Internetverbindung prüfen, Fenster schließen und erneut öffnen, Text kürzen |
-| Chatfenster verdeckt Inhalte | Fenster ist fixiert positioniert | Fenster schließen; auf sehr kleinen Bildschirmen ragt es fast über die ganze Höhe |
-| Keine Umschaltung hell/dunkel | Lokale Einstellung blockiert | Andere Darstellungen über „Einstellungen → Darstellung“ wählen |
-| Seite sieht ohne „Inter“-Schrift aus | Google Fonts nicht erreichbar | Funktionell unproblematisch; nur Schriftbild weicht ab |
+### 6.1 Die Kamera-/Videoseite bleibt schwarz
+- **Mögliche Ursache:** Noch keine Verbindung hergestellt (Status nicht grün).
+- **Lösung:** Prüfen Sie die Statuszeile. Steht sie auf *connecting*, warten Sie. Steht sie auf *error*, geben Sie den Code erneut ein.
+- **Hinweis:** Eine Frage nach Berechtigungen, Geräteauswahl oder Videostreams ist im Quellcode-Auszug nicht beantwortbar.
+
+### 6.2 Der Code wird nicht akzeptiert
+- Prüfen Sie, ob der Code vollständig (inkl. Bindestrichen/Zeichen) eingetragen wurde – die Eingabe wird automatisch in Großbuchstaben angezeigt.
+- Tippfehler: Zeichenweise erneut eingeben.
+- Falls der Code abgelaufen ist: neuen Code vom Betreiber anfordern. Ob Codes eine Gültigkeitsdauer haben, ist **im Quellcode nicht eindeutig erkennbar**.
+
+### 6.3 Der Support-Chat antwortet nicht
+- **Mögliche Ursache:** Das externe Support-Backend (Cloudflare-Worker-Endpunkt) ist nicht erreichbar, oder die Eingabe überschreitet 1800 Zeichen.
+- **Lösung:** Kurzere Nachricht senden; Internetverbindung prüfen; Seite neu laden. Die Worker-Adresse selbst ist im Quellcode fest hinterlegt und für Besucher nicht konfigurierbar.
+
+### 6.4 Der Chat öffnet sich nicht
+- Prüfen Sie, ob JavaScript blockiert wird (Adblocker/Strict-Mode-Erweiterungen). Das Chat-Skript ist inline eingebettet und initialisiert sich nur einmal pro Seite.
+
+### 6.5 Layout wirkt gebrochen
+- Die Seite ist responsiv bis 768 px ( reduzierte Abstände, kleinere Buttons) und der Chat bis 480 px. Bei sehr alten Browsern können Layout- oder Video-Probleme auftreten.
 
 ---
 
-## 7. Datenschutz, Berechtigungen und Sicherheit
+## 7. Datenschutz- und Berechtigungshinweise
 
-- **Kameraberechtigung:** Die Live-Funktion setzt einen Zugriff auf die Kamera des Geräts voraus. Die entsprechende Browsermeldung ist zu bestätigen. Ohne Zustimmung bleiben Live-Funktion und Status nutzlos.
-- **Support-Chat:** Nachrichten verlassen das Gerät und werden an einen externen KI-Dienst übertragen. Es wird keine Anmeldung, kein Konto und keine Speicherung im Browser ersetzt (keine Anmelde-/Registrierungslogik im Quellcode erkennbar).
-- **Lokale Speicherung:** Ob Theme-Einstellung oder Code lokal gespeichert werden, ist **nicht eindeutig erkennbar**.
-- **Hinweis:** Im eingebetteten Chat-Code ist eine externe Worker-Endpunktadresse hinterlegt. Sie wird hier aus Sicherheitsgründen nicht wiedergegeben. Es wurden keine API-Schlüssel, Tokens oder Passwörter im sichtbaren Material gefunden.
-- **Barrierefreiheit:** Der Chat nutzt `aria-live`, `aria-hidden`, `aria-label` sowie reduzierte Bewegung (`prefers-reduced-motion`). Der Video- und Statusbereich verfügt über keine im Ausszug erkennbare ausführliche ARIA-Beschreibung.
+- **Keine Login-Funktion erkennbar:** Im Auszug gibt es keine Anmelde- oder Registrierungsformulare. Ob die Kamerafreigabe über einen Token/Link erfolgt, ist **nicht eindeutig erkennbar**.
+- **Kamerazugriff:** Eine Webcam erfordert üblicherweise eine ausdrückliche Browser-Berechtigung. Ob die Seite eine solche Berechtigung anfordert, ist im Auszug nicht belegt.
+- **Support-Chat:** Nachrichten werden an einen externen Dienst (Worker-Endpunkt) übertragen. Es ist daher davon auszugehen, dass eingegebene Inhalte – einschließlich möglicher personenbezogener Angaben – an diesen Dienst gesendet und dort verarbeitet werden. **Ob und wie lange Daten gespeichert werden, ist im Quellcode nicht eindeutig erkennbar.**
+- **Keine Cookies/Tracking im Auszug:** Es ist kein Cookie-Banner, keine Datenschutzerklärung und kein Analytics-Code sichtbar.
+- **Sicherheitshinweis:** Der Quellcode enthält eine fest hinterlegte Endpunkt-Adresse sowie weitere technische Konfigurationswerte. Diese wurden hier aus Sicherheitsgründen nur allgemein beschrieben und nicht im Detail wiedergegeben. Es wurde kein API-Schlüssel oder Token im Auszug gefunden; falls in nicht gezeigten Dateien solche Werte liegen sollten, sollten sie ausschließlich serverseitig gehalten werden.
+- **Aufzeichnung:** Ob Video- oder Audiodaten gespeichert, gestreamt oder an Dritte weitergegeben werden, ist **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
 ## 8. FAQ
 
-**F: Wofür genau dient der angezeigte Code?**
-A: Er wird vermutlich als Kopplungscode zwischen Kamera-Gerät und anzeigendem Client verwendet. Das genaue Protokoll ist **im Quellcode-Auszug nicht eindeutig erkennbar**.
+**1. Benötige ich ein Benutzerkonto?**
+Im Quellcode-Auszug ist keine Anmeldung erkennbar. Der Zugang scheint über den Code zu erfolgen.
 
-**F: Muss ich die Kamera über einen Link oder Code mit einem zweiten Gerät verbinden?**
-A: Der Eingabebereich legt nahe, dass ein Code eingegeben wird. Ein vollständiger Ablauf über mehrere Geräte ist im Ausszug nicht lesbar.
+**2. Woher bekomme ich den Code?**
+Der Quellcode-Auszug enthält keine Hinweise, wie Codes erzeugt oder verteilt werden. Vermutet wird eine Übergabe per Link oder QR-Code – **nicht eindeutig belegt**.
 
-**F: Kann ich den Chat auch nutzen, wenn keine Kamera verbunden ist?**
-A: Ja. Der Chat ist ein davon unabhängiges, fest positioniertes Element und steht auf allen Ansichten zur Verfügung.
+**3. Funktioniert die Seite auf dem Handy?**
+Ja. Für Telefone existieren eigene Media Queries, das Chat-Fenster passt sich der Bildschirmhöhe an (`dvh`). Eine native App ist im Quellcode nicht erkennbar.
 
-**F: Wird meine Konversation gespeichert?**
-A: Der Code führt eine Chat-Historie im Speicher des Browser-Tabs (begrenzt auf die laufende Sitzung). Eine dauerhafte Speicherung ist **nicht eindeutig erkennbar**.
+**4. Kann ich das Kamerabild herunterladen?**
+**Im Quellcode nicht eindeutig erkennbar** – entsprechende Schaltflächenbeschriftungen fehlen im Auszug.
 
-**F: Gibt es Benutzerkonten oder Anmeldung?**
-A: Im Quellcode sind keine Anmelde-, Registrierungs- oder Nutzerverwaltungsfunktionen erkennbar.
+**5. Wird das Bild aufgezeichnet?**
+Nicht erkennbar. Der Quellcode enthält keine Aufnahmefunktion; der Chat sendet Text, kein Bild.
 
-**F: Funktioniert die Seite auf dem Handy?**
-A: Es gibt eine eigene Layoutregel für Bildschirme bis 768 px
+**6. Kann der Chat meine Daten speichern?**
+Die Chat-Nachrichten werden an einen externen Dienst gesendet. Die weitere Verarbeitung ist im Quellcode nicht nachvollziehbar.
+
+**7. Bleibt meine Theme-Einstellung erhalten?**
+**Im Quellcode nicht eindeutig erkennbar** – es ist kein dauerhafter Speichermechanismus sichtbar.
+
+**8. Was bedeutet die „2“ auf dem Chat-Button?**
+Vermutlich ein Indikator für offene Support-Anfragen. Eine genaue Definition ist im Quellcode-Auszug nicht enthalten.
+
+---
+
+## 9.
