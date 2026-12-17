@@ -754,13 +754,47 @@ function updateInteraction(){
 
 let dragging=false,lastX=0,lastY=0;
 
-renderer.domElement.addEventListener("pointerdown",e=>{
- if(e.pointerType==="mouse"){
-  dragging=true;
-  lastX=e.clientX;
-  lastY=e.clientY;
+
+let touchCam=null;
+
+renderer.domElement.addEventListener("touchstart",e=>{
+ for(const t of e.changedTouches){
+  if(t.clientX>innerWidth*.4){
+   touchCam={
+    id:t.identifier,
+    x:t.clientX,
+    y:t.clientY
+   };
+  }
+ }
+},{passive:true});
+
+renderer.domElement.addEventListener("touchmove",e=>{
+ if(!touchCam)return;
+
+ for(const t of e.changedTouches){
+  if(t.identifier===touchCam.id){
+   yaw-=(t.clientX-touchCam.x)*.006;
+
+   pitch=THREE.MathUtils.clamp(
+    pitch+(t.clientY-touchCam.y)*.003,
+    -.1,.65
+   );
+
+   touchCam.x=t.clientX;
+   touchCam.y=t.clientY;
+  }
+ }
+},{passive:true});
+
+renderer.domElement.addEventListener("touchend",e=>{
+ for(const t of e.changedTouches){
+  if(t.identifier===touchCam?.id){
+   touchCam=null;
+  }
  }
 });
+
 addEventListener("pointerup",()=>dragging=false);
 
 addEventListener("pointermove",e=>{
