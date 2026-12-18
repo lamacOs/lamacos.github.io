@@ -389,7 +389,6 @@ const halo=new THREE.Mesh(new THREE.TorusGeometry(.58,.025,8,32),new THREE.MeshB
 group.add(halo);
 group.position.set(laneX[laneIndex],1.25,z);
 
-<!-- WICHTIG: Die Spur wird jetzt korrekt gespeichert! -->
 group.userData={kind:"crystal",lane:laneIndex,hit:false};
 
 world.add(group);
