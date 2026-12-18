@@ -4,15 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080b18">
+<meta name="theme-color" content="#071426">
 <title>NEON RUSH</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-:root{--orange:#ff7a00;--cyan:#00d9ff;--panel:rgba(12,17,34,.94)}
+:root{--orange:#ff7a00;--cyan:#00d9ff;--panel:rgba(9,17,34,.94)}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b18;color:white;font-family:Inter,Arial,sans-serif;touch-action:none;user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071426;color:white;font-family:Inter,Arial,sans-serif;touch-action:none;user-select:none}
 canvas{position:fixed;inset:0;z-index:0}
-#background{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 20% 20%,#0066aa35,transparent 45%),radial-gradient(ellipse at 80% 80%,#a000ff20,transparent 45%)}
+#background{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#07142620,#07142655)}
 .screen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
 .hidden{display:none!important}
 .panel{width:min(950px,100%);max-height:92vh;overflow:auto;padding:28px;border-radius:25px;background:var(--panel);border:1px solid #ffffff20;backdrop-filter:blur(24px);box-shadow:0 25px 100px #0009}
@@ -21,16 +21,15 @@ canvas{position:fixed;inset:0;z-index:0}
 h2{font-size:27px;margin:0 0 10px}
 .info{color:#aab7d0;font-size:13px;line-height:1.8}
 .menu-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin-top:22px}
-.btn{border:1px solid #ffffff24;border-radius:12px;padding:13px 19px;color:white;background:#ffffff10;font-weight:800;font-size:13px;cursor:pointer;transition:.18s}
-.btn:hover{background:#ffffff25;transform:translateY(-2px)}
+.btn{border:1px solid #ffffff24;border-radius:12px;padding:13px 19px;color:white;background:#ffffff10;font-weight:800;font-size:13px;cursor:pointer}
+.btn:hover{background:#ffffff25}
 .btn.primary{background:linear-gradient(135deg,#ff9b2e,#ff5900);border:0;box-shadow:0 7px 25px #ff700044}
 .stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0}
 .stat{min-width:105px;padding:13px 18px;text-align:center;border:1px solid #ffffff12;background:#ffffff09;border-radius:13px}
 .stat strong{display:block;font-size:24px}
 .stat small{color:#8796b1;font-size:9px;font-weight:800;letter-spacing:1px}
 .mode-grid,.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
-.mode,.skin{padding:17px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff09;cursor:pointer;transition:.2s;text-align:left}
-.mode:hover,.skin:hover{background:#ffffff19;transform:translateY(-3px)}
+.mode,.skin{padding:17px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff09;cursor:pointer;text-align:left}
 .mode.selected,.skin.selected{border-color:var(--cyan);background:#00cfff17}
 .mode strong,.skin strong{display:block;font-size:15px;margin-bottom:7px}
 .mode span,.skin span{color:#9eacc3;font-size:11px;line-height:1.6}
@@ -51,8 +50,8 @@ h2{font-size:27px;margin:0 0 10px}
 .hudbox strong{display:block;font-size:24px}
 .hudbox small{font-size:9px;color:#aabbd1;letter-spacing:1px;font-weight:800}
 #pauseButton{pointer-events:auto;position:absolute;bottom:18px;right:18px;width:53px;height:53px;border-radius:50%;border:1px solid #ffffff35;background:#10192ddd;color:white;font-size:22px}
-#combo{position:absolute;top:115px;width:100%;text-align:center;font-size:35px;font-weight:900;color:#48eaff;text-shadow:0 0 25px #00cfff;opacity:0;transition:.15s}
-#toast{position:absolute;top:45%;width:100%;text-align:center;font-size:30px;font-weight:900;opacity:0;text-shadow:0 3px 25px #000;transition:.15s}
+#combo{position:absolute;top:115px;width:100%;text-align:center;font-size:35px;font-weight:900;color:#48eaff;text-shadow:0 0 25px #00cfff;opacity:0}
+#toast{position:absolute;top:45%;width:100%;text-align:center;font-size:30px;font-weight:900;opacity:0;text-shadow:0 3px 25px #000}
 #hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#ffffff9c;font-size:12px}
 #progress{position:absolute;left:15%;right:15%;top:83px;height:4px;background:#ffffff20;border-radius:10px;overflow:hidden}
 #progressFill{height:100%;width:0;background:linear-gradient(90deg,#00d9ff,#a855f7)}
@@ -62,7 +61,6 @@ h2{font-size:27px;margin:0 0 10px}
 </style>
 </head>
 <body>
-
 <div id="loading">NEON <span>RUSH</span> ...</div>
 <div id="background"></div>
 
@@ -89,7 +87,7 @@ h2{font-size:27px;margin:0 0 10px}
 <button class="btn" id="recordsButton">🏆 REKORDE</button>
 <button class="btn" id="helpButton">ⓘ ANLEITUNG</button>
 </div>
-<p class="info" style="text-align:center;margin-top:20px">WISCHEN · SPRINGEN · RUTSCHEN · ÜBERLEBEN</p>
+<p class="info" style="text-align:center;margin-top:20px">WISCHEN · SPRINGEN · RUTSCHEN · AUTOS · ZÜGE</p>
 </div>
 </div>
 
@@ -141,11 +139,11 @@ h2{font-size:27px;margin:0 0 10px}
 <h2>🎮 Anleitung</h2>
 <div class="info">
 <p>⬅️➡️ <b>Spur wechseln:</b> Nach links oder rechts wischen.</p>
-<p>⬆️ <b>Springen:</b> Über Hindernisse springen.</p>
-<p>⬇️ <b>Rutschen:</b> Unter Hindernissen hindurchrutschen.</p>
+<p>⬆️ <b>Springen:</b> Über niedrige Hindernisse springen.</p>
+<p>⬇️ <b>Rutschen:</b> Unter hohen Hindernissen hindurchrutschen.</p>
+<p>🚗 <b>Autos:</b> Weiche Fahrzeugen aus.</p>
+<p>🚆 <b>Züge:</b> Wechsle rechtzeitig die Spur.</p>
 <p>💎 <b>Kristalle:</b> Sammle Kristalle für neue Skins.</p>
-<p>🔥 <b>Combos:</b> Sammle mehrere Kristalle hintereinander.</p>
-<p>🚧 <b>Hindernisse:</b> Weiche ihnen rechtzeitig aus.</p>
 <p>⌨️ <b>PC:</b> Pfeiltasten oder WASD verwenden.</p>
 <p>📱 <b>Mobil:</b> Wische auf dem Bildschirm.</p>
 </div>
@@ -196,22 +194,22 @@ h2{font-size:27px;margin:0 0 10px}
 </div>
 
 <script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 const $=id=>document.getElementById(id);
 const screens=["menu","settingsScreen","shopScreen","recordsScreen","helpScreen","pauseScreen","gameOverScreen"];
 
 const defaults={
-speed:19,speedIncrease:.35,jumpPower:10,gravity:25,
-spawnRate:.85,crystalRate:1.4,obstacleDensity:1.5,
-playerSize:1,slideDuration:.8,invincibility:0,
-cameraShake:true,particles:true,glow:true,
-quality:"high",theme:"neon",cameraDistance:11,
+speed:13,speedIncrease:.12,jumpPower:12,gravity:19,
+spawnRate:1.75,crystalRate:1.4,obstacleDensity:1,
+playerSize:1,slideDuration:1.05,invincibility:0,
+cameraShake:false,particles:true,glow:true,
+quality:"high",theme:"neon",cameraDistance:12,
 trail:true,roadEffects:true,animations:true,
 sound:true,volume:55,music:false,
 showCombo:true,showHints:true,showProgress:true,
 autoPause:true,fps:false,showDistance:true,
-leftHanded:false,screenShake:true
+leftHanded:false,screenShake:false
 };
 
 let settings={...defaults};
@@ -241,100 +239,200 @@ if(!owned.includes(selectedSkin))selectedSkin=0;
 let selectedMode="endless",state="menu";
 let score=0,runCrystals=0,distance=0;
 let elapsed=0,remaining=60,combo=0,comboTimer=0;
-let speed=19,spawnTimer=0;
+let speed=13,spawnTimer=0;
 let lane=1,jumpVelocity=0,playerY=0;
 let sliding=false,slideTimer=0,invulnerable=0,shake=0;
 let fpsFrames=0,fpsTime=0,audioContext=null;
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x080b19);
-scene.fog=new THREE.FogExp2(0x080b19,.012);
+scene.background=new THREE.Color(0x87c9ed);
+scene.fog=new THREE.Fog(0x87c9ed,45,125);
 
-const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);
-camera.position.set(0,5.5,11);
-camera.lookAt(0,1,-12);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,220);
+camera.position.set(0,6,12);
+camera.lookAt(0,1,-13);
 
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.prepend(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xa9eaff,0x16112e,2));
-const mainLight=new THREE.DirectionalLight(0xffffff,3);
-mainLight.position.set(-5,10,5);
-mainLight.castShadow=true;
-scene.add(mainLight);
+scene.add(new THREE.HemisphereLight(0xc8eaff,0x53634c,2.1));
+const sunlight=new THREE.DirectionalLight(0xfff1d5,2.3);
+sunlight.position.set(-12,25,10);
+sunlight.castShadow=true;
+sunlight.shadow.mapSize.set(1024,1024);
+scene.add(sunlight);
 
-const neonLight=new THREE.PointLight(0x00cfff,40,35);
+const neonLight=new THREE.PointLight(0x00cfff,24,40);
 neonLight.position.set(0,4,-10);
 scene.add(neonLight);
-const orangeLight=new THREE.PointLight(0xff6b00,30,30);
-orangeLight.position.set(6,2,-30);
-scene.add(orangeLight);
 
 const world=new THREE.Group();
 scene.add(world);
 
-const road=new THREE.Mesh(new THREE.BoxGeometry(8,.25,125),new THREE.MeshStandardMaterial({color:0x11182b,roughness:.65,metalness:.35}));
-road.position.set(0,-.2,-42);
+const roadMat=new THREE.MeshStandardMaterial({color:0x303b4b,roughness:.9});
+const road=new THREE.Mesh(new THREE.BoxGeometry(9,.25,180),roadMat);
+road.position.set(0,-.2,-65);
 road.receiveShadow=true;
 world.add(road);
 
-const sideMat=new THREE.MeshStandardMaterial({color:0x10172c,metalness:.6,roughness:.3});
-for(const x of [-4.3,4.3]){
-const rail=new THREE.Mesh(new THREE.BoxGeometry(.35,.45,125),sideMat);
-rail.position.set(x,.1,-42);
+const grass=new THREE.Mesh(new THREE.BoxGeometry(150,.2,200),new THREE.MeshStandardMaterial({color:0x538d4d}));
+grass.position.set(0,-.38,-65);
+world.add(grass);
+
+const sidewalkMat=new THREE.MeshStandardMaterial({color:0x8b9ba5});
+for(const x of [-5.1,5.1]){
+const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(1,.22,180),sidewalkMat);
+sidewalk.position.set(x,-.08,-65);
+world.add(sidewalk);
+const rail=new THREE.Mesh(new THREE.BoxGeometry(.12,.65,180),new THREE.MeshStandardMaterial({color:0x27374b,metalness:.6}));
+rail.position.set(x*1.2,.2,-65);
 world.add(rail);
 }
 
-for(const x of [-1.25,1.25]){
-const line=new THREE.Mesh(new THREE.BoxGeometry(.035,.025,125),new THREE.MeshBasicMaterial({color:0x00cfff,transparent:true,opacity:.6}));
-line.position.set(x,-.06,-42);
+const laneLines=[];
+for(const x of [-1.5,1.5]){
+const line=new THREE.Mesh(new THREE.BoxGeometry(.055,.025,180),new THREE.MeshBasicMaterial({color:0xe8f5ff}));
+line.position.set(x,-.055,-65);
 world.add(line);
 }
 
 const roadMarks=[];
-for(let i=0;i<38;i++){
-const mark=new THREE.Mesh(new THREE.BoxGeometry(.045,.035,1.4),new THREE.MeshBasicMaterial({color:0x00dfff}));
-mark.position.set(0,-.045,-i*3.3);
+for(let i=0;i<55;i++){
+const mark=new THREE.Mesh(new THREE.BoxGeometry(.08,.025,1.5),new THREE.MeshBasicMaterial({color:0xffe7a6}));
+mark.position.set(0,-.055,-i*3.3);
 world.add(mark);
 roadMarks.push(mark);
 }
 
-const starsGeo=new THREE.BufferGeometry();
-const starPositions=[];
-for(let i=0;i<800;i++)starPositions.push((Math.random()-.5)*100,Math.random()*35,-Math.random()*110);
-starsGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
-const stars=new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xffffff,size:.075}));
-scene.add(stars);
+const sun=new THREE.Mesh(new THREE.SphereGeometry(5,24,16),new THREE.MeshBasicMaterial({color:0xffdf9c}));
+sun.position.set(-35,27,-100);
+scene.add(sun);
 
-const towers=[];
-for(let i=0;i<38;i++){
+const skyGlow=new THREE.Mesh(new THREE.SphereGeometry(120,24,16),new THREE.MeshBasicMaterial({color:0x8dc9ed,side:THREE.BackSide}));
+scene.add(skyGlow);
+
+const clouds=[];
+for(let i=0;i<18;i++){
+const cloud=new THREE.Group();
+const material=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1});
+for(let j=0;j<5;j++){
+const puff=new THREE.Mesh(new THREE.SphereGeometry(1.2+Math.random()*.7,10,8),material);
+puff.position.set(j*1.4-2.8,Math.random()*.5,Math.random()*.7);
+cloud.add(puff);
+}
+cloud.position.set((Math.random()-.5)*100,15+Math.random()*17,-Math.random()*140);
+scene.add(cloud);
+clouds.push(cloud);
+}
+
+const scenery=[];
+const treeMat=new THREE.MeshStandardMaterial({color:0x347b43,roughness:1});
+const trunkMat=new THREE.MeshStandardMaterial({color:0x795137});
+const buildingMats=[
+new THREE.MeshStandardMaterial({color:0xd9b99b}),
+new THREE.MeshStandardMaterial({color:0xe8d8b9}),
+new THREE.MeshStandardMaterial({color:0x9db9bd}),
+new THREE.MeshStandardMaterial({color:0xb9a4cc})
+];
+
+function createTree(x,z,scale=1){
+const g=new THREE.Group();
+const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.23,1.5,7),trunkMat);
+trunk.position.y=.75;
+g.add(trunk);
+for(let i=0;i<3;i++){
+const leaves=new THREE.Mesh(new THREE.ConeGeometry(1.1-i*.18,2.2,8),treeMat);
+leaves.position.y=1.7+i*.85;
+g.add(leaves);
+}
+g.position.set(x,0,z);
+g.scale.setScalar(scale);
+world.add(g);
+scenery.push({mesh:g,type:"tree"});
+}
+
+function createBuilding(x,z){
+const g=new THREE.Group();
+const h=5+Math.random()*10;
+const w=3+Math.random()*3;
+const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,3),buildingMats[Math.floor(Math.random()*buildingMats.length)]);
+body.position.y=h/2;
+g.add(body);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.2,.25,3.2),new THREE.MeshStandardMaterial({color:0x455b6c}));
+roof.position.y=h+.1;
+g.add(roof);
+const windowMat=new THREE.MeshStandardMaterial({color:0xffe7a2,emissive:0x6c5120,emissiveIntensity:.4});
+for(let y=1.5;y<h-1;y+=2){
+for(let xx=-w/2+.6;xx<w/2;xx+=1.1){
+const win=new THREE.Mesh(new THREE.BoxGeometry(.45,.65,.05),windowMat);
+win.position.set(xx,y,1.53);
+g.add(win);
+}
+}
+g.position.set(x,0,z);
+world.add(g);
+scenery.push({mesh:g,type:"building"});
+}
+
+function createMountain(x,z){
+const h=13+Math.random()*15;
+const mountain=new THREE.Mesh(
+new THREE.ConeGeometry(7+Math.random()*5,h,7),
+new THREE.MeshStandardMaterial({color:Math.random()>.5?0x718e9c:0x859e9d,roughness:1})
+);
+mountain.position.set(x,h/2-1,z);
+world.add(mountain);
+scenery.push({mesh:mountain,type:"mountain"});
+}
+
+for(let i=0;i<48;i++){
+const z=-i*4-8;
+createTree(-8-Math.random()*4,z,1+Math.random()*.5);
+createTree(8+Math.random()*4,z,1+Math.random()*.5);
+if(i%3===0){
+createBuilding(-16-Math.random()*5,z-5);
+createBuilding(16+Math.random()*5,z-5);
+}
+if(i%5===0){
+createMountain(-28,z-10);
+createMountain(28,z-10);
+}
+}
+
+const lamps=[];
+const lampMat=new THREE.MeshStandardMaterial({color:0x26384c,metalness:.7});
+const lampLightMat=new THREE.MeshBasicMaterial({color:0xfff0ba});
+for(let i=0;i<20;i++){
 for(const side of [-1,1]){
-const h=3+Math.random()*15;
-const mesh=new THREE.Mesh(new THREE.BoxGeometry(2+Math.random()*3,h,2),new THREE.MeshStandardMaterial({color:i%2?0x111b38:0x15112d,emissive:i%2?0x061c45:0x270b3c,emissiveIntensity:.8,roughness:.8}));
-mesh.position.set(side*(8+Math.random()*8),h/2,-i*4-5);
-world.add(mesh);
-towers.push(mesh);
+const g=new THREE.Group();
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.1,5,7),lampMat);
+pole.position.y=2.5;g.add(pole);
+const arm=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,.08),lampMat);
+arm.position.set(side*.45,4.8,0);g.add(arm);
+const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),lampLightMat);
+bulb.position.set(side*.9,4.7,0);g.add(bulb);
+g.position.set(side*6,0,-i*9-4);
+world.add(g);
+lamps.push(g);
 }
 }
 
-const rings=[];
-for(let i=0;i<12;i++){
-const ring=new THREE.Mesh(new THREE.TorusGeometry(3.7,.025,8,80),new THREE.MeshBasicMaterial({color:i%2?0x00d9ff:0xa855f7,transparent:true,opacity:.35}));
-ring.position.set(0,2,-i*11-5);
-scene.add(ring);
-rings.push(ring);
-}
+const laneX=[-3,0,3];
+const objects=[];
+const particles=[];
 
-/* SPIELER */
 const player=new THREE.Group();
 scene.add(player);
 player.position.set(0,0,1.5);
 
-const playerBody=new THREE.Mesh(new THREE.BoxGeometry(1,1.25,1),new THREE.MeshStandardMaterial({color:skins[selectedSkin].color,emissive:skins[selectedSkin].glow,emissiveIntensity:1.3,metalness:.65,roughness:.2}));
+const playerBody=new THREE.Mesh(
+new THREE.BoxGeometry(1,1.25,1),
+new THREE.MeshStandardMaterial({color:skins[selectedSkin].color,emissive:skins[selectedSkin].glow,emissiveIntensity:1.1,metalness:.55,roughness:.25})
+);
 playerBody.position.y=.85;
 playerBody.castShadow=true;
 player.add(playerBody);
@@ -353,55 +451,96 @@ shadow.rotation.x=-Math.PI/2;
 shadow.position.set(0,.015,1.5);
 scene.add(shadow);
 
-const objects=[],particles=[],laneX=[-2.5,0,2.5];
-
-function makeObstacle(type,laneIndex,z){
-const group=new THREE.Group();
-const color=type==="block"?0xff315b:type==="jump"?0xff9b27:0x9d5bff;
-const mat=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.65,metalness:.4,roughness:.25});
-if(type==="block"){
-const body=new THREE.Mesh(new THREE.BoxGeometry(1.35,1.7,1),mat);
-body.position.y=.85;group.add(body);
-const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.4,.12,1.04),new THREE.MeshBasicMaterial({color:0xffffff}));
-stripe.position.y=1.2;group.add(stripe);
-}else if(type==="jump"){
-const bar=new THREE.Mesh(new THREE.BoxGeometry(1.8,.55,1),mat);
-bar.position.y=.3;group.add(bar);
-const warning=new THREE.Mesh(new THREE.BoxGeometry(1.9,.08,1.04),new THREE.MeshBasicMaterial({color:0xffffff}));
-warning.position.y=.58;group.add(warning);
-}else{
-const left=new THREE.Mesh(new THREE.BoxGeometry(.18,2.3,.3),mat);
-left.position.set(-.82,1.15,0);group.add(left);
-const right=left.clone();right.position.x=.82;group.add(right);
-const top=new THREE.Mesh(new THREE.BoxGeometry(1.8,.22,.35),mat);
-top.position.y=2.25;group.add(top);
-}
+function addObstacle(group,type,laneIndex,z,length=1){
 group.position.set(laneX[laneIndex],0,z);
-group.userData={kind:"obstacle",type,lane:laneIndex,hit:false};
-world.add(group);objects.push(group);
-}
-
-function makeCrystal(laneIndex,z){
-const group=new THREE.Group();
-const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.38,0),new THREE.MeshStandardMaterial({color:0x00eaff,emissive:0x00cfff,emissiveIntensity:2,metalness:.5,roughness:.15}));
-group.add(gem);
-const halo=new THREE.Mesh(new THREE.TorusGeometry(.58,.025,8,32),new THREE.MeshBasicMaterial({color:0x00dfff}));
-group.add(halo);
-group.position.set(laneX[laneIndex],1.25,z);
-
-group.userData={kind:"crystal",lane:laneIndex,hit:false};
-
+group.userData={kind:"obstacle",type,lane:laneIndex,hit:false,length};
 world.add(group);
 objects.push(group);
 }
 
-function burst(pos,color,count=14){
+function makeBarrier(laneIndex,z){
+const g=new THREE.Group();
+const mat=new THREE.MeshStandardMaterial({color:0xffa52b,emissive:0x8a3500,emissiveIntensity:.35});
+const body=new THREE.Mesh(new THREE.BoxGeometry(1.65,.65,.8),mat);
+body.position.y=.33;g.add(body);
+const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.7,.13,.83),new THREE.MeshBasicMaterial({color:0xffffff}));
+stripe.position.y=.42;g.add(stripe);
+addObstacle(g,"jump",laneIndex,z);
+}
+
+function makeOverhead(laneIndex,z){
+const g=new THREE.Group();
+const mat=new THREE.MeshStandardMaterial({color:0x9b63ff,emissive:0x5010a0,emissiveIntensity:.5});
+const left=new THREE.Mesh(new THREE.BoxGeometry(.2,1.15,.3),mat);
+left.position.set(-.8,2.1,0);g.add(left);
+const right=left.clone();right.position.x=.8;g.add(right);
+const top=new THREE.Mesh(new THREE.BoxGeometry(1.8,.22,.35),mat);
+top.position.y=2.65;g.add(top);
+addObstacle(g,"slide",laneIndex,z);
+}
+
+function makeCar(laneIndex,z){
+const g=new THREE.Group();
+const colors=[0xe83b4f,0x2578d4,0xe6b536,0x35a878,0x8d5acb];
+const color=colors[Math.floor(Math.random()*colors.length)];
+const bodyMat=new THREE.MeshStandardMaterial({color,metalness:.45,roughness:.3});
+const body=new THREE.Mesh(new THREE.BoxGeometry(2.05,.8,3.3),bodyMat);
+body.position.y=.75;g.add(body);
+const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.72,1.65),new THREE.MeshStandardMaterial({color:0x9bd5ed,metalness:.4,roughness:.15}));
+cabin.position.set(0,1.45,-.25);g.add(cabin);
+const bumperMat=new THREE.MeshStandardMaterial({color:0x202a38,metalness:.7});
+const bumper=new THREE.Mesh(new THREE.BoxGeometry(2.1,.18,.2),bumperMat);
+bumper.position.set(0,.4,1.65);g.add(bumper);
+for(const x of [-.72,.72]){
+for(const zpos of [-1.05,1.05]){
+const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,12),new THREE.MeshStandardMaterial({color:0x101116,roughness:1}));
+wheel.rotation.z=Math.PI/2;
+wheel.position.set(x,.35,zpos);
+g.add(wheel);
+}
+const light=new THREE.Mesh(new THREE.BoxGeometry(.42,.2,.08),new THREE.MeshBasicMaterial({color:0xfff1bf}));
+light.position.set(x,.8,1.68);g.add(light);
+}
+addObstacle(g,"vehicle",laneIndex,z,3.3);
+}
+
+function makeTrain(laneIndex,z){
+const g=new THREE.Group();
+const length=9;
+const trainMat=new THREE.MeshStandardMaterial({color:0x236d8b,metalness:.5,roughness:.35});
+const lower=new THREE.Mesh(new THREE.BoxGeometry(2.5,1.6,length),trainMat);
+lower.position.y=1;g.add(lower);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(2.55,.18,length),new THREE.MeshStandardMaterial({color:0xe7e8e8,metalness:.3}));
+roof.position.y=1.85;g.add(roof);
+const stripe=new THREE.Mesh(new THREE.BoxGeometry(2.56,.22,length+.02),new THREE.MeshStandardMaterial({color:0xffb32e,emissive:0x6c3100}));
+stripe.position.set(0,1.05,0);g.add(stripe);
+for(let zpos=-3.2;zpos<=3.3;zpos+=2.1){
+const win=new THREE.Mesh(new THREE.BoxGeometry(2.56,.65,.12),new THREE.MeshStandardMaterial({color:0x9ddaf1,metalness:.5,roughness:.15}));
+win.position.set(0,1.55,zpos);
+g.add(win);
+}
+addObstacle(g,"train",laneIndex,z,length);
+}
+
+function makeCrystal(laneIndex,z){
+const g=new THREE.Group();
+const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.38,0),new THREE.MeshStandardMaterial({color:0x00eaff,emissive:0x00cfff,emissiveIntensity:2,metalness:.5,roughness:.15}));
+g.add(gem);
+const halo=new THREE.Mesh(new THREE.TorusGeometry(.58,.025,8,32),new THREE.MeshBasicMaterial({color:0x00dfff}));
+g.add(halo);
+g.position.set(laneX[laneIndex],1.25,z);
+g.userData={kind:"crystal",lane:laneIndex,hit:false};
+world.add(g);
+objects.push(g);
+}
+
+function burst(pos,color,count=12){
 if(!settings.particles)return;
 for(let i=0;i<count;i++){
 const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(.05+Math.random()*.07,0),new THREE.MeshBasicMaterial({color,transparent:true}));
 mesh.position.copy(pos);
 scene.add(mesh);
-particles.push({mesh,vx:(Math.random()-.5)*7,vy:Math.random()*6,vz:(Math.random()-.5)*5,life:.45+Math.random()*.4});
+particles.push({mesh,vx:(Math.random()-.5)*5,vy:Math.random()*5,vz:(Math.random()-.5)*4,life:.4+Math.random()*.4});
 }
 }
 
@@ -412,7 +551,7 @@ p.life-=dt;
 p.mesh.position.x+=p.vx*dt;
 p.mesh.position.y+=p.vy*dt;
 p.mesh.position.z+=p.vz*dt;
-p.vy-=12*dt;
+p.vy-=10*dt;
 p.mesh.material.opacity=Math.max(0,p.life);
 if(p.life<=0){
 scene.remove(p.mesh);
@@ -449,21 +588,21 @@ toast.timeout=setTimeout(()=>el.style.opacity=0,650);
 
 const definitions={
 game:[
-["speed","Startgeschwindigkeit",10,30,1,""],
-["speedIncrease","Geschwindigkeitsanstieg",0,1,.05,""],
-["jumpPower","Sprungkraft",7,15,.5,""],
-["gravity","Schwerkraft",15,35,1,""],
-["spawnRate","Hindernis-Abstand",.5,2.5,.1,"s"],
+["speed","Startgeschwindigkeit",9,22,1,""],
+["speedIncrease","Geschwindigkeitsanstieg",0,.5,.05,""],
+["jumpPower","Sprungkraft",9,15,.5,""],
+["gravity","Schwerkraft",14,27,1,""],
+["spawnRate","Hindernis-Abstand",1,3,.1,"s"],
 ["crystalRate","Kristall-Abstand",.5,3,.1,""],
-["obstacleDensity","Hindernisdichte",.5,2,.1,""],
+["obstacleDensity","Hindernisdichte",.5,1.5,.1,""],
 ["playerSize","Spielergröße",.7,1.3,.05,""],
-["slideDuration","Rutschdauer",.4,1.5,.1,"s"],
+["slideDuration","Rutschdauer",.5,1.6,.1,"s"],
 ["invincibility","Unverwundbarkeit",0,2,.1,"s"]
 ],
 visual:[
 ["quality","Grafikqualität",["low","medium","high"]],
 ["theme","Welt-Design",["neon","sunset","ocean","void"]],
-["cameraDistance","Kameraabstand",8,15,.5,""],
+["cameraDistance","Kameraabstand",9,16,.5,""],
 ["particles","Partikeleffekte",true],
 ["glow","Leuchteffekte",true],
 ["trail","Spielerspur",true],
@@ -521,8 +660,8 @@ applySettings();
 function applySettings(){
 camera.position.z=settings.cameraDistance;
 renderer.shadowMap.enabled=settings.quality==="high";
-renderer.setPixelRatio(Math.min(devicePixelRatio,settings.quality==="low"?1:settings.quality==="medium"?1.5:2));
-const themes={neon:0x080b19,sunset:0x291026,ocean:0x041b2d,void:0x03030b};
+renderer.setPixelRatio(Math.min(devicePixelRatio,settings.quality==="low"?1:settings.quality==="medium"?1.3:1.7));
+const themes={neon:0x87c9ed,sunset:0xe5a58a,ocean:0x4d9eb8,void:0x34334e};
 scene.background.setHex(themes[settings.theme]??themes.neon);
 scene.fog.color.setHex(themes[settings.theme]??themes.neon);
 player.scale.setScalar(settings.playerSize);
@@ -627,7 +766,7 @@ function startGame(){
 clearObjects();
 score=0;runCrystals=0;distance=0;
 elapsed=0;remaining=60;combo=0;comboTimer=0;
-speed=settings.speed;spawnTimer=.5;
+speed=settings.speed;spawnTimer=1.5;
 lane=1;jumpVelocity=0;playerY=0;
 sliding=false;slideTimer=0;invulnerable=0;
 player.position.set(0,0,1.5);
@@ -672,54 +811,36 @@ localStorage.setItem("nrTotalCrystals",totalCrystals);
 $("finalScore").textContent=Math.floor(score);
 $("finalDistance").textContent=Math.floor(distance);
 $("finalCrystals").textContent=runCrystals;
-$("endMessage").textContent=won?"🏆 CHALLENGE GESCHAFFT!":"Guter Versuch!";
+$("endMessage").textContent=won?"🏆 GESCHAFFT!":"Guter Versuch!";
 $("gameUI").classList.add("hidden");
 $("gameOverScreen").classList.remove("hidden");
 sound(won?900:140,.35,"triangle");
 updateStats();
 }
 
+// Leichte Wellen: maximal zwei Hindernisse und immer mindestens eine freie Spur.
 function spawnWave(){
-/*
-Neue Wellen:
-- 2 bis 3 Hindernisse pro Welle.
-- Mindestens eine Spur bleibt meistens frei.
-- Hindernisse werden nicht mehr so selten erzeugt.
-- Kristalle erscheinen zusätzlich in freien Spuren.
-*/
-const lanes=[0,1,2];
-for(let i=lanes.length-1;i>0;i--){
+const available=[0,1,2];
+for(let i=available.length-1;i>0;i--){
 const j=Math.floor(Math.random()*(i+1));
-[lanes[i],lanes[j]]=[lanes[j],lanes[i]];
+[available[i],available[j]]=[available[j],available[i]];
 }
-
-const density=Math.max(.5,Math.min(2,settings.obstacleDensity));
-const obstacleCount=Math.min(3,Math.max(1,Math.round(1+density+Math.random())));
+const density=Math.max(.5,Math.min(1.5,settings.obstacleDensity));
+const count=Math.random()<.7?1:Math.min(2,Math.round(density));
 const blocked=[];
-
-for(let i=0;i<obstacleCount;i++){
-const li=lanes[i];
-const typeRoll=Math.random();
-const type=typeRoll<.38?"block":typeRoll<.7?"jump":"slide";
-makeObstacle(type,li,-75);
+for(let i=0;i<count;i++){
+const li=available[i];
+const roll=Math.random();
+if(roll<.28)makeBarrier(li,-90);
+else if(roll<.48)makeOverhead(li,-90);
+else if(roll<.76)makeCar(li,-90);
+else makeTrain(li,-95);
 blocked.push(li);
 }
-
-/* Kristalle auf freien Spuren verteilen */
-const free=lanes.filter(li=>!blocked.includes(li));
-if(free.length){
-const crystalLane=free[Math.floor(Math.random()*free.length)];
-if(Math.random()<settings.crystalRate/2){
-for(let j=0;j<4;j++){
-makeCrystal(crystalLane,-75-j*2.8);
-}
-}
-}
-
-/* Zusätzliche Kristallreihe gelegentlich */
-if(Math.random()<.35){
-const li=lanes[Math.floor(Math.random()*3)];
-for(let j=0;j<3;j++)makeCrystal(li,-75-j*2.8);
+const free=available.filter(li=>!blocked.includes(li));
+if(free.length&&Math.random()<settings.crystalRate/2){
+const li=free[Math.floor(Math.random()*free.length)];
+for(let j=0;j<4;j++)makeCrystal(li,-90-j*2.8);
 }
 }
 
@@ -776,59 +897,35 @@ if(key==="escape")pauseGame();
 
 function hitObstacle(obj){
 if(obj.userData.hit||invulnerable>0)return;
-const type=obj.userData.type;
-let avoided=false;
-if(type==="jump"&&playerY>.7)avoided=true;
-if(type==="slide"&&sliding)avoided=true;
-if(avoided)return;
-
 obj.userData.hit=true;
-invulnerable=settings.invincibility;
-shake=settings.screenShake&&settings.cameraShake?.22:0;
-burst(player.position.clone().add(new THREE.Vector3(0,1,0)),0xff315b,22);
+shake=settings.screenShake&&settings.cameraShake?.18:0;
+burst(player.position.clone().add(new THREE.Vector3(0,1,0)),0xff315b,18);
 toast("CRASH!");
 sound(100,.25,"sawtooth");
 if(selectedMode==="practice"){
-invulnerable=Math.max(invulnerable,1);
+invulnerable=1;
 }else endGame(false);
 }
 
 function collectCrystal(obj){
 if(obj.userData.hit)return;
-
-/* Sofort als eingesammelt markieren */
 obj.userData.hit=true;
-
-/* Direkt aus der Welt entfernen */
 world.remove(obj);
-
-/* Aus der Objektliste entfernen */
 const index=objects.indexOf(obj);
 if(index!==-1)objects.splice(index,1);
-
-/* Kristalle und Punkte aktualisieren */
 runCrystals++;
 coins++;
 combo++;
-comboTimer=2;
-
-const points=10+Math.min(combo,10)*2;
-score+=points;
-
-burst(obj.position.clone(),0x00eaff,16);
+comboTimer=2.2;
+score+=10+Math.min(combo,10)*2;
+burst(obj.position.clone(),0x00eaff,12);
 sound(650+combo*35,.07);
-
 if(settings.showCombo&&combo>=2){
 $("combo").textContent="COMBO x"+combo+"!";
 $("combo").style.opacity=1;
 }
-
 if(settings.volume>70&&navigator.vibrate)navigator.vibrate(10);
-
-/* Sofort dauerhaft speichern */
 localStorage.setItem("nrCoins",String(coins));
-
-/* Alle Anzeigen aktualisieren */
 $("crystals").textContent=runCrystals;
 $("menuCoins").textContent=coins;
 $("shopCoins").textContent=coins;
@@ -839,36 +936,35 @@ function updateWorld(dt){
 const move=speed*dt;
 roadMarks.forEach(mark=>{
 mark.position.z+=move;
-if(mark.position.z>3)mark.position.z-=125;
+if(mark.position.z>4)mark.position.z-=181;
 });
-rings.forEach(ring=>{
-ring.rotation.z+=dt*.25;
-ring.position.z+=move*.7;
-if(ring.position.z>12)ring.position.z-=132;
+lamps.forEach(lamp=>{
+lamp.position.z+=move;
+if(lamp.position.z>10)lamp.position.z-=180;
 });
-towers.forEach(t=>{
-t.position.z+=move;
-if(t.position.z>12)t.position.z-=152;
+scenery.forEach(item=>{
+item.mesh.position.z+=move;
+if(item.mesh.position.z>15)item.mesh.position.z-=190;
 });
-stars.rotation.y+=dt*.002;
+clouds.forEach(cloud=>{
+cloud.position.x+=dt*.5;
+if(cloud.position.x>65)cloud.position.x=-65;
+});
 }
 
 function updatePlayer(dt){
 const target=laneX[lane];
-player.position.x=THREE.MathUtils.damp(player.position.x,target,13,dt);
-
+player.position.x=THREE.MathUtils.damp(player.position.x,target,12,dt);
 if(playerY>0||jumpVelocity>0){
 jumpVelocity-=settings.gravity*dt;
 playerY+=jumpVelocity*dt;
 if(playerY<=0){playerY=0;jumpVelocity=0;}
 }
 player.position.y=playerY;
-
 if(sliding){
 slideTimer-=dt;
 if(slideTimer<=0)sliding=false;
 }
-
 const targetScale=sliding?.55:1;
 playerBody.scale.y=THREE.MathUtils.damp(playerBody.scale.y,targetScale,16,dt);
 playerBody.position.y=sliding?.48:.85;
@@ -878,44 +974,36 @@ player.rotation.z=THREE.MathUtils.damp(player.rotation.z,(laneX[lane]-player.pos
 shadow.position.x=player.position.x;
 shadow.material.opacity=Math.max(.08,.3-playerY*.1);
 shadow.scale.setScalar(Math.max(.45,1-playerY*.13));
-
 if(invulnerable>0)invulnerable-=dt;
 }
 
 function updateObjects(dt){
 for(let i=objects.length-1;i>=0;i--){
 const obj=objects[i];
-
 obj.position.z+=speed*dt;
-
 if(obj.userData.kind==="crystal"){
 obj.rotation.y+=dt*2.5;
 obj.rotation.x+=dt*.7;
 obj.position.y=1.25+Math.sin(elapsed*4+i)*.13;
 }else{
-obj.rotation.y+=dt*.5;
+obj.rotation.y+=dt*.12;
 }
-
-/*
-Kollisionsprüfung:
-Die Spielerposition und die Objektspur werden separat geprüft.
-Kristalle werden dadurch zuverlässig erkannt.
-*/
 const sameLane=obj.userData.lane===lane;
-const closeToPlayer=Math.abs(obj.position.z-player.position.z)<1.15;
-const closeHorizontally=Math.abs(player.position.x-laneX[obj.userData.lane])<1.05;
-
-if(!obj.userData.hit&&sameLane&&closeToPlayer&&closeHorizontally){
+const closeToPlayer=Math.abs(obj.position.z-player.position.z)<(obj.userData.length?obj.userData.length/2+.7:1.15);
+if(!obj.userData.hit&&sameLane&&closeToPlayer){
 if(obj.userData.kind==="crystal"){
-collectCrystal(obj);
+if(Math.abs(player.position.x-laneX[obj.userData.lane])<1.15)collectCrystal(obj);
 continue;
-}else{
+}
+let avoided=false;
+if(obj.userData.type==="jump"&&playerY>1.05)avoided=true;
+if(obj.userData.type==="slide"&&sliding)avoided=true;
+if(!avoided){
 hitObstacle(obj);
 if(state!=="playing")return;
 }
 }
-
-if(obj.position.z>8||obj.userData.hit){
+if(obj.position.z>12||obj.userData.hit){
 world.remove(obj);
 objects.splice(i,1);
 }
@@ -925,53 +1013,33 @@ objects.splice(i,1);
 function updateGame(dt){
 if(state!=="playing")return;
 elapsed+=dt;
-
 if(selectedMode==="time"){
 remaining-=dt;
-if(remaining<=0){
-remaining=0;
-updateHUD();
-endGame(true);
-return;
+if(remaining<=0){remaining=0;updateHUD();endGame(true);return;}
 }
-}
-
-if(selectedMode==="challenge"&&score>=500){
-endGame(true);
-return;
-}
-
-speed+=settings.speedIncrease*dt;
+if(selectedMode==="challenge"&&score>=500){endGame(true);return;}
+speed=Math.min(24,speed+settings.speedIncrease*dt);
 distance+=speed*dt*.45;
 score+=speed*dt*.45;
-
 spawnTimer-=dt;
 if(spawnTimer<=0){
 spawnWave();
-spawnTimer=Math.max(.35,settings.spawnRate*(19/speed));
+spawnTimer=Math.max(1.1,settings.spawnRate*(13/speed));
 }
-
 if(comboTimer>0){
 comboTimer-=dt;
-if(comboTimer<=0){
-combo=0;
-$("combo").style.opacity=0;
+if(comboTimer<=0){combo=0;$("combo").style.opacity=0;}
 }
-}
-
 updateWorld(dt);
 updatePlayer(dt);
 updateObjects(dt);
 updateParticles(dt);
 updateHUD();
-
 if(settings.fps){
-fpsFrames++;
-fpsTime+=dt;
+fpsFrames++;fpsTime+=dt;
 if(fpsTime>=1){
 $("hint").textContent="FPS: "+fpsFrames;
-fpsFrames=0;
-fpsTime=0;
+fpsFrames=0;fpsTime=0;
 }
 }
 }
@@ -981,32 +1049,26 @@ if(!settings.animations)return;
 player.position.y=Math.sin(performance.now()*.0015)*.25;
 player.rotation.y+=dt*.5;
 playerRing.rotation.z+=dt;
-rings.forEach((r,i)=>r.rotation.z+=dt*(i%2?.2:-.2));
 updateParticles(dt);
 }
 
 const clock=new THREE.Clock();
-
 function animate(){
 requestAnimationFrame(animate);
 const dt=Math.min(clock.getDelta(),.04);
-
 if(state==="playing")updateGame(dt);
 else if(state==="menu"||state==="gameover")updateMenu(dt);
-
 if(shake>0){
 shake-=dt;
-camera.position.x=(Math.random()-.5)*.25;
+camera.position.x=(Math.random()-.5)*.2;
 }else{
 camera.position.x=THREE.MathUtils.damp(camera.position.x,0,10,dt);
 }
-
-if(settings.glow)neonLight.intensity=38+Math.sin(performance.now()*.002)*8;
+if(settings.glow)neonLight.intensity=22+Math.sin(performance.now()*.002)*5;
 renderer.render(scene,camera);
 }
 animate();
 
-/* BUTTONS */
 $("startButton").onclick=startGame;
 $("settingsButton").onclick=()=>{
 hideScreens();
@@ -1023,7 +1085,6 @@ $("helpButton").onclick=()=>{
 hideScreens();
 $("helpScreen").classList.remove("hidden");
 };
-
 document.querySelectorAll(".mode").forEach(el=>{
 el.onclick=()=>{
 document.querySelectorAll(".mode").forEach(m=>m.classList.remove("selected"));
@@ -1031,11 +1092,9 @@ el.classList.add("selected");
 selectedMode=el.dataset.mode;
 };
 });
-
 document.querySelectorAll(".tab").forEach(el=>{
 el.onclick=()=>renderSettings(el.dataset.tab);
 });
-
 $("backSettings").onclick=()=>{saveSettings();showMenu()};
 $("saveSettings").onclick=()=>{saveSettings();showMenu()};
 $("resetSettings").onclick=()=>{
@@ -1061,7 +1120,7 @@ window.addEventListener("resize",()=>{
 camera.aspect=innerWidth/innerHeight;
 camera.updateProjectionMatrix();
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,settings.quality==="low"?1:settings.quality==="medium"?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,settings.quality==="low"?1:settings.quality==="medium"?1.3:1.7));
 });
 
 applySettings();
