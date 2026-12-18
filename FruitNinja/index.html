@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Slice Master 3D</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --accent:#ff7a00;
+  --panel:rgba(15,20,35,.86);
+  --text:#fff;
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;height:100%;overflow:hidden;
+  font-family:Inter,Arial,sans-serif;background:#080d1c;color:var(--text);
+  touch-action:none;
+}
+canvas{position:fixed;inset:0;z-index:0}
+button,select,input{font:inherit}
+button{cursor:pointer}
+
+#background{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 20% 20%,rgba(0,180,255,.18),transparent 40%),
+    radial-gradient(ellipse at 80% 70%,rgba(255,100,0,.16),transparent 40%),
+    linear-gradient(135deg,rgba(7,12,29,.25),rgba(7,12,29,.75));
+}
+
+.screen{
+  position:fixed;inset:0;z-index:3;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.hidden{display:none!important}
+
+.panel{
+  width:min(900px,100%);
+  max-height:90vh;overflow:auto;
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:26px;padding:28px;
+  box-shadow:0 25px 100px rgba(0,0,0,.45);
+  backdrop-filter:blur(20px);
+}
+.logo{
+  font-size:clamp(38px,8vw,76px);
+  font-weight:900;letter-spacing:-5px;
+  text-align:center;margin:0;
+  background:linear-gradient(90deg,#fff,#ffb15c,#ff6500);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 8px 35px rgba(255,110,0,.15);
+}
+.subtitle{text-align:center;color:#b7c1d5;margin:8px 0 25px}
+.menu-buttons{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px
+}
+.btn{
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:14px 22px;
+  color:white;background:rgba(255,255,255,.09);
+  font-weight:800;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.btn.primary{
+  background:linear-gradient(135deg,#ff9a26,#ff5b00);
+  border:0;box-shadow:0 8px 25px rgba(255,100,0,.25);
+}
+.btn.danger{background:#a83232}
+.stats{
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0
+}
+.stat{
+  background:rgba(255,255,255,.07);border-radius:14px;
+  padding:12px 20px;text-align:center;min-width:120px
+}
+.stat strong{display:block;font-size:24px}
+.stat small{color:#aebbd0}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{
+  padding:10px 15px;border-radius:10px;border:1px solid #ffffff20;
+  background:#ffffff0b;color:white;font-weight:700
+}
+.tab.active{background:var(--accent);border-color:var(--accent)}
+.settings-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px
+}
+.setting{
+  padding:14px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.08);border-radius:13px
+}
+.setting label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
+.setting small{display:block;color:#aab5c8;margin-top:5px;font-size:11px}
+.setting input[type=range]{width:100%;margin-top:12px;accent-color:var(--accent)}
+.setting select{
+  width:100%;margin-top:10px;padding:9px;border-radius:8px;
+  color:white;background:#20283b;border:1px solid #ffffff20
+}
+.setting input[type=checkbox]{accent-color:var(--accent);transform:scale(1.2)}
+.setting .checkrow{display:flex;justify-content:space-between;align-items:center}
+.section-title{font-size:20px;font-weight:900;margin:15px 0}
+.info{color:#b7c1d5;line-height:1.6;font-size:14px}
+#gameUI{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+}
+.hud{
+  position:absolute;top:18px;left:18px;right:18px;
+  display:flex;justify-content:space-between;align-items:flex-start
+}
+.hudbox{
+  background:rgba(8,13,27,.65);backdrop-filter:blur(12px);
+  border:1px solid #ffffff20;border-radius:14px;padding:10px 16px;
+  min-width:100px;text-align:center
+}
+.hudbox strong{font-size:25px;display:block}
+.hudbox small{font-size:10px;color:#bdc7d9;letter-spacing:1px}
+#combo{
+  position:absolute;top:110px;width:100%;text-align:center;
+  font-size:35px;font-weight:900;color:#ffb13b;
+  text-shadow:0 4px 25px #ff6600;opacity:0;transition:.15s
+}
+#pauseButton{
+  pointer-events:auto;position:absolute;right:18px;bottom:18px;
+  border:1px solid #ffffff35;background:#10192ccc;color:white;
+  border-radius:50%;width:55px;height:55px;font-size:22px
+}
+#hint{
+  position:absolute;bottom:25px;left:0;right:0;text-align:center;
+  color:#ffffffa0;font-size:13px
+}
+#toast{
+  position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);
+  font-size:28px;font-weight:900;opacity:0;transition:.2s;
+  text-shadow:0 4px 20px #000
+}
+#loading{
+  position:fixed;z-index:10;inset:0;background:#080d1c;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:22px
+}
+@media(max-width:600px){
+  .panel{padding:19px;border-radius:19px}
+  .logo{letter-spacing:-3px}
+  .hud{top:10px;left:10px;right:10px}
+  .hudbox{padding:8px 11px;min-width:75px}
+  .hudbox strong{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+<div id="loading">SLICE MASTER 3D wird geladen...</div>
+<div id="background"></div>
+
+<div id="menu" class="screen">
+  <div class="panel">
+    <h1 class="logo">SLICE MASTER</h1>
+    <p class="subtitle">THE ULTIMATE 3D FRUIT SLICING GAME</p>
+
+    <div class="stats">
+      <div class="stat"><strong id="menuBest">0</strong><small>BESTER SCORE</small></div>
+      <div class="stat"><strong id="menuGames">0</strong><small>RUNS</small></div>
+      <div class="stat"><strong>3D</strong><small>ARCADE MODE</small></div>
+    </div>
+
+    <div class="menu-buttons">
+      <button class="btn primary" id="startButton">▶ ABENTEUER STARTEN</button>
+      <button class="btn" id="settingsButton">⚙ EINSTELLUNGEN</button>
+      <button class="btn" id="recordsButton">🏆 REKORDE</button>
+      <button class="btn" id="helpButton">ⓘ ANLEITUNG</button>
+    </div>
+
+    <div id="menuExtra" class="info" style="text-align:center;margin-top:22px">
+      Wische über Früchte, sammle Punkte und schaffe neue Rekorde!
+    </div>
+  </div>
+</div>
+
+<div id="settingsScreen" class="screen hidden">
+  <div class="panel">
+    <h2>⚙ Einstellungen</h2>
+    <p class="info">Passe dein Spielerlebnis an.</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="game">Gameplay</button>
+      <button class="tab" data-tab="visual">Grafik</button>
+      <button class="tab" data-tab="audio">Audio</button>
+      <button class="tab" data-tab="interface">Interface</button>
+    </div>
+    <div id="settingsContent" class="settings-grid"></div>
+    <div class="menu-buttons">
+      <button class="btn" id="resetSettings">Zurücksetzen</button>
+      <button class="btn primary" id="saveSettings">Speichern</button>
+      <button class="btn" id="backSettings">Zurück</button>
+    </div>
+  </div>
+</div>
+
+<div id="recordsScreen" class="screen hidden">
+  <div class="panel">
+    <h2>🏆 Deine Rekorde</h2>
+    <div class="stats">
+      <div class="stat"><strong id="recordBest">0</strong><small>BESTER SCORE</small></div>
+      <div class="stat"><strong id="recordGames">0</strong><small>GESPIELTE RUNS</small></div>
+    </div>
+    <p class="info">Dein persönlicher Highscore wird automatisch auf diesem Gerät gespeichert.</p>
+    <div class="menu-buttons"><button class="btn" id="backRecords">Zurück</button></div>
+  </div>
+</div>
+
+<div id="helpScreen" class="screen hidden">
+  <div class="panel">
+    <h2>ⓘ Anleitung</h2>
+    <div class="info">
+      <p><b>🍉 Früchte schneiden:</b> Wische mit deinem Finger oder der Maus über die Früchte.</p>
+      <p><b>⭐ Punkte sammeln:</b> Jede getroffene Frucht bringt Punkte.</p>
+      <p><b>🔥 Combos:</b> Schneide mehrere Früchte schnell hintereinander.</p>
+      <p><b>⚠️ Gefahren:</b> Versuche, die dunklen Gefahrenobjekte nicht zu treffen.</p>
+      <p><b>❤️ Leben:</b> Verpasst du zu viele Früchte, ist die Runde vorbei.</p>
+      <p><b>⏸ Pause:</b> Mit dem Pause-Button kannst du das Spiel anhalten.</p>
+    </div>
+    <div class="menu-buttons"><button class="btn" id="backHelp">Zurück</button></div>
+  </div>
+</div>
+
+<div id="pauseScreen" class="screen hidden">
+  <div class="panel" style="max-width:420px;text-align:center">
+    <h2>⏸ PAUSE</h2>
+    <p class="info">Dein Spiel wartet auf dich.</p>
+    <div class="menu-buttons">
+      <button class="btn primary" id="resumeButton">Weiter spielen</button>
+      <button class="btn" id="quitButton">Hauptmenü</button>
+    </div>
+  </div>
+</div>
+
+<div id="gameOverScreen" class="screen hidden">
+  <div class="panel" style="max-width:480px;text-align:center">
+    <h2 style="font-size:38px">RUN BEENDET</h2>
+    <p class="subtitle">Guter Versuch!</p>
+    <div class="stats">
+      <div class="stat"><strong id="finalScore">0</strong><small>SCORE</small></div>
+      <div class="stat"><strong id="finalBest">0</strong><small>BEST</small></div>
+    </div>
+    <div class="menu-buttons">
+      <button class="btn primary" id="retryButton">↻ Nochmal spielen</button>
+      <button class="btn" id="gameMenuButton">Hauptmenü</button>
+    </div>
+  </div>
+</div>
+
+<div id="gameUI" class="hidden">
+  <div class="hud">
+    <div class="hudbox"><strong id="score">0</strong><small>SCORE</small></div>
+    <div class="hudbox"><strong id="lives">5</strong><small>LEBEN</small></div>
+    <div class="hudbox"><strong id="level">1</strong><small>LEVEL</small></div>
+  </div>
+  <div id="combo">COMBO x2!</div>
+  <div id="toast"></div>
+  <div id="hint">Wische über die Früchte!</div>
+  <button id="pauseButton">Ⅱ</button>
+</div>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
+
+/* -------------------- ELEMENTE -------------------- */
+const $ = id => document.getElementById(id);
+
+const menu = $("menu");
+const settingsScreen = $("settingsScreen");
+const recordsScreen = $("recordsScreen");
+const helpScreen = $("helpScreen");
+const pauseScreen = $("pauseScreen");
+const gameOverScreen = $("gameOverScreen");
+const gameUI = $("gameUI");
+const loading = $("loading");
+
+/* -------------------- SPIELDATEN -------------------- */
+const defaults = {
+  spawnInterval:2.25,
+  waveSize:1,
+  launchPower:14,
+  gravity:8.5,
+  fruitSpeed:1,
+  fruitSize:1,
+  hazardChance:12,
+  missedLimit:5,
+  sliceRadius:1.15,
+  comboWindow:1.1,
+  fruitVariety:8,
+  quality:"high",
+  theme:"space",
+  particles:true,
+  trailLength:12,
+  cameraDistance:13,
+  screenShake:true,
+  comboDisplay:true,
+  timer:false,
+  hints:true,
+  showFPS:false,
+  menuAnimation:true,
+  sound:true,
+  volume:55,
+  vibration:false,
+  autoPause:true,
+  showHighscore:true
+};
+
+let settings = {...defaults};
+try {
+  const saved = JSON.parse(localStorage.getItem("sliceSettings") || "{}");
+  settings = {...defaults,...saved};
+} catch {}
+
+let score = 0;
+let best = Number(localStorage.getItem("sliceBest") || 0);
+let games = Number(localStorage.getItem("sliceGames") || 0);
+let lives = 5;
+let level = 1;
+let elapsed = 0;
+let spawnTimer = 0;
+let combo = 0;
+let comboTimer = 0;
+let gameState = "menu";
+let lastTime = 0;
+let menuTime = 0;
+let fpsFrames = 0;
+let fpsTime = 0;
+
+/* -------------------- THREE.JS SZENE -------------------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x091329);
+scene.fog = new THREE.FogExp2(0x091329,0.025);
+
+const camera = new THREE.PerspectiveCamera(
+  55,window.innerWidth/window.innerHeight,0.1,100
+);
+camera.position.set(0,0,settings.cameraDistance);
+camera.lookAt(0,0,0);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias:true,
+  alpha:false,
+  powerPreference:"high-performance"
+});
+renderer.setPixelRatio(Math.min(
+  window.devicePixelRatio,
+  settings.quality==="low" ? 1 : settings.quality==="medium" ? 1.5 : 2
+));
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.shadowMap.enabled = settings.quality==="high";
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xc8e5ff,0x26304a,2));
+
+const keyLight = new THREE.DirectionalLight(0xffffff,3);
+keyLight.position.set(-5,8,8);
+keyLight.castShadow = true;
+scene.add(keyLight);
+
+const orangeLight = new THREE.PointLight(0xff7700,35,25);
+orangeLight.position.set(5,-2,4);
+scene.add(orangeLight);
+
+/* Hintergrundsterne */
+const starGeometry = new THREE.BufferGeometry();
+const starPositions = [];
+for(let i=0;i<500;i++){
+  starPositions.push(
+    (Math.random()-.5)*45,
+    (Math.random()-.5)*35,
+    -8-Math.random()*20
+  );
+}
+starGeometry.setAttribute(
+  "position",new THREE.Float32BufferAttribute(starPositions,3)
+);
+const stars = new THREE.Points(
+  starGeometry,
+  new THREE.PointsMaterial({
+    color:0xffffff,size:.055,transparent:true,opacity:.8
+  })
+);
+scene.add(stars);
+
+/* Dekorative Hintergrundringe */
+const rings = [];
+for(let i=0;i<5;i++){
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(2+i*.65,.012,8,100),
+    new THREE.MeshBasicMaterial({
+      color:i%2 ? 0x1265a0 : 0xff7900,
+      transparent:true,opacity:.22
+    })
+  );
+  ring.position.set((i%2?1:-1)*4,(i-2)*1.5,-7-i);
+  ring.rotation.z = i*.4;
+  scene.add(ring);
+  rings.push(ring);
+}
+
+/* -------------------- FRÜCHTE -------------------- */
+const fruitColors = [
+  0xff3030,0xffa51f,0xffe033,0x45d65c,
+  0xff4eaa,0x9b5cff,0x39cfff,0xff703d
+];
+
+const fruitNames = [
+  "Apfel","Orange","Zitrone","Melone",
+  "Pfirsich","Traube","Blaubeere","Mango"
+];
+
+const fruits = [];
+const particles = [];
+const menuFruits = [];
+
+const fruitGeometry = new THREE.SphereGeometry(1,24,18);
+
+function makeFruit(x,y,z,scale,colorIndex){
+  const group = new THREE.Group();
+
+  const material = new THREE.MeshStandardMaterial({
+    color:fruitColors[colorIndex],
+    roughness:.28,
+    metalness:.02
+  });
+
+  const body = new THREE.Mesh(fruitGeometry,material);
+  body.scale.set(scale,scale*.92,scale*.85);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  group.add(body);
+
+  const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(.025,.035,.22,8),
+    new THREE.MeshStandardMaterial({color:0x57351c})
+  );
+  stem.position.set(0,scale*.93,0);
+  stem.rotation.z = -.25;
+  group.add(stem);
+
+  const leaf = new THREE.Mesh(
+    new THREE.SphereGeometry(.12,12,8),
+    new THREE.MeshStandardMaterial({color:0x35b85b})
+  );
+  leaf.scale.set(1.6,.45,.65);
+  leaf.position.set(.12,scale*1.03,0);
+  leaf.rotation.z = -.5;
+  group.add(leaf);
+
+  group.position.set(x,y,z);
+  group.userData = {
+    type:"fruit",
+    radius:scale,
+    color:fruitColors[colorIndex],
+    name:fruitNames[colorIndex],
+    vy:0,
+    vx:0,
+    vz:0,
+    rotationSpeed:(Math.random()-.5)*2,
+    alive:true,
+    menu:false
+  };
+  scene.add(group);
+  return group;
+}
+
+function makeHazard(x,y,z){
+  const group = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(.68,1),
+    new THREE.MeshStandardMaterial({
+      color:0x222633,
+      roughness:.35,
+      metalness:.6,
+      emissive:0x5b0717,
+      emissiveIntensity:.8
+    })
+  );
+  group.add(body);
+
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(.85,.045,8,32),
+    new THREE.MeshBasicMaterial({color:0xff263d})
+  );
+  group.add(ring);
+  group.position.set(x,y,z);
+  group.userData = {
+    type:"hazard",vy:0,vx:0,vz:0,
+    radius:.75,alive:true,
+    rotationSpeed:2
+  };
+  scene.add(group);
+  return group;
+}
+
+/* -------------------- PARTIKEL -------------------- */
+function burst(position,color,count=12){
+  if(!settings.particles) return;
+  for(let i=0;i<count;i++){
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(.045+Math.random()*.04,6,6),
+      new THREE.MeshBasicMaterial({color,transparent:true})
+    );
+    mesh.position.copy(position);
+    scene.add(mesh);
+    particles.push({
+      mesh,
+      vx:(Math.random()-.5)*6,
+      vy:(Math.random()-.5)*6,
+      vz:(Math.random()-.5)*3,
+      life:.5+Math.random()*.4
+    });
+  }
+}
+
+/* -------------------- AUDIO -------------------- */
+let audioContext = null;
+
+function playSound(frequency=440,duration=.08,type="sine"){
+  if(!settings.sound) return;
+  try{
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+    gain.gain.value = settings.volume/100*.08;
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    gain.gain.exponentialRampToValueAtTime(
+      .001,audioContext.currentTime+duration
+    );
+    oscillator.stop(audioContext.currentTime+duration);
+  }catch{}
+}
+
+/* -------------------- UI -------------------- */
+function hideScreens(){
+  menu.classList.add("hidden");
+  settingsScreen.classList.add("hidden");
+  recordsScreen.classList.add("hidden");
+  helpScreen.classList.add("hidden");
+  pauseScreen.classList.add("hidden");
+  gameOverScreen.classList.add("hidden");
+}
+
+function showMenu(){
+  gameState = "menu";
+  hideScreens();
+  menu.classList.remove("hidden");
+  gameUI.classList.add("hidden");
+  updateMenuStats();
+}
+
+function updateMenuStats(){
+  $("menuBest").textContent = best;
+  $("menuGames").textContent = games;
+  $("recordBest").textContent = best;
+  $("recordGames").textContent = games;
+}
+
+function updateHUD(){
+  $("score").textContent = score;
+  $("lives").textContent = lives;
+  $("level").textContent = level;
+}
+
+function showToast(message){
+  const el = $("toast");
+  el.textContent = message;
+  el.style.opacity = "1";
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>el.style.opacity="0",650);
+}
+
+/* -------------------- EINSTELLUNGEN -------------------- */
+const settingDefinitions = {
+  game:[
+    ["spawnInterval","Spawn-Abstand",.8,4,.1,"Sekunden"],
+    ["waveSize","Früchte pro Welle",1,4,1,"Früchte"],
+    ["launchPower","Sprungkraft",9,19,1,"Stärke"],
+    ["gravity","Schwerkraft",5,13,.5,"Stärke"],
+    ["fruitSpeed","Fruchtgeschwindigkeit",.5,1.8,.1,"Multiplikator"],
+    ["fruitSize","Fruchtgröße",.65,1.4,.05,"Multiplikator"],
+    ["hazardChance","Gefahrenchance",0,30,1,"%"],
+    ["missedLimit","Verpasste Früchte",2,10,1,"Leben"],
+    ["sliceRadius","Trefferbereich",.6,1.8,.05,"Größe"],
+    ["comboWindow","Combo-Zeit",.4,2.5,.1,"Sekunden"],
+    ["fruitVariety","Fruchtvielfalt",3,8,1,"Sorten"]
+  ],
+  visual:[
+    ["quality","Grafikqualität",["low","medium","high"]],
+    ["theme","Hintergrund",["space","sunset","ocean","dark"]],
+    ["particles","Partikeleffekte",true],
+    ["trailLength","Spur-Länge",0,25,1,"Partikel"],
+    ["cameraDistance","Kameraabstand",10,18,.5,"Distanz"],
+    ["screenShake","Bildschirm-Effekt",true],
+    ["menuAnimation","Menü-Animation",true]
+  ],
+  audio:[
+    ["sound","Soundeffekte",true],
+    ["volume","Lautstärke",0,100,1,"%"],
+    ["vibration","Vibration",true]
+  ],
+  interface:[
+    ["comboDisplay","Combo-Anzeige",true],
+    ["timer","Runden-Timer",false],
+    ["hints","Spielhinweise",true],
+    ["showFPS","FPS-Anzeige",false],
+    ["autoPause","Automatische Pause",true],
+    ["showHighscore","Highscore anzeigen",true]
+  ]
+};
+
+function renderSettings(tab="game"){
+  document.querySelectorAll(".tab").forEach(button=>{
+    button.classList.toggle("active",button.dataset.tab===tab);
+  });
+
+  const container = $("settingsContent");
+  container.innerHTML = "";
+
+  for(const definition of settingDefinitions[tab]){
+    const [key,label,a,b,step,unit] = definition;
+    const wrapper = document.createElement("div");
+    wrapper.className = "setting";
+
+    if(typeof a==="boolean"){
+      wrapper.innerHTML = `
+        <div class="checkrow">
+          <label>${label}</label>
+          <input type="checkbox" data-key="${key}" ${settings[key]?"checked":""}>
+        </div>`;
+    }else if(Array.isArray(a)){
+      wrapper.innerHTML = `
+        <label>${label}</label>
+        <select data-key="${key}">
+          ${a.map(value=>`<option value="${value}" ${settings[key]===value?"selected":""}>${value}</option>`).join("")}
+        </select>`;
+    }else{
+      wrapper.innerHTML = `
+        <label>${label}<span data-value="${key}">${settings[key]} ${unit||""}</span></label>
+        <input type="range" data-key="${key}" min="${a}" max="${b}" step="${step}" value="${settings[key]}">`;
+    }
+    container.appendChild(wrapper);
+  }
+
+  container.querySelectorAll("[data-key]").forEach(input=>{
+    input.addEventListener("input",()=>{
+      const key = input.dataset.key;
+      if(input.type==="checkbox") settings[key]=input.checked;
+      else if(input.type==="range"){
+        settings[key]=Number(input.value);
+        const output=container.querySelector(`[data-value="${key}"]`);
+        if(output) output.textContent=input.value+" "+(settingDefinitions[tab].find(x=>x[0]===key)?.[5]||"");
+      }else settings[key]=input.value;
+      applySettings();
+    });
+  });
+}
+
+function applySettings(){
+  camera.position.z = settings.cameraDistance;
+  renderer.shadowMap.enabled = settings.quality==="high";
+  renderer.setPixelRatio(Math.min(
+    window.devicePixelRatio,
+    settings.quality==="low"?1:settings.quality==="medium"?1.5:2
+  ));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+
+  const themes = {
+    space:[0x091329,0x091329],
+    sunset:[0x35152e,0x35152e],
+    ocean:[0x062d43,0x062d43],
+    dark:[0x080808,0x080808]
+  };
+  const theme = themes[settings.theme] || themes.space;
+  scene.background.setHex(theme[0]);
+  scene.fog.color.setHex(theme[1]);
+
+  $("hint").style.display=settings.hints?"block":"none";
+  $("menuBest").style.display=settings.showHighscore?"block":"none";
+}
+
+function saveSettings(){
+  localStorage.setItem("sliceSettings",JSON.stringify(settings));
+  applySettings();
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+  button.addEventListener("click",()=>renderSettings(button.dataset.tab));
+});
+
+/* -------------------- MENÜ-HINTERGRUND -------------------- */
+function createMenuFruits(){
+  for(const fruit of menuFruits) scene.remove(fruit);
+  menuFruits.length=0;
+
+  for(let i=0;i<9;i++){
+    const fruit=makeFruit(
+      (Math.random()-.5)*13,
+      (Math.random()-.5)*9,
+      -2-Math.random()*4,
+      .35+Math.random()*.25,
+      Math.floor(Math.random()*fruitColors.length)
+    );
+    fruit.userData.menu=true;
+    fruit.userData.baseY=fruit.position.y;
+    fruit.userData.phase=Math.random()*6;
+    menuFruits.push(fruit);
+  }
+}
+createMenuFruits();
+
+/* -------------------- SPIELSTART -------------------- */
+function clearGameObjects(){
+  for(const fruit of fruits) scene.remove(fruit);
+  fruits.length=0;
+
+  for(const particle of particles) scene.remove(particle.mesh);
+  particles.length=0;
+}
+
+function startGame(){
+  clearGameObjects();
+  score=0;
+  lives=settings.missedLimit;
+  level=1;
+  elapsed=0;
+  spawnTimer=.5;
+  combo=0;
+  comboTimer=0;
+
+  gameState="playing";
+  hideScreens();
+  gameUI.classList.remove("hidden");
+  $("combo").style.opacity=0;
+  updateHUD();
+  clock.getDelta();
+  playSound(520,.12);
+}
+
+function pauseGame(){
+  if(gameState!=="playing") return;
+  gameState="paused";
+  pauseScreen.classList.remove("hidden");
+  gameUI.classList.add("hidden");
+}
+
+function resumeGame(){
+  if(gameState!=="paused") return;
+  gameState="playing";
+  pauseScreen.classList.add("hidden");
+  gameUI.classList.remove("hidden");
+  clock.getDelta();
+}
+
+function endGame(){
+  gameState="gameover";
+  games++;
+  if(score>best){
+    best=score;
+    localStorage.setItem("sliceBest",best);
+  }
+  localStorage.setItem("sliceGames",games);
+  $("finalScore").textContent=score;
+  $("finalBest").textContent=best;
+  gameUI.classList.add("hidden");
+  gameOverScreen.classList.remove("hidden");
+  playSound(150,.35,"triangle");
+}
+
+/* -------------------- FRÜCHTE ERZEUGEN -------------------- */
+function spawnWave(){
+  const count=settings.waveSize;
+  for(let i=0;i<count;i++){
+    const x=(Math.random()-.5)*7;
+    const y=-5.8-Math.random()*1.3;
+    const z=(Math.random()-.5)*2;
+
+    const isHazard=Math.random()*100<settings.hazardChance;
+    const fruit=isHazard
+      ? makeHazard(x,y,z)
+      : makeFruit(
+          x,y,z,
+          (.55+Math.random()*.25)*settings.fruitSize,
+          Math.floor(Math.random()*settings.fruitVariety)
+        );
+
+    fruit.userData.vx=(Math.random()-.5)*2.4*settings.fruitSpeed;
+    fruit.userData.vy=(settings.launchPower+Math.random()*2)*settings.fruitSpeed;
+    fruit.userData.vz=(Math.random()-.5)*1.5;
+    fruits.push(fruit);
+  }
+}
+
+/* -------------------- TREFFER UND COMBOS -------------------- */
+function distancePointToSegment(p,a,b){
+  const abx=b.x-a.x, aby=b.y-a.y;
+  const length=abx*abx+aby*aby;
+  if(length===0) return Math.hypot(p.x-a.x,p.y-a.y);
+  const t=Math.max(0,Math.min(1,((p.x-a.x)*abx+(p.y-a.y)*aby)/length));
+  return Math.hypot(p.x-(a.x+t*abx),p.y-(a.y+t*aby));
+}
+
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+let slicing=false;
+let previousPointer=null;
+let slicePoints=[];
+const tempVector=new THREE.Vector3();
+
+function screenToWorld(event){
+  const rect=renderer.domElement.getBoundingClientRect();
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  const plane=new THREE.Plane(new THREE.Vector3(0,0,1),0);
+  const result=new THREE.Vector3();
+  raycaster.ray.intersectPlane(plane,result);
+  return result;
+}
+
+function cutFruit(fruit){
+  if(!fruit.userData.alive) return;
+  fruit.userData.alive=false;
+
+  const isHazard=fruit.userData.type==="hazard";
+  const position=fruit.position.clone();
+
+  if(isHazard){
+    lives--;
+    combo=0;
+    showToast("GEFAHR!");
+    playSound(90,.2,"sawtooth");
+    if(settings.screenShake) camera.position.x+=.15;
+    burst(position,0xff263d,20);
+    if(lives<=0) endGame();
+  }else{
+    combo++;
+    comboTimer=settings.comboWindow;
+    const points=10+(combo>=3?combo*2:0);
+    score+=points;
+    level=1+Math.floor(score/150);
+    showToast("+"+points);
+    if(settings.comboDisplay && combo>=2){
+      $("combo").textContent="COMBO x"+combo+"!";
+      $("combo").style.opacity=1;
+    }
+    playSound(380+combo*65,.07);
+    burst(position,fruit.userData.color,settings.particles?14:0);
+  }
+
+  scene.remove(fruit);
+  const index=fruits.indexOf(fruit);
+  if(index>=0) fruits.splice(index,1);
+  updateHUD();
+}
+
+function checkSlice(a,b){
+  if(!a||!b) return;
+  const a2={x:a.x,y:a.y};
+  const b2={x:b.x,y:b.y};
+
+  for(const fruit of [...fruits]){
+    if(!fruit.userData.alive) continue;
+    const projected=fruit.position.clone().project(camera);
+    const screen={
+      x:(projected.x*.5+.5)*window.innerWidth,
+      y:(-projected.y*.5+.5)*window.innerHeight
+    };
+    const pA={
+      x:(a2.x*.5+.5)*window.innerWidth,
+      y:(-a2.y*.5+.5)*window.innerHeight
+    };
+    const pB={
+      x:(b2.x*.5+.5)*window.innerWidth,
+      y:(-b2.y*.5+.5)*window.innerHeight
+    };
+
+    const distance=distancePointToSegment(screen,pA,pB);
+    const radius=fruit.userData.radius*window.innerHeight/10*settings.sliceRadius;
+
+    if(distance<radius) cutFruit(fruit);
+  }
+}
+
+/* -------------------- TOUCH / MAUS -------------------- */
+function pointerDown(event){
+  if(gameState!=="playing") return;
+  slicing=true;
+  previousPointer=screenToWorld(event);
+  slicePoints=[previousPointer.clone()];
+}
+function pointerMove(event){
+  if(!slicing||gameState!=="playing") return;
+  const current=screenToWorld(event);
+  if(previousPointer){
+    checkSlice(previousPointer,current);
+  }
+  previousPointer=current;
+  slicePoints.push(current.clone());
+  if(slicePoints.length>settings.trailLength+1) slicePoints.shift();
+}
+function pointerUp(){
+  slicing=false;
+  previousPointer=null;
+  slicePoints=[];
+}
+
+renderer.domElement.addEventListener("pointerdown",pointerDown);
+renderer.domElement.addEventListener("pointermove",pointerMove);
+window.addEventListener("pointerup",pointerUp);
+window.addEventListener("pointercancel",pointerUp);
+
+/* -------------------- PARTIKEL UPDATE -------------------- */
+function updateParticles(dt){
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.life-=dt;
+    p.mesh.position.x+=p.vx*dt;
+    p.mesh.position.y+=p.vy*dt;
+    p.mesh.position.z+=p.vz*dt;
+    p.vy-=5*dt;
+    p.mesh.material.opacity=Math.max(0,p.life);
+    if(p.life<=0){
+      scene.remove(p.mesh);
+      particles.splice(i,1);
+    }
+  }
+}
+
+/* -------------------- SPIEL-UPDATE -------------------- */
+function updateGame(dt){
+  if(gameState!=="playing") return;
+
+  elapsed+=dt;
+  spawnTimer-=dt;
+
+  const interval=Math.max(.65,settings.spawnInterval-(level-1)*.045);
+  if(spawnTimer<=0){
+    spawnWave();
+    spawnTimer=interval;
+  }
+
+  if(comboTimer>0){
+    comboTimer-=dt;
+    if(comboTimer<=0){
+      combo=0;
+      $("combo").style.opacity=0;
+    }
+  }
+
+  for(let i=fruits.length-1;i>=0;i--){
+    const fruit=fruits[i];
+    const data=fruit.userData;
+
+    data.vy-=settings.gravity*dt;
+    fruit.position.x+=data.vx*dt;
+    fruit.position.y+=data.vy*dt;
+    fruit.position.z+=data.vz*dt;
+    fruit.rotation.x+=dt*data.rotationSpeed;
+    fruit.rotation.y+=dt*data.rotationSpeed*.7;
+
+    if(fruit.position.y<-7.5){
+      scene.remove(fruit);
+      fruits.splice(i,1);
+
+      if(data.type==="fruit"){
+        lives--;
+        updateHUD();
+        if(lives<=0) endGame();
+      }
+    }
+  }
+
+  updateParticles(dt);
+
+  if(settings.timer){
+    $("hint").textContent="ZEIT: "+Math.floor(elapsed)+"s";
+  }else{
+    $("hint").textContent="Wische über die Früchte!";
+  }
+}
+
+/* -------------------- MENÜ-ANIMATION -------------------- */
+function updateMenu(dt){
+  menuTime+=dt;
+  if(settings.menuAnimation){
+    menuFruits.forEach((fruit,i)=>{
+      fruit.position.y=fruit.userData.baseY+
+        Math.sin(menuTime*1.2+fruit.userData.phase)*.35;
+      fruit.rotation.y+=dt*.35;
+      fruit.rotation.z+=dt*.2;
+    });
+    rings.forEach((ring,i)=>{
+      ring.rotation.z+=dt*(i%2?.12:-.1);
+    });
+    stars.rotation.z+=dt*.002;
+  }
+}
+
+/* -------------------- FPS -------------------- */
+function updateFPS(dt){
+  fpsFrames++;
+  fpsTime+=dt;
+  if(fpsTime>=1){
+    if(settings.showFPS){
+      $("hint").textContent="FPS: "+fpsFrames;
+    }
+    fpsFrames=0;
+    fpsTime=0;
+  }
+}
+
+/* -------------------- HAUPTSCHLEIFE -------------------- */
+const clock=new THREE.Clock();
+
+function animate(){
+  requestAnimationFrame(animate);
+
+  const dt=Math.min(clock.getDelta(),.04);
+
+  if(gameState==="playing"){
+    updateGame(dt);
+  }else if(gameState==="menu"||gameState==="gameover"){
+    updateMenu(dt);
+    updateParticles(dt);
+  }
+
+  updateFPS(dt);
+  renderer.render(scene,camera);
+}
+animate();
+
+/* -------------------- BUTTONS -------------------- */
+$("startButton").addEventListener("click",startGame);
+$("settingsButton").addEventListener("click",()=>{
+  hideScreens();
+  settingsScreen.classList.remove("hidden");
+  renderSettings("game");
+});
+$("recordsButton").addEventListener("click",()=>{
+  hideScreens();
+  recordsScreen.classList.remove("hidden");
+  updateMenuStats();
+});
+$("helpButton").addEventListener("click",()=>{
+  hideScreens();
+  helpScreen.classList.remove("hidden");
+});
+
+$("backSettings").addEventListener("click",()=>{
+  saveSettings();
+  showMenu();
+});
+$("saveSettings").addEventListener("click",()=>{
+  saveSettings();
+  showMenu();
+});
+$("resetSettings").addEventListener("click",()=>{
+  settings={...defaults};
+  renderSettings(document.querySelector(".tab.active")?.dataset.tab||"game");
+  applySettings();
+});
+$("backRecords").addEventListener("click",showMenu);
+$("backHelp").addEventListener("click",showMenu);
+
+$("pauseButton").addEventListener("click",pauseGame);
+$("resumeButton").addEventListener("click",resumeGame);
+$("quitButton").addEventListener("click",showMenu);
+$("retryButton").addEventListener("click",startGame);
+$("gameMenuButton").addEventListener("click",showMenu);
+
+/* -------------------- FENSTER / SICHTBARKEIT -------------------- */
+window.addEventListener("resize",()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden && settings.autoPause && gameState==="playing"){
+    pauseGame();
+  }
+});
+
+/* -------------------- INITIALISIERUNG -------------------- */
+applySettings();
+updateMenuStats();
+loading.classList.add("hidden");
+showMenu();
+
+</script>
+</body>
+</html>
