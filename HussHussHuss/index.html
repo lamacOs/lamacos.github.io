@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101b26">
+<title>HUSS HUSS HUSS!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+:root{
+ --bg:#101b26;--panel:rgba(17,30,43,.88);
+ --orange:#ff8a24;--cyan:#42e5e8;
+ --white:#fff;--muted:#aabac5;
+}
+body{
+ margin:0;overflow:hidden;background:var(--bg);
+ color:white;font-family:Inter,Arial,sans-serif;
+ touch-action:none;user-select:none;
+}
+canvas{display:block;width:100%;height:100%;position:fixed;inset:0}
+button,input,select{font:inherit}
+button{
+ border:0;cursor:pointer;color:white;
+ transition:transform .18s,filter .18s,background .18s;
+}
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+button:active{transform:scale(.96)}
+#ui{position:fixed;inset:0;pointer-events:none}
+.screen{
+ position:absolute;inset:0;display:flex;
+ align-items:center;justify-content:center;
+ pointer-events:auto;overflow:auto;
+ padding:20px;
+ background:linear-gradient(180deg,rgba(7,16,25,.25),rgba(7,16,25,.7));
+}
+.hidden{display:none!important}
+.panel{
+ width:min(620px,100%);max-height:90vh;overflow:auto;
+ padding:30px;border:1px solid rgba(255,255,255,.13);
+ background:var(--panel);backdrop-filter:blur(18px);
+ border-radius:24px;box-shadow:0 25px 90px #0008;
+}
+h1,h2,h3,p{margin-top:0}
+h1{
+ font-size:clamp(43px,9vw,82px);font-weight:900;
+ letter-spacing:-5px;line-height:.95;
+ text-align:center;margin-bottom:10px;
+ text-shadow:0 5px 35px #ff8a2466;
+}
+h1 span{color:var(--orange)}
+.subtitle{text-align:center;color:#c3d0d8;font-size:14px}
+.logo-small{font-weight:900;letter-spacing:3px;color:var(--orange)}
+.btn{
+ width:100%;padding:15px 18px;border-radius:13px;
+ margin:6px 0;background:#ffffff13;
+ border:1px solid #ffffff1c;font-weight:800;
+}
+.btn.primary{
+ background:linear-gradient(110deg,#ff9c31,#ef5b21);
+ box-shadow:0 8px 30px #ff7a003b;
+}
+.btn.secondary{background:#42e5e81b;border:1px solid #42e5e844}
+.btn.danger{background:#ed45451b;border:1px solid #ed454544}
+.menu-buttons{width:min(310px,100%);margin:28px auto 0}
+.menu-footer{text-align:center;color:#91a3af;font-size:11px;margin-top:20px}
+#gameHud{
+ position:absolute;inset:0;pointer-events:none;padding:18px;
+ display:flex;justify-content:space-between;align-items:flex-start;
+}
+.hudbox{
+ background:#10202acc;backdrop-filter:blur(10px);
+ border:1px solid #ffffff20;border-radius:14px;
+ padding:10px 15px;min-width:90px;
+}
+.hudlabel{font-size:9px;color:#a9bdc9;letter-spacing:2px}
+.hudvalue{font-size:22px;font-weight:900;margin-top:3px}
+#pauseButton{pointer-events:auto;background:#ffffff22;border:1px solid #ffffff44;border-radius:12px;padding:12px}
+#gameHint{
+ position:absolute;bottom:35px;left:0;right:0;text-align:center;
+ color:#fff9;font-size:12px;text-shadow:0 2px 5px black;
+ pointer-events:none;
+}
+.settings-list{display:grid;gap:9px}
+.setting{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:12px;background:#ffffff09;
+ border:1px solid #ffffff12;border-radius:12px;
+}
+.setting label{font-size:12px;font-weight:700}
+.setting small{display:block;color:#9eb0bc;font-size:10px;margin-top:4px}
+.setting input[type=range]{width:115px;accent-color:var(--orange)}
+.setting input[type=checkbox]{width:21px;height:21px;accent-color:var(--orange)}
+.setting select{max-width:130px;background:#263b4c;color:white;border:1px solid #ffffff30;padding:8px;border-radius:8px}
+.category{color:var(--orange);font-size:11px;font-weight:900;letter-spacing:2px;margin:20px 0 5px}
+.back{margin-top:15px}
+.shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.skin{
+ border-radius:15px;padding:15px;text-align:center;
+ background:#ffffff0d;border:1px solid #ffffff20;
+}
+.skin .horse-icon{font-size:45px}
+.skin button{margin-top:10px;padding:10px;border-radius:9px;background:#ffffff20;width:100%;font-size:11px;font-weight:800}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#ffffff0c;padding:18px;border-radius:13px}
+.stat strong{display:block;font-size:27px;color:var(--orange)}
+.stat span{font-size:11px;color:#a9bdc9}
+#mobileControls{
+ position:absolute;bottom:25px;left:0;right:0;
+ display:flex;justify-content:space-between;padding:0 20px;
+ pointer-events:none;
+}
+.controlgroup{display:flex;gap:10px}
+.controlgroup button{
+ pointer-events:auto;width:55px;height:55px;border-radius:16px;
+ background:#142c3bce;border:1px solid #ffffff40;
+ font-size:22px;font-weight:900;touch-action:none;
+}
+#mobileControls.hidden{display:none}
+#toast{
+ position:absolute;top:18%;left:50%;transform:translateX(-50%);
+ background:#142b3b;padding:12px 20px;border-radius:12px;
+ font-weight:800;opacity:0;transition:opacity .3s;
+ pointer-events:none;white-space:nowrap;
+}
+@media(max-width:500px){
+ .panel{padding:21px}
+ .setting{padding:10px}
+ .hudbox{min-width:70px;padding:8px}
+ .hudvalue{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div id="ui">
+
+<div id="mainMenu" class="screen">
+ <div style="width:100%;max-width:600px">
+  <div style="text-align:center;font-size:70px;animation:bob 2s infinite ease-in-out">🐎</div>
+  <h1>HUSS <span>HUSS</span><br>HUSS!</h1>
+  <p class="subtitle">THE ULTIMATE GALLOP EXPERIENCE</p>
+  <div class="menu-buttons">
+   <button class="btn primary" onclick="startGame()">▶ SPIEL STARTEN</button>
+   <button class="btn" onclick="showScreen('shop')">🛒 PFERDE-SHOP</button>
+   <button class="btn" onclick="showScreen('stats')">🏆 STATISTIKEN</button>
+   <button class="btn" onclick="showScreen('settings')">⚙ EINSTELLUNGEN</button>
+   <button class="btn" onclick="showScreen('help')">❔ SPIELANLEITUNG</button>
+  </div>
+  <div class="menu-footer">HUSS HUSS HUSS! · VERSION 1.0 · 3D EDITION</div>
+ </div>
+</div>
+
+<div id="settings" class="screen hidden">
+ <div class="panel">
+  <div class="logo-small">HUSS HUSS HUSS</div>
+  <h2>⚙ Einstellungen</h2>
+  <p class="subtitle" style="text-align:left">Passe dein Spielerlebnis an.</p>
+  <div id="settingsContainer" class="settings-list"></div>
+  <button class="btn danger" onclick="resetSettings()">↺ Einstellungen zurücksetzen</button>
+  <button class="btn primary back" onclick="showScreen('mainMenu')">FERTIG</button>
+ </div>
+</div>
+
+<div id="shop" class="screen hidden">
+ <div class="panel">
+  <div class="logo-small">HUSS COLLECTION</div>
+  <h2>🐎 Pferde-Shop</h2>
+  <p>Deine Karotten: <strong id="shopCoins">0</strong> 🥕</p>
+  <div id="shopGrid" class="shopgrid"></div>
+  <button class="btn back" onclick="showScreen('mainMenu')">ZURÜCK</button>
+ </div>
+</div>
+
+<div id="stats" class="screen hidden">
+ <div class="panel">
+  <div class="logo-small">DEIN FORTSCHRITT</div>
+  <h2>🏆 Statistiken</h2>
+  <div class="statgrid">
+   <div class="stat"><strong id="statHigh">0</strong><span>HIGHSCORE</span></div>
+   <div class="stat"><strong id="statRuns">0</strong><span>SPIELE</span></div>
+   <div class="stat"><strong id="statCoins">0</strong><span>KAROTTEN</span></div>
+   <div class="stat"><strong id="statDistance">0</strong><span>METER</span></div>
+  </div>
+  <button class="btn back" onclick="showScreen('mainMenu')">ZURÜCK</button>
+ </div>
+</div>
+
+<div id="help" class="screen hidden">
+ <div class="panel">
+  <div class="logo-small">SO FUNKTIONIERT'S</div>
+  <h2>📖 Spielanleitung</h2>
+  <h3>Dein Ziel</h3>
+  <p>Galoppiere so weit wie möglich! Weiche Hindernissen aus und sammle Karotten.</p>
+  <h3>Steuerung</h3>
+  <p>⬅️ ➡️ Spur wechseln</p>
+  <p>⬆️ Springen</p>
+  <p>⬇️ Ducken und rutschen</p>
+  <p>Auf dem Handy kannst du einfach in die gewünschte Richtung wischen.</p>
+  <h3>Tipps</h3>
+  <p>• Vermeide Felsen, Zäune und Heuballen.</p>
+  <p>• Sammle Karotten für neue Pferde.</p>
+  <p>• Je länger du spielst, desto schneller wird es.</p>
+  <button class="btn primary" onclick="showScreen('mainMenu')">VERSTANDEN</button>
+ </div>
+</div>
+
+<div id="gameHud" class="hidden">
+ <div style="display:flex;gap:8px">
+  <div class="hudbox"><div class="hudlabel">PUNKTE</div><div class="hudvalue" id="score">0</div></div>
+  <div class="hudbox"><div class="hudlabel">KAROTTEN</div><div class="hudvalue" id="coins">0 🥕</div></div>
+ </div>
+ <button id="pauseButton" onclick="pauseGame()">Ⅱ</button>
+</div>
+
+<div id="mobileControls" class="hidden">
+ <div class="controlgroup">
+  <button onclick="move(-1)">◀</button>
+  <button onclick="move(1)">▶</button>
+ </div>
+ <div class="controlgroup">
+  <button onclick="jump()">⬆</button>
+  <button onclick="slide()">⬇</button>
+ </div>
+</div>
+
+<div id="gameHint" class="hidden">WISCHEN ODER PFEILTASTEN BENUTZEN</div>
+<div id="toast"></div>
+
+<div id="pauseScreen" class="screen hidden">
+ <div class="panel">
+  <h2>⏸ PAUSE</h2>
+  <button class="btn primary" onclick="resumeGame()">▶ WEITERSPIELEN</button>
+  <button class="btn" onclick="showScreen('settings')">⚙ EINSTELLUNGEN</button>
+  <button class="btn danger" onclick="quitGame()">MENÜ</button>
+ </div>
+</div>
+
+<div id="gameOver" class="screen hidden">
+ <div class="panel" style="text-align:center">
+  <div style="font-size:60px">🐴</div>
+  <h2>HUSS! VORBEI!</h2>
+  <p class="subtitle">Dein Pferd braucht eine Pause.</p>
+  <div class="statgrid">
+   <div class="stat"><strong id="finalScore">0</strong><span>PUNKTE</span></div>
+   <div class="stat"><strong id="finalCoins">0</strong><span>KAROTTEN</span></div>
+   <div class="stat"><strong id="finalDistance">0</strong><span>METER</span></div>
+   <div class="stat"><strong id="finalBest">0</strong><span>BESTER WERT</span></div>
+  </div>
+  <button class="btn primary" onclick="startGame()">↻ NOCHMAL</button>
+  <button class="btn" onclick="quitGame()">HAUPTMENÜ</button>
+ </div>
+</div>
+</div>
+
+<style>
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+</style>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ------------------ SPEICHER ------------------ */
+
+const DEFAULTS={
+ speed:1,difficulty:1,sensitivity:1,gravity:25,jumpPower:11,
+ acceleration:true,autoJump:false,showDistance:true,
+ quality:"high",shadows:true,lighting:true,particles:true,
+ glow:true,environment:true,cameraShake:true,drawDistance:100,
+ music:true,sound:true,volume:70,musicVolume:45,
+ hud:true,animations:true,hints:true,showFPS:false,
+ fov:65,renderScale:1
+};
+
+const SKINS=[
+ {name:"Classic",price:0,color:0x8b542e,icon:"🐴"},
+ {name:"Snow",price:100,color:0xe8e8e8,icon:"🐎"},
+ {name:"Golden",price:250,color:0xdca92e,icon:"✨"},
+ {name:"Midnight",price:400,color:0x242b3c,icon:"🌙"},
+ {name:"Fire",price:600,color:0xd84926,icon:"🔥"},
+ {name:"Royal",price:900,color:0x8041c4,icon:"👑"}
+];
+
+function safeLoad(){
+ try{
+  const data=JSON.parse(localStorage.getItem("huss_save")||"{}");
+  return {
+   settings:{...DEFAULTS,...(data.settings||{})},
+   highscore:Number(data.highscore)||0,
+   runs:Number(data.runs)||0,
+   totalCoins:Number(data.totalCoins)||0,
+   distance:Number(data.distance)||0,
+   unlocked:Array.isArray(data.unlocked)?data.unlocked.filter(x=>Number.isInteger(x)&&x>=0&&x<SKINS.length):[0],
+   selected:Number.isInteger(data.selected)&&data.selected>=0&&data.selected<SKINS.length?data.selected:0
+  };
+ }catch(e){
+  return {settings:{...DEFAULTS},highscore:0,runs:0,totalCoins:0,distance:0,unlocked:[0],selected:0};
+ }
+}
+let save=safeLoad();
+let settings=save.settings;
+
+function persist(){
+ try{localStorage.setItem("huss_save",JSON.stringify(save));}
+ catch(e){console.warn("Speichern nicht möglich",e);}
+}
+
+/* ------------------ EINSTELLUNGEN ------------------ */
+
+const settingGroups=[
+ ["GAMEPLAY",[
+  ["speed","Spielgeschwindigkeit","range",0.6,1.8,0.1],
+  ["difficulty","Schwierigkeit","range",0.6,1.8,0.1],
+  ["sensitivity","Steuerungsempfindlichkeit","range",0.5,2,0.1],
+  ["gravity","Schwerkraft","range",15,35,1],
+  ["jumpPower","Sprungkraft","range",7,16,0.5],
+  ["acceleration","Automatische Beschleunigung","check"],
+  ["autoJump","Automatisches Springen","check"]
+ ]],
+ ["GRAFIK",[
+  ["quality","Grafikqualität","select",["low","medium","high"]],
+  ["shadows","Schatten","check"],
+  ["lighting","Dynamische Beleuchtung","check"],
+  ["particles","Partikeleffekte","check"],
+  ["glow","Leuchteffekte","check"],
+  ["environment","Umgebungseffekte","check"],
+  ["cameraShake","Kameraeffekte","check"],
+  ["drawDistance","Sichtweite","range",40,150,5],
+  ["renderScale","Render-Skalierung","range",0.5,1.5,0.1],
+  ["fov","Kamera-Sichtfeld","range",45,90,1]
+ ]],
+ ["AUDIO",[
+  ["music","Musik aktiviert","check"],
+  ["sound","Soundeffekte aktiviert","check"],
+  ["volume","Gesamtlautstärke","range",0,100,5],
+  ["musicVolume","Musiklautstärke","range",0,100,5]
+ ]],
+ ["INTERFACE",[
+  ["hud","HUD anzeigen","check"],
+  ["animations","Menüanimationen","check"],
+  ["hints","Steuerungshinweise","check"],
+  ["showFPS","FPS anzeigen","check"],
+  ["showDistance","Distanz anzeigen","check"]
+ ]]
+];
+
+const container=document.getElementById("settingsContainer");
+
+function buildSettings(){
+ container.innerHTML="";
+ for(const [group,items] of settingGroups){
+  const heading=document.createElement("div");
+  heading.className="category";heading.textContent=group;
+  container.appendChild(heading);
+  for(const item of items){
+   const [key,name,type,a,b,c]=item;
+   const row=document.createElement("div");row.className="setting";
+   const info=document.createElement("div");
+   const label=document.createElement("label");label.textContent=name;
+   info.appendChild(label);
+   const control=document.createElement("div");
+   let input;
+   if(type==="check"){
+    input=document.createElement("input");input.type="checkbox";
+    input.checked=!!settings[key];
+    input.addEventListener("change",()=>updateSetting(key,input.checked));
+   }else if(type==="range"){
+    input=document.createElement("input");input.type="range";
+    input.min=a;input.max=b;input.step=c;input.value=settings[key];
+    const val=document.createElement("small");
+    val.textContent=settings[key];
+    input.addEventListener("input",()=>{
+     val.textContent=input.value;
+     updateSetting(key,Number(input.value));
+    });
+    info.appendChild(val);
+   }else{
+    input=document.createElement("select");
+    a.forEach(v=>{
+     const op=document.createElement("option");
+     op.value=v;op.textContent=v.toUpperCase();
+     input.appendChild(op);
+    });
+    input.value=settings[key];
+    input.addEventListener("change",()=>updateSetting(key,input.value));
+   }
+   control.appendChild(input);row.append(info,control);
+   container.appendChild(row);
+  }
+ }
+}
+
+function updateSetting(key,value){
+ settings[key]=value;save.settings=settings;persist();
+ applyGraphicsSettings();
+}
+
+function resetSettings(){
+ settings={...DEFAULTS};save.settings=settings;persist();
+ buildSettings();applyGraphicsSettings();notify("Einstellungen zurückgesetzt");
+}
+
+/* ------------------ THREE.JS ------------------ */
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x83c8e5);
+scene.fog=new THREE.Fog(0x9bcbdc,35,120);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,250);
+camera.position.set(0,5,10);
+
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,alpha:false,powerPreference:"high-performance"
+});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+document.body.prepend(renderer.domElement);
+
+const clock=new THREE.Clock();
+
+const ambient=new THREE.HemisphereLight(0xd9f2ff,0x566b37,2);
+scene.add(ambient);
+
+const sun=new THREE.DirectionalLight(0xfff0d1,3);
+sun.position.set(-15,25,10);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-30;sun.shadow.camera.right=30;
+sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;
+scene.add(sun);
+
+function material(color,roughness=.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+const mats={
+ grass:material(0x5c9b46),
+ darkGrass:material(0x477d3b),
+ road:material(0x888b79),
+ wood:material(0x80502d),
+ white:material(0xf3eee1),
+ rock:material(0x777e7b),
+ orange:material(0xff8a24),
+ green:material(0x347c38)
+};
+
+function box(w,h,d,mat,x,y,z,parent=scene){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;mesh.receiveShadow=true;
+ parent.add(mesh);return mesh;
+}
+function sphere(r,mat,x,y,z,parent=scene){
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),mat);
+ mesh.position.set(x,y,z);mesh.castShadow=true;
+ parent.add(mesh);return mesh;
+}
+
+/* ------------------ WELT ------------------ */
+
+const world=new THREE.Group();scene.add(world);
+const ground=box(100,.3,200,mats.grass,0,-.35,-70,world);
+
+const road=box(9,.08,200,mats.road,0,-.15,-70,world);
+
+for(let i=-1;i<=1;i++){
+ if(i!==0)box(.07,.03,200,material(0xd6d3b9),i*4.5,-.1,-70,world);
+}
+
+const scenery=[];
+function createTree(x,z){
+ const group=new THREE.Group();
+ box(.35,2,.35,mats.wood,0,1,0,group);
+ const crown=sphere(1,material(0x2d743d),0,2.3,0,group);
+ crown.scale.set(1.1,1.35,1);
+ group.position.set(x,0,z);world.add(group);scenery.push(group);
+}
+function createMountain(x,z,s){
+ const m=new THREE.Mesh(
+  new THREE.ConeGeometry(5,12,5),
+  material(0x7897a0)
+ );
+ m.position.set(x,5,z);m.scale.set(s,s,1);
+ world.add(m);scenery.push(m);
+ const snow=new THREE.Mesh(
+  new THREE.ConeGeometry(1.9,3,5),
+  material(0xf0f5ed)
+ );
+ snow.position.set(x,10,z);world.add(snow);scenery.push(snow);
+}
+for(let i=0;i<30;i++){
+ createTree(i%2===0?-8-Math.random()*12:8+Math.random()*12,-i*6-5);
+}
+for(let i=0;i<12;i++){
+ createMountain(i%2?-23:23,-i*18-20,1+Math.random());
+}
+
+const clouds=[];
+for(let i=0;i<9;i++){
+ const g=new THREE.Group();
+ for(let j=0;j<4;j++){
+  const s=sphere(1.5,material(0xf6fbfa),j*1.7,Math.random(),0,g);
+  s.scale.set(1.4,.7,1);
+ }
+ g.position.set((Math.random()-.5)*55,15+Math.random()*8,-i*22);
+ world.add(g);clouds.push(g);
+}
+
+/* ------------------ PFERD ------------------ */
+
+const horse=new THREE.Group();
+scene.add(horse);
+
+const horseBody=new THREE.Group();
+horse.add(horseBody);
+
+const horseMat=material(SKINS[save.selected].color);
+const darkMat=material(0x38251d);
+const maneMat=material(0x33231e);
+
+const body=sphere(.65,horseMat,0,1.2,0,horseBody);
+body.scale.set(1.15,.65,.75);
+
+const neck=sphere(.35,horseMat,0,1.7,-.42,horseBody);
+neck.scale.set(.7,1.5,.7);
+neck.rotation.x=-.4;
+
+const head=sphere(.32,horseMat,0,2.35,-.7,horseBody);
+head.scale.set(.8,1.15,.75);
+
+const muzzle=sphere(.23,material(0x9c7659),0,2.15,-.93,horseBody);
+muzzle.scale.set(1,.65,.7);
+
+sphere(.055,material(0x111111),-.23,2.43,-.89,horseBody);
+sphere(.055,material(0x111111),.23,2.43,-.89,horseBody);
+
+const mane=sphere(.28,maneMat,0,2.35,-.42,horseBody);
+mane.scale.set(1,1.7,.7);
+
+for(const x of [-.2,.2]){
+ const ear=new THREE.Mesh(new THREE.ConeGeometry(.1,.38,8),horseMat);
+ ear.position.set(x,2.75,-.7);ear.rotation.x=-.2;
+ horseBody.add(ear);
+}
+
+const legs=[];
+for(const x of [-.38,.38]){
+ for(const z of [-.42,.43]){
+  const pivot=new THREE.Group();
+  pivot.position.set(x,.95,z);
+  horseBody.add(pivot);
+  const leg=box(.19,.75,.2,horseMat,0,-.34,0,pivot);
+  box(.2,.13,.24,darkMat,0,-.73,-.02,pivot);
+  legs.push(pivot);
+ }
+}
+const tail=new THREE.Mesh(new THREE.ConeGeometry(.16,.9,8),maneMat);
+tail.position.set(0,1.2,.9);tail.rotation.x=-.8;
+horseBody.add(tail);
+
+horse.position.set(0,0,2);
+
+/* ------------------ HINDERNISSE ------------------ */
+
+const obstacles=[];
+const collectibles=[];
+const particles=[];
+let lane=0,velocityY=0,isJumping=false,isSliding=false;
+let slideTimer=0,spawnTimer=0,coinTimer=0;
+let running=false,paused=false,menuMode=true;
+let score=0,runCoins=0,distance=0,gameSpeed=16;
+let elapsed=0,fps=0,fpsTime=0,fpsFrames=0;
+let lastLaneChange=0;
+
+function createObstacle(){
+ const laneIndex=Math.floor(Math.random()*3)-1;
+ const kind=Math.random()<.45?"hay":Math.random()<.5?"fence":"rock";
+ const g=new THREE.Group();
+ let mesh;
+ if(kind==="hay"){
+  mesh=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.1,1.1),material(0xd6a345));
+  mesh.position.y=.55;
+ }else if(kind==="fence"){
+  box(1.7,.2,.2,mats.wood,0,1,0,g);
+  box(1.7,.2,.2,mats.wood,0,.5,0,g);
+  for(let x of [-.7,.7])box(.2,1.3,.2,mats.wood,x,.65,0,g);
+ }else{
+  mesh=new THREE.Mesh(new THREE.DodecahedronGeometry(.65),mats.rock);
+  mesh.position.y=.55;
+ }
+ if(mesh){mesh.castShadow=true;g.add(mesh);}
+ g.position.set(laneIndex*3,0,-85);
+ world.add(g);
+ obstacles.push({group:g,lane:laneIndex,kind,hit:false});
+}
+
+function createCoin(){
+ const laneIndex=Math.floor(Math.random()*3)-1;
+ const g=new THREE.Group();
+ const coin=new THREE.Mesh(
+  new THREE.TorusGeometry(.3,.12,8,16),
+  new THREE.MeshStandardMaterial({color:0xffa92b,metalness:.7,roughness:.25,emissive:0x6d3400})
+ );
+ g.add(coin);
+ const carrot=sphere(.17,mats.orange,0,0,0,g);
+ carrot.scale.set(.6,1.6,.6);
+ g.position.set(laneIndex*3,1.1,-85);
+ world.add(g);
+ collectibles.push(g);
+}
+
+function clearObjects(){
+ for(const o of obstacles)world.remove(o.group);
+ for(const o of collectibles)world.remove(o);
+ obstacles.length=0;collectibles.length=0;
+}
+
+/* ------------------ PARTIKEL ------------------ */
+
+function particleBurst(position,color=0xffa52b){
+ if(!settings.particles)return;
+ for(let i=0;i<8;i++){
+  const p=sphere(.07,new THREE.MeshBasicMaterial({color}),position.x,position.y,position.z,scene);
+  p.userData.velocity=new THREE.Vector3((Math.random()-.5)*5,Math.random()*5,(Math.random()-.5)*5);
+  p.userData.life=.6;particles.push(p);
+ }
+}
+
+function updateParticles(dt){
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];p.userData.life-=dt;
+  p.position.addScaledVector(p.userData.velocity,dt);
+  p.userData.velocity.y-=8*dt;
+  if(p.userData.life<=0){
+   scene.remove(p);p.geometry.dispose();p.material.dispose();particles.splice(i,1);
+  }
+ }
+}
+
+/* ------------------ SPIELSTEUERUNG ------------------ */
+
+function move(direction){
+ if(!running||paused)return;
+ const next=Math.max(-1,Math.min(1,lane+direction));
+ if(next!==lane){
+  lane=next;lastLaneChange=elapsed;
+  playSound(480,.07);
+  horse.position.x=lane*3;
+ }
+}
+
+function jump(){
+ if(!running||paused||isJumping)return;
+ velocityY=settings.jumpPower;
+ isJumping=true;isSliding=false;
+ playSound(620,.1);
+}
+function slide(){
+ if(!running||paused||isJumping)return;
+ isSliding=true;slideTimer=.7;
+ horseBody.scale.y=.58;
+ playSound(250,.08);
+}
+
+window.move=move;window.jump=jump;window.slide=slide;
+
+let swipeStart=null;
+renderer.domElement.addEventListener("touchstart",e=>{
+ const t=e.changedTouches[0];swipeStart={x:t.clientX,y:t.clientY};
+},{passive:true});
+renderer.domElement.addEventListener("touchend",e=>{
+ if(!swipeStart||!running||paused)return;
+ const t=e.changedTouches[0];
+ const dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;
+ if(Math.max(Math.abs(dx),Math.abs(dy))>25){
+  if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);
+  else if(dy<0)jump();else slide();
+ }
+ swipeStart=null;
+},{passive:true});
+
+window.addEventListener("keydown",e=>{
+ if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
+ if(e.repeat)return;
+ if(e.key==="ArrowLeft"||e.key==="a")move(-1);
+ if(e.key==="ArrowRight"||e.key==="d")move(1);
+ if(e.key==="ArrowUp"||e.key==="w"||e.key===" ")jump();
+ if(e.key==="ArrowDown"||e.key==="s")slide();
+ if(e.key==="Escape"&&running){pauseGame();}
+});
+
+/* ------------------ AUDIO ------------------ */
+
+let audioContext=null;
+function playSound(freq,duration){
+ if(!settings.sound||settings.volume<=0)return;
+ try{
+  audioContext??=new AudioContext();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(settings.volume/100*.08,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+
+/* ------------------ SPIELABLAUF ------------------ */
+
+function startGame(){
+ hideAllScreens();
+ clearObjects();
+ score=0;runCoins=0;distance=0;elapsed=0;
+ lane=0;velocityY=0;isJumping=false;isSliding=false;
+ horse.position.set(0,0,2);horseBody.scale.y=1;
+ gameSpeed=16*settings.speed;spawnTimer=1;coinTimer=1;
+ running=true;paused=false;menuMode=false;
+ document.getElementById("gameHud").classList.remove("hidden");
+ document.getElementById("mobileControls").classList.remove("hidden");
+ document.getElementById("gameHint").classList.remove("hidden");
+ updateHud();
+}
+
+function pauseGame(){
+ if(!running||paused)return;
+ paused=true;
+ document.getElementById("pauseScreen").classList.remove("hidden");
+}
+function resumeGame(){
+ paused=false;document.getElementById("pauseScreen").classList.add("hidden");
+}
+function quitGame(){
+ running=false;paused=false;
+ hideAllScreens();
+ document.getElementById("mainMenu").classList.remove("hidden");
+ document.getElementById("gameHud").classList.add("hidden");
+ document.getElementById("mobileControls").classList.add("hidden");
+ document.getElementById("gameHint").classList.add("hidden");
+}
+function gameOver(){
+ running=false;
+ save.runs++;
+ save.distance+=Math.floor(distance);
+ save.totalCoins+=runCoins;
+ save.highscore=Math.max(save.highscore,Math.floor(score));
+ persist();
+ document.getElementById("finalScore").textContent=Math.floor(score);
+ document.getElementById("finalCoins").textContent=runCoins;
+ document.getElementById("finalDistance").textContent=Math.floor(distance);
+ document.getElementById("finalBest").textContent=save.highscore;
+ document.getElementById("gameHud").classList.add("hidden");
+ document.getElementById("mobileControls").classList.add("hidden");
+ document.getElementById("gameHint").classList.add("hidden");
+ document.getElementById("gameOver").classList.remove("hidden");
+ playSound(100,.5);
+}
+
+function updateHud(){
+ document.getElementById("score").textContent=Math.floor(score);
+ document.getElementById("coins").textContent=runCoins+" 🥕";
+ document.getElementById("gameHud").style.display=settings.hud?"flex":"none";
+ document.getElementById("gameHint").style.display=settings.hints?"block":"none";
+}
+
+/* ------------------ KOLLISIONEN ------------------ */
+
+function checkCollisions(){
+ const hx=horse.position.x;
+ for(const o of obstacles){
+  if(o.hit)continue;
+  const z=Math.abs(o.group.position.z-horse.position.z);
+  const x=Math.abs(o.group.position.x-hx);
+  if(z<1.05&&x<1.15){
+   let safe=false;
+   if(o.kind==="fence"&&isSliding)safe=true;
+   if(o.kind==="hay"&&horse.position.y>1.05)safe=true;
+   if(o.kind==="rock"&&horse.position.y>1.05)safe=true;
+   if(!safe){o.hit=true;gameOver();return;}
+   o.hit=true;
+  }
+ }
+ for(let i=collectibles.length-1;i>=0;i--){
+  const c=collectibles[i];
+  if(Math.abs(c.position.z-horse.position.z)<1.3&&Math.abs(c.position.x-hx)<1.2&&Math.abs(c.position.y-(horse.position.y+1))<1.5){
+   runCoins++;score+=30;
+   particleBurst(c.position);
+   world.remove(c);collectibles.splice(i,1);
+   playSound(800,.08);
+  }
+ }
+}
+
+/* ------------------ UPDATE ------------------ */
+
+function updateGame(dt){
+ elapsed+=dt;
+ const difficulty=settings.difficulty;
+ if(settings.acceleration)gameSpeed+=dt*.13*difficulty;
+ gameSpeed=Math.min(gameSpeed,35*difficulty);
+
+ distance+=gameSpeed*dt;
+ score+=gameSpeed*dt*settings.speed*.7;
+
+ spawnTimer-=dt;
+ coinTimer-=dt;
+ if(spawnTimer<=0){
+  createObstacle();
+  spawnTimer=Math.max(.65,1.5-gameSpeed*.017)*(.8+Math.random()*.5);
+ }
+ if(coinTimer<=0){
+  if(Math.random()<.9)createCoin();
+  coinTimer=1+Math.random()*.9;
+ }
+
+ velocityY-=settings.gravity*dt;
+ horse.position.y+=velocityY*dt;
+ if(horse.position.y<=0){
+  horse.position.y=0;velocityY=0;isJumping=false;
+ }
+ if(settings.autoJump&&!isJumping&&Math.random()<.002)jump();
+
+ if(isSliding){
+  slideTimer-=dt;
+  if(slideTimer<=0){isSliding=false;horseBody.scale.y=1;}
+ }
+ horse.position.x=THREE.MathUtils.damp(horse.position.x,lane*3,12,dt);
+
+ const gallop=elapsed*gameSpeed*.75;
+ legs.forEach((leg,i)=>{
+  leg.rotation.x=Math.sin(gallop+(i%2)*Math.PI+(i>1?Math.PI:0))*.75;
+ });
+ horseBody.position.y=Math.abs(Math.sin(gallop*2))*.09;
+ horseBody.rotation.z=(lane*3-horse.position.x)*-.04;
+ tail.rotation.z=Math.sin(elapsed*5)*.2;
+ head.rotation.x=Math.sin(elapsed*3)*.04;
+
+ for(const o of obstacles){
+  o.group.position.z+=gameSpeed*dt;
+ }
+ for(let i=obstacles.length-1;i>=0;i--){
+  if(obstacles[i].group.position.z>12){
+   world.remove(obstacles[i].group);obstacles.splice(i,1);
+  }
+ }
+ for(const c of collectibles){
+  c.position.z+=gameSpeed*dt;
+  c.rotation.y+=dt*2.5;
+  c.position.y=1.1+Math.sin(elapsed*5+c.position.z)*.12;
+ }
+ for(let i=collectibles.length-1;i>=0;i--){
+  if(collectibles[i].position.z>12){
+   world.remove(collectibles[i]);collectibles.splice(i,1);
+  }
+ }
+
+ scenery.forEach(obj=>{
+  obj.position.z+=gameSpeed*dt*.55;
+  if(obj.position.z>25)obj.position.z-=200;
+ });
+ clouds.forEach(c=>{
+  c.position.x+=dt*.4;
+  if(c.position.x>35)c.position.x=-35;
+ });
+
+ checkCollisions();
+ updateHud();
+
+ camera.position.x=THREE.MathUtils.damp(camera.position.x,horse.position.x*.35,3,dt);
+ camera.position.y=5+horse.position.y*.3;
+ camera.fov=THREE.MathUtils.damp(camera.fov,settings.fov,4,dt);
+ camera.updateProjectionMatrix();
+ camera.lookAt(horse.position.x*.4,1.2,-5);
+ if(settings.cameraShake&&isJumping){
+  camera.position.y+=Math.sin(elapsed*18)*.025;
+ }
+}
+
+/* ------------------ MENÜ UND SHOP ------------------ */
+
+function hideAllScreens(){
+ document.querySelectorAll(".screen").forEach(e=>e.classList.add("hidden"));
+}
+window.showScreen=function(id){
+ running=false;paused=false;
+ hideAllScreens();
+ document.getElementById(id).classList.remove("hidden");
+ if(id==="settings")buildSettings();
+ if(id==="shop")buildShop();
+ if(id==="stats")buildStats();
+ document.getElementById("gameHud").classList.add("hidden");
+ document.getElementById("mobileControls").classList.add("hidden");
+ document.getElementById("gameHint").classList.add("hidden");
+};
+
+window.startGame=startGame;
+window.pauseGame=pauseGame;
+window.resumeGame=resumeGame;
+window.quitGame=quitGame;
+window.resetSettings=resetSettings;
+
+function buildStats(){
+ document.getElementById("statHigh").textContent=save.highscore;
+ document.getElementById("statRuns").textContent=save.runs;
+ document.getElementById("statCoins").textContent=save.totalCoins;
+ document.getElementById("statDistance").textContent=save.distance;
+}
+
+function buildShop(){
+ document.getElementById("shopCoins").textContent=save.totalCoins;
+ const grid=document.getElementById("shopGrid");
+ grid.innerHTML="";
+ SKINS.forEach((skin,i)=>{
+  const div=document.createElement("div");div.className="skin";
+  div.innerHTML=`<div class="horse-icon">${skin.icon}</div><strong>${skin.name}</strong><p style="font-size:11px;color:#b4c4ce">${skin.price===0?"Kostenlos":skin.price+" Karotten"}</p>`;
+  const btn=document.createElement("button");
+  if(save.selected===i)btn.textContent="AUSGEWÄHLT";
+  else if(save.unlocked.includes(i))btn.textContent="AUSWÄHLEN";
+  else btn.textContent="KAUFEN";
+  btn.onclick=()=>{
+   if(save.unlocked.includes(i)){
+    save.selected=i;
+    horseMat.color.setHex(skin.color);
+    persist();buildShop();notify("Pferd ausgewählt!");
+   }else if(save.totalCoins>=skin.price){
+    save.totalCoins-=skin.price;save.unlocked.push(i);
+    save.selected=i;horseMat.color.setHex(skin.color);
+    persist();buildShop();notify("Neues Pferd freigeschaltet!");
+   }else notify("Du brauchst mehr Karotten!");
+  };
+  div.appendChild(btn);grid.appendChild(div);
+ });
+}
+
+/* ------------------ GRAFIK ------------------ */
+
+function applyGraphicsSettings(){
+ renderer.shadowMap.enabled=settings.shadows&&settings.quality!=="low";
+ renderer.setPixelRatio(Math.min(devicePixelRatio,settings.renderScale*1.5));
+ renderer.toneMappingExposure=settings.lighting?1.15:.8;
+ sun.intensity=settings.lighting?3:1.2;
+ ambient.intensity=settings.lighting?2:.8;
+ scene.fog.near=15;
+ scene.fog.far=settings.drawDistance;
+ scene.fog.color.set(settings.environment?0x9bcbdc:0x83c8e5);
+ scene.fog=settings.environment?new THREE.Fog(scene.fog.color,35,settings.drawDistance):null;
+ renderer.shadowMap.enabled=settings.shadows;
+ renderer.setSize(innerWidth,innerHeight);
+}
+applyGraphicsSettings();
+
+/* ------------------ HINTERGRUND ------------------ */
+
+function animateMenu(dt){
+ const t=clock.elapsedTime;
+ horse.position.x=Math.sin(t*.6)*.5;
+ horse.position.y=Math.abs(Math.sin(t*2))*.1;
+ horse.rotation.y=Math.sin(t*.4)*.2;
+ horseBody.position.y=Math.abs(Math.sin(t*3))*.07;
+ legs.forEach((l,i)=>l.rotation.x=Math.sin(t*3+(i%2)*Math.PI)*.3);
+ for(const c of clouds)c.position.x+=dt*.15;
+ camera.position.x=Math.sin(t*.2)*.5;
+ camera.position.y=5+Math.sin(t*.3)*.3;
+ camera.lookAt(0,1,-5);
+}
+
+/* ------------------ HAUPTSCHLEIFE ------------------ */
+
+function animate(){
+ requestAnimationFrame(animate);
+ let dt=Math.min(clock.getDelta(),.04);
+ if(!paused){
+  if(running)updateGame(dt);
+  else if(menuMode)animateMenu(dt);
+ }
+ updateParticles(dt);
+ fpsFrames++;fpsTime+=dt;
+ if(fpsTime>=1){
+  fps=fpsFrames/fpsTime;fpsFrames=0;fpsTime=0;
+  if(settings.showFPS&&running){
+   document.getElementById("gameHint").textContent=Math.round(fps)+" FPS";
+  }
+ }
+ renderer.render(scene,camera);
+}
+animate();
+
+/* ------------------ HILFSFUNKTIONEN ------------------ */
+
+function notify(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.style.opacity=1;
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.opacity=0,1700);
+}
+
+window.addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ applyGraphicsSettings();
+});
+
+window.addEventListener("blur",()=>{
+ if(running&&!paused)pauseGame();
+});
+
+buildSettings();
+buildShop();
+persist();
+</script>
+</body>
+</html>
