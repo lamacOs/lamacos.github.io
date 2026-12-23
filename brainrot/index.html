@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAINROT CLUB 2.0 💀</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap');
+
+:root{
+ --pink:#ff38a8;
+ --purple:#9347ff;
+ --cyan:#35eaff;
+ --bg:#090912;
+ --card:#17172a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:white;
+ font-family:'Space Grotesk',sans-serif;
+ text-align:center;overflow-x:hidden;
+ transition:.4s;
+}
+body::before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:radial-gradient(circle at 20% 20%,#7424ff22,transparent 35%),
+ radial-gradient(circle at 80% 70%,#ff38a822,transparent 35%);
+}
+header{
+ max-width:950px;margin:auto;padding:20px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap;
+}
+.logo{font-size:21px;font-weight:800;cursor:pointer}
+.logo span{color:var(--pink)}
+.stats{display:flex;gap:7px;flex-wrap:wrap}
+.stat{
+ background:#ffffff0d;border:1px solid #ffffff20;
+ padding:9px 12px;border-radius:12px;font-size:12px;
+}
+main{max-width:760px;margin:35px auto;padding:15px}
+.tag{
+ display:inline-block;background:#ff38a822;color:#ff75c3;
+ padding:8px 15px;border-radius:30px;font-size:11px;font-weight:bold;
+}
+h1{
+ font-size:clamp(43px,9vw,85px);line-height:.95;
+ letter-spacing:-5px;margin:25px 0 15px;
+}
+.gradient{
+ background:linear-gradient(90deg,#ff38a8,#9347ff,#35eaff);
+ -webkit-background-clip:text;color:transparent;
+}
+.subtitle{color:#9999ae;font-size:14px}
+.card{
+ margin:20px 0;background:linear-gradient(145deg,#19192e,#10101d);
+ border:1px solid #ffffff18;border-radius:24px;
+ padding:25px 20px;box-shadow:0 15px 60px #0005;
+}
+.heroEmoji{font-size:75px;display:block;margin:10px}
+#message{font-size:23px;font-weight:800;min-height:60px}
+#submessage{font-size:13px;color:#9999ae;min-height:25px}
+button{
+ font-family:inherit;color:white;border:0;cursor:pointer;font-weight:800;
+ transition:.15s;
+}
+button:active{transform:scale(.94)}
+button:hover{filter:brightness(1.2)}
+.mainbtn{
+ width:100%;max-width:340px;padding:22px;border-radius:17px;
+ margin-top:22px;font-size:21px;
+ background:linear-gradient(100deg,var(--pink),var(--purple));
+ box-shadow:0 8px 35px #a02bff55;
+}
+.progress{
+ height:9px;background:#ffffff12;border-radius:20px;
+ overflow:hidden;max-width:340px;margin:20px auto 5px;
+}
+#progressBar{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,var(--pink),var(--cyan));
+ transition:.3s;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.mini{
+ background:#ffffff0b;border:1px solid #ffffff18;
+ border-radius:17px;padding:16px;
+}
+.mini .number{font-size:26px;font-weight:800}
+.mini .desc{font-size:11px;color:#9292ac}
+.sectionTitle{font-size:17px;margin-top:0}
+.action{
+ padding:12px 17px;border-radius:12px;
+ background:linear-gradient(100deg,#7237e9,#bd39ae);
+ margin:5px;font-size:12px;
+}
+.achievement{
+ display:flex;justify-content:space-between;
+ padding:12px 5px;border-bottom:1px solid #ffffff10;
+ text-align:left;font-size:13px;
+}
+.locked{opacity:.35}
+.pet{font-size:75px;display:block}
+#toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,100px);
+ background:white;color:#111;padding:14px 20px;
+ border-radius:14px;font-weight:800;z-index:99;
+ transition:.3s;width:max-content;max-width:90%;
+}
+#toast.show{transform:translate(-50%,0)}
+.particle{
+ position:fixed;pointer-events:none;z-index:90;
+ font-size:25px;animation:fly 1.2s forwards;
+}
+@keyframes fly{
+ to{transform:translate(var(--x),-180px) rotate(360deg);opacity:0}
+}
+.shake{animation:shake .3s}
+@keyframes shake{
+ 25%{transform:translateX(-5px)}
+ 75%{transform:translateX(5px)}
+}
+.secretBox{
+ display:none;background:#23163a;border:1px solid #a34aff;
+ padding:15px;border-radius:15px;margin-top:15px;
+}
+.secretBox.show{display:block}
+input{
+ background:#ffffff12;color:white;border:1px solid #ffffff30;
+ padding:12px;border-radius:10px;font:inherit;width:65%;
+}
+footer{padding:30px;color:#55556e;font-size:11px}
+.rainbow{animation:rainbow 2s linear infinite}
+@keyframes rainbow{
+ 0%{filter:hue-rotate(0)}
+ 100%{filter:hue-rotate(360deg)}
+}
+.matrix{
+ background:#001000!important;
+ color:#5aff5a!important;
+}
+.matrix .card{background:#001b00;border-color:#1bff42}
+.matrix button{background:#003e00!important;color:#5aff5a}
+@media(max-width:500px){
+ .grid{grid-template-columns:1fr 1fr}
+ h1{letter-spacing:-3px}
+ header{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo" id="logo" onclick="logoClick()">
+ 🧠 BRAINROT<span> CLUB</span>
+ </div>
+ <div class="stats">
+  <div class="stat">⭐ <span id="xp">0</span> XP</div>
+  <div class="stat">🔥 LVL <span id="level">1</span></div>
+  <div class="stat">👥 <span id="visits">1</span></div>
+ </div>
+</header>
+
+<main>
+ <div class="tag">⚡ THE MOST USELESS WEBSITE EVER</div>
+ <h1>WELCOME TO<br><span class="gradient">BRAINROT.</span></h1>
+ <p class="subtitle">Du bist wieder hier. Das ist schon irgendwie verdächtig.</p>
+
+ <div class="card" id="arena">
+  <span class="heroEmoji" id="emoji">🗿</span>
+  <div id="message">Bist du bereit?</div>
+  <div id="submessage">Dein Schicksal liegt in einem Button.</div>
+  <button class="mainbtn" onclick="clickMe()">DRÜCK MICH 💀</button>
+  <div class="progress"><div id="progressBar"></div></div>
+  <small style="color:#888">NÄCHSTES LEVEL: <span id="remaining">100</span> XP</small>
+ </div>
+
+ <div class="grid">
+  <div class="mini">
+   <div class="number" id="clicks">0</div>
+   <div class="desc">👆 KLICKS</div>
+  </div>
+  <div class="mini">
+   <div class="number" id="rares">0</div>
+   <div class="desc">💎 LEGENDARY DROPS</div>
+  </div>
+  <div class="mini">
+   <div class="number" id="streak">1</div>
+   <div class="desc">🔥 TAGE STREAK</div>
+  </div>
+  <div class="mini">
+   <div class="number" id="rank">NOOB</div>
+   <div class="desc">🏆 DEIN RANG</div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3 class="sectionTitle">🐣 DEIN DIGITALER BEGLEITER</h3>
+  <span class="pet" id="pet">🥚</span>
+  <h3 id="petName">Mister Egg</h3>
+  <p style="font-size:12px;color:#999" id="petInfo">
+   Dein Haustier wartet auf seine erste XP-Portion.
+  </p>
+  <button class="action" onclick="feedPet()">FÜTTERN 🍕</button>
+ </div>
+
+ <div class="card">
+  <h3 class="sectionTitle">🎰 DAS GLÜCKSRAD</h3>
+  <div style="font-size:65px" id="wheel">🎡</div>
+  <p id="wheelText" style="color:#aaa;font-size:13px">
+   Vielleicht gewinnst du. Vielleicht auch nicht.
+  </p>
+  <button class="action" onclick="spin()">DREHEN 🎰 (50 XP)</button>
+ </div>
+
+ <div class="card">
+  <h3 class="sectionTitle">🎁 DAILY REWARD</h3>
+  <p id="dailyText" style="color:#999;font-size:13px">
+   Dein täglicher Unsinn wartet.
+  </p>
+  <button class="action" onclick="daily()">BONUS ABHOLEN</button>
+ </div>
+
+ <div class="card">
+  <h3 class="sectionTitle">🏆 ACHIEVEMENTS</h3>
+  <div id="achievements"></div>
+ </div>
+
+ <div class="card">
+  <h3 class="sectionTitle">🔐 GEHEIMLABOR</h3>
+  <p style="font-size:12px;color:#999">
+   Vielleicht gibt es hier mehr, als du denkst...
+  </p>
+  <input id="secretInput" placeholder="Geheimcode eingeben">
+  <button class="action" onclick="checkCode()">UNLOCK</button>
+  <div class="secretBox" id="secretBox">
+   <h3>🕵️ SECRET FOUND!</h3>
+   <p id="secretResult"></p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3 class="sectionTitle">📊 DEIN INTERNET-LEBEN</h3>
+  <div class="achievement"><span>👥 Besuche auf diesem Browser</span><b id="localVisits">1</b></div>
+  <div class="achievement"><span>👆 Gesamtklicks</span><b id="allClicks">0</b></div>
+  <div class="achievement"><span>⭐ Gesamt XP</span><b id="allXP">0</b></div>
+  <div class="achievement"><span>💎 Seltene Drops</span><b id="allRares">0</b></div>
+  <p style="font-size:10px;color:#777">
+   Der Besucherzähler zählt Browser-Besuche auf diesem Gerät.
+   Er ist kein globaler Live-Zähler.
+  </p>
+ </div>
+
+ <div class="card">
+  <h3 class="sectionTitle">🧪 DIE WISSENSCHAFT</h3>
+  <p style="font-size:13px;color:#999">
+   Diese Website wurde von 0 Wissenschaftlern getestet.
+   100% bestätigten, dass sie existiert.
+  </p>
+  <button class="action" onclick="useless()">BEWEIS ANZEIGEN</button>
+  <button class="action" onclick="soundToggle()">SOUND: <span id="soundStatus">AN</span> 🔊</button>
+ </div>
+
+ <p style="font-size:11px;color:#666;margin-top:30px">
+  BRAINROT CLUB · NO PURPOSE. MAXIMUM FUN.
+ </p>
+</main>
+
+<footer>
+ © 2026 BRAINROT CLUB · Du könntest gerade etwas Sinnvolles machen.
+</footer>
+<div id="toast"></div>
+
+<script>
+// ===================================
+// BRAINROT CLUB 2.0 - GAME ENGINE
+// ===================================
+
+const get=(key,def)=>localStorage.getItem(key)===null?def:JSON.parse(localStorage.getItem(key));
+const set=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+
+let clicks=get("br_clicks",0);
+let xp=get("br_xp",0);
+let rares=get("br_rares",0);
+let visits=get("br_visits",0)+1;
+let petLevel=get("br_pet",0);
+let streak=get("br_streak",1);
+let lastVisit=get("br_last","");
+let sound=true;
+let logoClicks=0;
+let codeBuffer="";
+let konami=[];
+let special50=false;
+
+const today=()=>{
+ let d=new Date();
+ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+};
+
+function save(){
+ set("br_clicks",clicks);
+ set("br_xp",xp);
+ set("br_rares",rares);
+ set("br_visits",visits);
+ set("br_pet",petLevel);
+ set("br_streak",streak);
+ set("br_last",today());
+}
+
+if(lastVisit!==today()){
+ let oldDate=new Date(lastVisit);
+ let yesterday=new Date();
+ yesterday.setDate(yesterday.getDate()-1);
+ if(lastVisit && oldDate.toDateString()===yesterday.toDateString()){
+  streak++;
+ }else if(lastVisit){
+  streak=1;
+ }
+}
+save();
+
+const events=[
+ ["🗿","DU BIST EIN FELS.","Stabil. Wirklich stabil.",5],
+ ["💀","BRO WAS MACHST DU.","Du hast einen Button gedrückt.",5],
+ ["🐸","FROSCHMOMENT.","Ribbit.",10],
+ ["🧠","GEHIRNZELLE AKTIVIERT.","Eine von drei.",15],
+ ["🦆","ENTE GEFUNDEN.","Die Ente hat dich auch gesehen.",10],
+ ["👑","DU BIST KÖNIG.","Dein Königreich ist ein Browserfenster.",20],
+ ["🚀","DU HAST ABGEHOBEN.","Landung nicht garantiert.",15],
+ ["🍞","BROT.","Es ist einfach Brot.",5],
+ ["🧍","JEMAND BEOBACHTET DICH.","Es ist dein Spiegelbild.",10],
+ ["🌌","UNIVERSUM FREIGESCHALTET.","Du bist ein Staubkorn mit WLAN.",25],
+ ["🧃","SAFTMOMENT.","Erfrischend sinnlos.",10],
+ ["🐢","SCHILDKRÖTENMODUS.","Langsam aber legendär.",15],
+ ["🦍","GORILLA POWER.","Unerklärlich stark.",20],
+ ["✨","DU BIST MAGISCH.","Deine Steuererklärung sagt etwas anderes.",15]
+];
+
+const achievements=[
+ [1,"Erster Kontakt","👆"],
+ [10,"Button-Süchtling","💀"],
+ [50,"Unaufhaltsam","🔥"],
+ [100,"Legende","👑"],
+ [250,"Touchscreen-Endgegner","🧠"],
+ [500,"Internet-Gott","🚀"],
+ [1000,"Was ist falsch mit dir?","💀"],
+ [2000,"Unsterblich","🌌"],
+ [5000,"DER AUSERWÄHLTE","💎"],
+ [10000,"BUTTON-LEGENDÄR","🗿"],
+ [25000,"UNREAL","👽"],
+ [50000,"DAS INTERNET BIST DU","⚡"]
+];
+
+function toast(t){
+ let el=document.getElementById("toast");
+ el.textContent=t;
+ el.classList.add("show");
+ setTimeout(()=>el.classList.remove("show"),2300);
+}
+
+function particles(amount=15){
+ for(let i=0;i<amount;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.textContent=["✨","💀","⭐","🔥","🗿","💎"][Math.floor(Math.random()*6)];
+  p.style.left=(35+Math.random()*30)+"%";
+  p.style.top="55%";
+  p.style.setProperty("--x",(Math.random()-.5)*350+"px");
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),1300);
+ }
+}
+
+function beep(freq=500){
+ if(!sound)return;
+ try{
+  let ctx=new(window.AudioContext||window.webkitAudioContext)();
+  let osc=ctx.createOscillator();
+  let gain=ctx.createGain();
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.frequency.value=freq;
+  gain.gain.value=.045;
+  osc.start();
+  osc.stop(ctx.currentTime+.08);
+  osc.onended=()=>ctx.close();
+ }catch(e){}
+}
+
+function clickMe(){
+ clicks++;
+ let rare=Math.random()<.025;
+ let e=events[Math.floor(Math.random()*events.length)];
+ let gained=e[3]+Math.floor(Math.random()*8);
+
+ if(rare){
+  e=["💎","LEGENDÄRER DROP!","DU HAST DAS UNMÖGLICHE GESCHAFFT.",100];
+  gained=100;rares++;
+  toast("💎 LEGENDÄRES EVENT!");
+  particles(35);
+  beep(1000);
+ }else{
+  beep(400+Math.random()*500);
+  toast("+"+gained+" XP!");
+ }
+
+ xp+=gained;
+ document.getElementById("emoji").textContent=e[0];
+ document.getElementById("message").textContent=e[1];
+ document.getElementById("submessage").textContent=e[2];
+
+ let arena=document.getElementById("arena");
+ arena.classList.remove("shake");
+ void arena.offsetWidth;
+ arena.classList.add("shake");
+
+ if(clicks===50 && !special50){
+  special50=true;
+  xp+=250;
+  toast("🔥 50 KLICKS! SUPERBONUS +250 XP");
+  particles(40);
+ }
+ if(clicks%100===0)toast("👑 "+clicks+" KLICKS. ABSOLUTE LEGEND.");
+ save();update();
+}
+
+function update(){
+ let level=Math.floor(xp/100)+1;
+ let progress=xp%100;
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("level").textContent=level;
+ document.getElementById("clicks").textContent=clicks;
+ document.getElementById("rares").textContent=rares;
+ document.getElementById("streak").textContent=streak;
+ document.getElementById("visits").textContent=visits;
+ document.getElementById("localVisits").textContent=visits;
+ document.getElementById("allClicks").textContent=clicks;
+ document.getElementById("allXP").textContent=xp;
+ document.getElementById("allRares").textContent=rares;
+ document.getElementById("progressBar").style.width=progress+"%";
+ document.getElementById("remaining").textContent=100-progress;
+
+ let rank="NOOB";
+ if(level>=5)rank="PRO";
+ if(level>=10)rank="GOD";
+ if(level>=25)rank="LEGEND";
+ if(level>=50)rank="🗿 GOAT";
+ if(level>=100)rank="UNREAL";
+ document.getElementById("rank").textContent=rank;
+
+ document.getElementById("achievements").innerHTML=
+ achievements.map(a=>`
+ <div class="achievement ${clicks<a[0]?'locked':''}">
+ <span>${a[2]} ${a[1]}</span>
+ <b>${clicks>=a[0]?'✅':'🔒'}</b>
+ </div>`).join("");
+
+ updatePet();
+}
+
+function updatePet(){
+ let pets=["🥚","🐣","🐥","🐤","🐔","🐉","👑🐉"];
+ let names=["Mister Egg","Baby Egg","Tiny Chicken","Super Chicken","Mega Chicken","Dragon Boss","GOD PET"];
+ let stage=Math.min(6,Math.floor(petLevel/5));
+ document.getElementById("pet").textContent=pets[stage];
+ document.getElementById("petName").textContent=names[stage];
+ document.getElementById("petInfo").textContent=
+ "Pet XP: "+petLevel+" · Nächste Entwicklung bei "+((stage+1)*5)+" Pet XP";
+}
+
+function feedPet(){
+ if(xp<10){toast("Du brauchst 10 XP zum Füttern!");return;}
+ xp-=10;petLevel++;
+ save();update();particles(10);
+ toast("🍕 DEIN PET WÄCHST!");
+ beep(700);
+}
+
+function spin(){
+ if(xp<50){toast("Du brauchst 50 XP!");return;}
+ xp-=50;
+ let outcomes=[
+  ["🍞","BROT GEWONNEN. +5 XP",5],
+  ["⭐","NICHT SCHLECHT! +30 XP",30],
+  ["💎","JACKPOT! +150 XP",150],
+  ["🗿","DU HAST EINEN STEIN GEWONNEN.",0],
+  ["🔥","DOPPELTER ERFOLG! +75 XP",75],
+  ["💀","PECH GEHABT. +0 XP",0],
+  ["👑","KÖNIGLICHER GEWINN! +250 XP",250]
+ ];
+ let r=outcomes[Math.floor(Math.random()*outcomes.length)];
+ document.getElementById("wheel").textContent=r[0];
+ document.getElementById("wheelText").textContent=r[1];
+ xp+=r[2];
+ if(r[2]>=150)particles(25);
+ save();update();beep(800);
+}
+
+function daily(){
+ let last=get("br_daily","");
+ if(last===today()){toast("💀 MORGEN WIEDER!");return;}
+ let reward=100+Math.floor(Math.random()*101);
+ xp+=reward;
+ set("br_daily",today());
+ document.getElementById("dailyText").textContent="Du hast "+reward+" XP bekommen. Unglaublich unnötig.";
+ toast("🎁 +"+reward+" XP DAILY!");
+ particles(25);save();update();
+}
+
+function useless(){
+ let arr=[
+ "Beweis 1: Du hast auf den Beweis geklickt.",
+ "Beweis 2: Ein Pinguin hat es bestätigt.",
+ "Beweis 3: Dein Browser schämt sich.",
+ "Beweis 4: Die Wissenschaft ist verwirrt.",
+ "Beweis 5: Es gibt keinen Beweis."
+ ];
+ toast(arr[Math.floor(Math.random()*arr.length)]);
+}
+
+function soundToggle(){
+ sound=!sound;
+ document.getElementById("soundStatus").textContent=sound?"AN":"AUS";
+ toast(sound?"🔊 SOUND AN":"🔇 SOUND AUS");
+}
+
+function logoClick(){
+ logoClicks++;
+ if(logoClicks>=7){
+  logoClicks=0;
+  xp+=777;save();update();particles(50);
+  toast("🦆 SECRET DUCK! +777 XP");
+ }
+}
+
+function activateSecret(code){
+ let messages={
+  MATRIX:"💚 Willkommen in der Matrix. Realität deaktiviert.",
+  RAINBOW:"🌈 RAINBOW MODE AKTIVIERT!",
+  BRAINROT:"🧠 Du hast das geheime Gehirnlevel entdeckt! +500 XP",
+  DEV:"🛠️ DEV MODE. Du bist jetzt offiziell verdächtig."
+ };
+ if(!messages[code])return false;
+ document.getElementById("secretBox").classList.add("show");
+ document.getElementById("secretResult").textContent=messages[code];
+ if(code==="MATRIX")document.body.classList.toggle("matrix");
+ if(code==="RAINBOW")document.body.classList.toggle("rainbow");
+ if(code==="BRAINROT"){xp+=500;particles(40);}
+ if(code==="DEV"){
+  toast("🛠️ DEV MODE UNLOCKED");
+  document.getElementById("submessage").textContent="Du hast den geheimen Entwicklerbereich gefunden.";
+ }
+ save();update();return true;
+}
+
+function checkCode(){
+ let code=document.getElementById("secretInput").value.trim().toUpperCase();
+ if(!activateSecret(code))toast("❌ FALSCHER CODE. Versuch es nochmal.");
+ else toast("🔓 SECRET UNLOCKED!");
+ document.getElementById("secretInput").value="";
+}
+
+document.getElementById("secretInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")checkCode();
+});
+
+// Secret typing codes
+document.addEventListener("keydown",e=>{
+ if(e.key.length===1){
+  codeBuffer=(codeBuffer+e.key).toUpperCase().slice(-20);
+  ["MATRIX","RAINBOW","BRAINROT","DEV"].forEach(c=>{
+   if(codeBuffer.endsWith(c)){activateSecret(c);toast("🔐 SECRET FOUND!");}
+  });
+ }
+});
+
+// Konami code
+document.addEventListener("keydown",e=>{
+ const keys=["ArrowUp","ArrowUp","ArrowDown","ArrowDown",
+ "ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+ konami.push(e.key);
+ if(konami.length>10)konami.shift();
+ if(keys.every((k,i)=>konami[i]===k)){
+  xp+=1000;rares++;save();update();
+  toast("👾 KONAMI GOD MODE! +1000 XP");
+  particles(60);konami=[];
+ }
+});
+
+// Night mode secret
+if(new Date().getHours()>=0 && new Date().getHours()<5){
+ document.body.classList.add("rainbow");
+ setTimeout(()=>toast("🌙 NACHTEULE ERKANNT."),1000);
+}
+
+update();
+
+</script>
+</body>
+</html>
