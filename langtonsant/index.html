@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langtons Ameise – Unbegrenzte Simulation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101318;color:#f1f3f5;font-family:Arial,sans-serif}
+header{padding:18px;background:#191e26}
+h1{margin:0;font-size:23px}
+main{max-width:1300px;margin:auto;padding:14px}
+.panel{background:#191e26;border:1px solid #303743;padding:14px;border-radius:10px;margin:12px 0}
+canvas{width:100%;height:min(65vh,700px);min-height:350px;background:white;display:block;border-radius:8px;cursor:grab;touch-action:none}
+canvas.dragging{cursor:grabbing}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#252d39;padding:10px;border-radius:8px;min-width:0}
+.stat span{font-size:12px;color:#aab3c0}
+.stat strong{display:block;font-size:clamp(16px,3vw,23px);overflow-wrap:anywhere}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:12px 0}
+button{background:#252d39;color:white;border:1px solid #414c5b;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#354357}
+button.primary{background:#2676db;border-color:#2676db}
+button.active{background:#176c48;border-color:#239b69}
+label{display:block;margin:12px 0 6px}
+input[type=range]{width:100%;accent-color:#398cff}
+input[type=number]{background:#101820;color:white;border:1px solid #526174;border-radius:7px;padding:10px;width:100%;font-size:16px}
+.inputrow{display:grid;grid-template-columns:1fr 125px;gap:12px;align-items:center}
+.small{color:#aab3c0;font-size:13px;line-height:1.5}
+.value{color:#72b0ff}
+select{background:#252d39;color:white;padding:9px;border-radius:7px}
+.status{padding:9px;background:#252d39;border-radius:8px;font-size:13px}
+@media(max-width:500px){
+ main{padding:8px}.stats{gap:4px}.stat{padding:7px}
+ .inputrow{grid-template-columns:1fr 105px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐜 Langtons Ameise</h1>
+<p class="small">Unbegrenzte Welt · Bewegliche Kamera · Hochgeschwindigkeit</p>
+</header>
+
+<main>
+
+<div class="stats">
+<div class="stat"><span>Schritte</span><strong id="steps">0</strong></div>
+<div class="stat"><span>Schwarze Felder</span><strong id="black">0</strong></div>
+<div class="stat"><span>Geschwindigkeit</span><strong id="actual">0/s</strong></div>
+</div>
+
+<div class="panel">
+<canvas id="board"></canvas>
+<p class="small">
+🔴 Ameise · ⬛ Schwarz · ⬜ Weiß
+<br>Mit der Maus ziehen oder auf dem Handy wischen, um die Kamera zu bewegen.
+</p>
+<div class="status" id="status">Bereit</div>
+</div>
+
+<div class="controls">
+<button class="primary" id="start">▶ Start</button>
+<button id="single">Ein Schritt</button>
+<button id="reset">↺ Neustart</button>
+<button id="clear">Alles löschen</button>
+</div>
+
+<div class="panel">
+<h3>📷 Kamera</h3>
+<div class="controls">
+<button class="active" id="follow">✓ Auto-Follow: AN</button>
+<button id="center">📍 Auf Ameise zentrieren</button>
+</div>
+<p class="small">
+Auto-Follow AN: Die Kamera folgt der Ameise.
+<br>Auto-Follow AUS: Die Kamera bleibt an deiner gewählten Position.
+<br>Du kannst die Kamera jederzeit mit Maus oder Finger verschieben.
+</p>
+
+<h3>🔎 Sichtfeld / Zoom</h3>
+<div class="inputrow">
+<input type="range" id="zoomRange" min="10" max="1000" value="80">
+<input type="number" id="zoomInput" min="10" max="1000" value="80">
+</div>
+<p class="small">Anzahl der sichtbaren Kästchen in der Breite.</p>
+</div>
+
+<div class="panel">
+<h3>⚡ Geschwindigkeit</h3>
+<div class="inputrow">
+<input type="range" id="speedRange" min="1" max="10000000" value="1000">
+<input type="number" id="speedInput" min="1" max="10000000" value="1000">
+</div>
+<p class="small">Bis zu 10.000.000 gewünschte Schritte pro Sekunde.</p>
+
+<h3>741-Felder-Suche</h3>
+<button class="primary" id="search741" style="width:100%">
+▶ Suche starten: 741 schwarze Felder
+</button>
+<p class="small">
+Startet auf einem leeren Spielfeld mit 10.000.000 gewünschten Schritten/s.
+Die Simulation stoppt automatisch beim ersten Erreichen von genau 741 schwarzen Feldern.
+</p>
+
+<label>Gitterlinien</label>
+<select id="grid">
+<option value="1">Anzeigen</option>
+<option value="0">Ausblenden</option>
+</select>
+
+<div class="controls">
+<button id="random">Zufallsmuster</button>
+<button id="pattern">741-Felder-Testmuster</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>📊 Ameise</h3>
+<p id="position">X: 0 | Y: 0</p>
+<p id="direction">Richtung: Norden ↑</p>
+<p class="small">
+Weiß: rechts drehen, schwarz färben, vorwärts gehen.
+<br>Schwarz: links drehen, weiß färben, vorwärts gehen.
+</p>
+</div>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$("board");
+const ctx=canvas.getContext("2d");
+
+let cells=new Set();
+let x=0,y=0,dir=0,steps=0;
+let camX=0,camY=0;
+let follow=true;
+let visible=80;
+let speed=1000;
+let running=false;
+let frame=null;
+let lastTime=0;
+let accumulator=0;
+let actual=0;
+let searchMode=false;
+
+const dirs=[[0,-1],[1,0],[0,1],[-1,0]];
+const names=["Norden ↑","Osten →","Süden ↓","Westen ←"];
+const key=(a,b)=>a+","+b;
+
+function resize(){
+ const r=canvas.getBoundingClientRect();
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(r.width*dpr);
+ canvas.height=Math.round(r.height*dpr);
+ draw();
+}
+
+function draw(){
+ const w=canvas.width,h=canvas.height;
+ const cx=w/2,cy=h/2;
+ const s=Math.min(w,h)/visible;
+
+ ctx.fillStyle="#fff";
+ ctx.fillRect(0,0,w,h);
+
+ // Weltkoordinaten in Bildschirmkoordinaten umrechnen.
+ for(const k of cells){
+   const [a,b]=k.split(",").map(Number);
+   const px=cx+(a-camX-.5)*s;
+   const py=cy+(b-camY-.5)*s;
+
+   if(px+s<0||py+s<0||px>w||py>h)continue;
+
+   ctx.fillStyle="#171717";
+   ctx.fillRect(px,py,s+.2,s+.2);
+ }
+
+ // Gitterlinien an den Grenzen der Weltfelder.
+ if($("grid").value==="1"&&s>=3){
+   ctx.strokeStyle="#ddd";
+   ctx.lineWidth=.5;
+   ctx.beginPath();
+
+   const left=camX-w/(2*s);
+   const right=camX+w/(2*s);
+   const top=camY-h/(2*s);
+   const bottom=camY+h/(2*s);
+
+   for(let i=Math.floor(left-.5)+1;i<=Math.ceil(right+.5);i++){
+     const px=cx+(i-camX-.5)*s;
+     ctx.moveTo(px,0);
+     ctx.lineTo(px,h);
+   }
+   for(let i=Math.floor(top-.5)+1;i<=Math.ceil(bottom+.5);i++){
+     const py=cy+(i-camY-.5)*s;
+     ctx.moveTo(0,py);
+     ctx.lineTo(w,py);
+   }
+   ctx.stroke();
+ }
+
+ // Ameise wird auf dem Zentrum ihres tatsächlichen Feldes gezeichnet.
+ const ax=cx+(x-camX)*s;
+ const ay=cy+(y-camY)*s;
+
+ ctx.fillStyle="#ef2929";
+ ctx.beginPath();
+ ctx.arc(ax,ay,Math.max(1.2,Math.min(8,s*.34)),0,Math.PI*2);
+ ctx.fill();
+
+ if(s>=12){
+   ctx.strokeStyle="white";
+   ctx.lineWidth=2;
+   ctx.beginPath();
+   ctx.moveTo(ax,ay);
+   ctx.lineTo(ax+dirs[dir][0]*s*.25,ay+dirs[dir][1]*s*.25);
+   ctx.stroke();
+ }
+
+ $("steps").textContent=steps.toLocaleString("de-DE");
+ $("black").textContent=cells.size.toLocaleString("de-DE");
+ $("actual").textContent=actual.toLocaleString("de-DE")+"/s";
+ $("position").textContent="X: "+x.toLocaleString("de-DE")+" | Y: "+y.toLocaleString("de-DE");
+ $("direction").textContent="Richtung: "+names[dir];
+}
+
+function step(){
+ const k=key(x,y);
+
+ if(cells.has(k)){
+   cells.delete(k);
+   dir=(dir+3)%4;
+ }else{
+   cells.add(k);
+   dir=(dir+1)%4;
+ }
+
+ x+=dirs[dir][0];
+ y+=dirs[dir][1];
+ steps++;
+}
+
+function pause(message){
+ running=false;
+ if(frame!==null)cancelAnimationFrame(frame);
+ frame=null;
+ $("start").textContent="▶ Start";
+ if(message)$("status").textContent=message;
+}
+
+function reset(){
+ pause("Bereit");
+ cells.clear();
+ x=0;y=0;dir=0;steps=0;
+ camX=0;camY=0;
+ actual=0;
+ searchMode=false;
+ if(follow)$("follow").textContent="✓ Auto-Follow: AN";
+ draw();
+}
+
+function loop(t){
+ if(!running)return;
+
+ if(!lastTime)lastTime=t;
+ const elapsed=Math.min((t-lastTime)/1000,.1);
+ lastTime=t;
+
+ accumulator+=elapsed*speed;
+
+ // Begrenzte Arbeit pro Bild für eine reaktionsfähige Oberfläche.
+ const count=Math.min(1000000,Math.floor(accumulator));
+ accumulator-=count;
+
+ let executed=0;
+
+ for(let i=0;i<count;i++){
+   step();
+   executed++;
+
+   if(searchMode&&cells.size===741){
+     searchMode=false;
+     accumulator=0;
+     pause("741 schwarze Felder erreicht – Simulation automatisch angehalten.");
+     break;
+   }
+ }
+
+ if(follow){
+   camX=x;
+   camY=y;
+ }
+
+ if(executed){
+   actual=Math.round(executed/Math.max(elapsed,.001));
+   draw();
+ }
+
+ if(running)frame=requestAnimationFrame(loop);
+}
+
+function start(){
+ if(running){
+   pause("Pausiert");
+   return;
+ }
+ running=true;
+ lastTime=0;
+ accumulator=0;
+ $("start").textContent="⏸ Pause";
+ $("status").textContent=searchMode?
+   "741-Felder-Suche läuft …":"Simulation läuft";
+ frame=requestAnimationFrame(loop);
+}
+
+// Kamera
+$("follow").onclick=()=>{
+ follow=!follow;
+ $("follow").textContent=follow?
+   "✓ Auto-Follow: AN":"○ Auto-Follow: AUS";
+ $("follow").classList.toggle("active",follow);
+ if(follow){
+   camX=x;camY=y;
+   draw();
+ }
+};
+
+$("center").onclick=()=>{
+ camX=x;camY=y;
+ follow=true;
+ $("follow").textContent="✓ Auto-Follow: AN";
+ $("follow").classList.add("active");
+ draw();
+};
+
+// Maus- und Touchsteuerung
+let pointer=null;
+let moved=false;
+let startX=0,startY=0,lastX=0,lastY=0;
+
+canvas.addEventListener("pointerdown",e=>{
+ pointer=e.pointerId;
+ moved=false;
+ startX=lastX=e.clientX;
+ startY=lastY=e.clientY;
+ canvas.setPointerCapture(pointer);
+ canvas.classList.add("dragging");
+});
+
+canvas.addEventListener("pointermove",e=>{
+ if(pointer!==e.pointerId)return;
+
+ const dx=e.clientX-lastX;
+ const dy=e.clientY-lastY;
+
+ if(Math.hypot(e.clientX-startX,e.clientY-startY)>5)moved=true;
+
+ if(moved){
+   // Beim manuellen Ziehen Auto-Follow abschalten.
+   follow=false;
+   $("follow").textContent="○ Auto-Follow: AUS";
+   $("follow").classList.remove("active");
+
+   const r=canvas.getBoundingClientRect();
+   const s=Math.min(canvas.width,canvas.height)/visible;
+   camX-=dx*(canvas.width/r.width)/s;
+   camY-=dy*(canvas.height/r.height)/s;
+   draw();
+ }
+
+ lastX=e.clientX;
+ lastY=e.clientY;
+});
+
+function endPointer(e){
+ if(pointer!==e.pointerId)return;
+
+ if(!moved){
+   const r=canvas.getBoundingClientRect();
+   const px=(e.clientX-r.left)*canvas.width/r.width;
+   const py=(e.clientY-r.top)*canvas.height/r.height;
+   const s=Math.min(canvas.width,canvas.height)/visible;
+
+   const a=Math.round(camX+(px-canvas.width/2)/s);
+   const b=Math.round(camY+(py-canvas.height/2)/s);
+   const k=key(a,b);
+
+   if(cells.has(k))cells.delete(k);
+   else cells.add(k);
+   draw();
+ }
+
+ pointer=null;
+ canvas.classList.remove("dragging");
+}
+
+canvas.addEventListener("pointerup",endPointer);
+canvas.addEventListener("pointercancel",e=>{
+ pointer=null;
+ canvas.classList.remove("dragging");
+});
+
+// Zahlenfelder und Regler synchronisieren.
+function bindInput(rangeId,inputId,min,max,callback){
+ const range=$(rangeId),input=$(inputId);
+
+ function update(value){
+   if(value===""||!Number.isFinite(Number(value)))return;
+   const n=Math.max(min,Math.min(max,Math.round(Number(value))));
+   range.value=n;
+   input.value=n;
+   callback(n);
+ }
+
+ range.addEventListener("input",()=>update(range.value));
+ input.addEventListener("change",()=>update(input.value));
+ input.addEventListener("keydown",e=>{
+   if(e.key==="Enter"){
+     update(input.value);
+     input.blur();
+   }
+ });
+}
+
+bindInput("speedRange","speedInput",1,10000000,n=>speed=n);
+bindInput("zoomRange","zoomInput",10,1000,n=>{
+ visible=n;
+ draw();
+});
+
+$("start").onclick=start;
+$("single").onclick=()=>{
+ pause("Einzelschritt");
+ searchMode=false;
+ step();
+ if(follow){camX=x;camY=y}
+ draw();
+};
+$("reset").onclick=reset;
+$("clear").onclick=reset;
+$("grid").onchange=draw;
+
+$("search741").onclick=()=>{
+ reset();
+ speed=10000000;
+ $("speedRange").value=speed;
+ $("speedInput").value=speed;
+ searchMode=true;
+ $("status").textContent="Suche nach genau 741 schwarzen Feldern …";
+ start();
+};
+
+$("random").onclick=()=>{
+ reset();
+ for(let i=0;i<741;i++){
+   cells.add(key(
+     Math.floor(Math.random()*41)-20,
+     Math.floor(Math.random()*41)-20
+   ));
+ }
+ draw();
+};
+
+$("pattern").onclick=()=>{
+ reset();
+ let n=0;
+ for(let r=1;n<741;r++){
+   for(let a=-r;a<=r&&n<741;a++){
+     for(let b=-r;b<=r&&n<741;b++){
+       if(Math.max(Math.abs(a),Math.abs(b))===r &&
+          ((a*17+b*31+a*b*7)%5===0)){
+         cells.add(key(a,b));
+         n++;
+       }
+     }
+   }
+ }
+ $("status").textContent="741-Felder-Testmuster geladen.";
+ draw();
+};
+
+$("grid").value="1";
+window.addEventListener("resize",resize);
+resize();
+</script>
+</body>
+</html>
