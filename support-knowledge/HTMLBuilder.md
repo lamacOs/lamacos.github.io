@@ -2,287 +2,281 @@
 <!-- source-path: HTMLBuilder -->
 <!-- source-files: ["HTMLBuilder/index.html"] -->
 
-# HTMLBuilder
+# HTMLBuilder – Support-Dokumentation
 
-- **Website-Name:** HTMLBuilder
-- **Titel der Website laut Quellcode:** „HTML Builder“
-- **Vermuteter Zweck:** Eine browserbasierte Website zum Erstellen, Bearbeiten und Anzeigen von HTML-Code. Der Quellcode enthält Layout-, Eingabe-, Ausgabe- und Vorschauelemente. Einzelne Funktionen konnten aufgrund des gekürzten Quellcodes nicht vollständig bestätigt werden.
-- **Quellcode-Pfad:** `HTMLBuilder/index.html`
-- **Datum der Erstellung:** 18.03.2025
+**Vermuteter Zweck:** HTMLBuilder ist eine browserbasierte Website zum Erstellen, Bearbeiten und Anzeigen von HTML-Code. Eine Eingabemaske, eine Ausgabe, eine Vorschau sowie Schaltflächen für Aktionen und einen Dark Mode sind im Quellcode angelegt. Die vollständigen JavaScript-Funktionen des HTML-Editors sind im bereitgestellten Ausschnitt jedoch nicht enthalten.
 
-> **Hinweis zur Quellcodegrundlage:** Der bereitgestellte Auszug ist ausdrücklich gekürzt und enthält teilweise eingebettete RTF-/Rich-Text-Fragmente. Die Dokumentation beschreibt daher nur erkennbare Elemente und kennzeichnet nicht eindeutig belegbare Abläufe entsprechend.
+**Quellcode-Pfad:** `HTMLBuilder/index.html`  
+**Datum der Erstellung:** 18.03.2025
 
 ---
 
 ## 1. Überblick
 
-HTMLBuilder ist eine einzelne, clientseitig gestaltete Weboberfläche. Im Quellcode erkennbar sind:
+HTMLBuilder ist eine einzelne, statische Website. Im Quellcode ist kein Login, kein Benutzerkonto und keine serverseitige Datenspeicherung für den HTML-Editor erkennbar.
 
-- eine Navigationsleiste mit einem Bild und der Bezeichnung „HTML Builder“,
-- ein großer Begrüßungs- und Erläuterungsbereich,
-- zwei nebeneinander angeordnete Karten beziehungsweise Arbeitsbereiche,
-- ein mehrzeiliges Eingabefeld,
-- orange hervorgehobene Aktionsschaltflächen,
-- ein Ausgabebereich,
-- ein eingebetteter Vorschau-Bereich,
-- ein Theme-Umschalter für ein helles und ein dunkles Erscheinungsbild,
-- ein fest positionierter Kundenservice-Chat,
-- eine responsive Darstellung für kleinere Bildschirmbreiten.
+Die Website verwendet ein responsives Layout mit zwei nebeneinanderliegenden Karten auf größeren Bildschirmen. Auf schmaleren Bildschirmen werden die Karten untereinander angezeigt.
 
-Die genaue Zuordnung der sichtbaren Überschriften und Schaltflächen ist nicht vollständig erkennbar, weil der zentrale HTML-Inhalt des Arbeitsbereichs im bereitgestellten Auszug nur teilweise bzw. in einem RTF-Fragment enthalten ist.
+### Bestätigte Bereiche
+
+1. Navigationsleiste mit Markenbereich
+2. Hero-Bereich mit Überschrift und Unterzeile
+3. Kartenbereich mit zwei Hauptkarten
+4. Eingabebereich für HTML beziehungsweise Quellcode
+5. Aktionsschaltflächen
+6. Ausgabebereich
+7. HTML-Vorschau in einem eingebetteten Rahmen
+8. Fußbereich
+9. KI-gestützter Kundenservice-Chat
 
 ---
 
 ## 2. Voraussetzungen
 
-### 2.1 Technische Voraussetzungen
+### Für die Verwendung des HTMLBuilders
 
-Für die Nutzung werden keine besonderen Angaben zu einer Anmeldung oder zu einem Benutzerkonto gefunden. Es ist daher **nicht eindeutig erkennbar**, ob die Website ohne Einschränkungen öffentlich zugänglich ist.
+- Ein aktueller Browser mit Unterstützung für HTML, CSS und JavaScript
+- Internetzugang, sofern die extern geladene Schriftart und der Kundenservice verwendet werden sollen
+- Grundkenntnisse in HTML und CSS werden für die effektive Nutzung empfohlen
 
-Der Quellcode setzt voraus:
+### Für den Kundenservice-Chat
 
-- einen aktuellen Browser mit JavaScript-Unterstützung,
-- HTML5- und CSS3-Unterstützung,
-- Unterstützung für `iframe`-Elemente,
-- für das Chat-Fenster eine Bildschirmhöhe, die CSS-Einheiten wie `dvh` unterstützt.
+- Internetzugang
+- Ein Browser, der JavaScript ausführt
+- Keine Anmeldung ist im Quellcode erkennbar
 
-### 2.2 Internetverbindung
-
-Eine Internetverbindung ist für die Darstellung der extern eingebundenen Schriftart „Inter“ erforderlich. Die Hauptfunktionalität des HTMLBuilders wird im vorliegenden Quellcode jedoch clientseitig gestaltet.
-
-Der Kundenservice-Chat sendet Anfragen an einen externen Worker-Dienst. Für eine Antwort aus diesem Chat ist daher eine erreichbare Verbindung zu diesem Dienst erforderlich.
-
-### 2.3 Browserberechtigungen
-
-Im Quellcode ist keine Anmeldung, keine Rollenprüfung und keine sichtbare Freigabeabfrage für die HTML-Erstellung erkennbar. Die Ausführung von HTML in der Vorschau erfolgt allerdings in einem eingebetteten Rahmen. Ob dabei zusätzliche Einschränkungen wie ein `sandbox`-Attribut oder eine Content Security Policy eingesetzt werden, ist im gekürzten Quellcode **nicht eindeutig erkennbar**.
+Die vom Chat angesprochenen Dienste, Datenverarbeitung und Aufbewahrungsdauer sind **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
-## 3. Sichtbare Bereiche der Website
+## 3. Sichtbarer Aufbau der Website
 
 ## 3.1 Navigationsleiste
 
-Oben auf der Seite befindet sich eine horizontale Navigationsleiste. Diese enthält:
+Im oberen Seitenbereich befindet sich eine Leiste mit:
 
-- ein sichtbares Bild mit einer maximalen Größe von 44 × 44 Pixeln,
-- die textuelle Marke „HTML Builder“,
-- rechts mindestens eine Schaltfläche mit der Klasse `theme-btn`.
+- einem Bild mit einer maximalen Größe von 44 × 44 Pixeln,
+- einem Markennamen neben dem Bild,
+- einer Schaltfläche mit der CSS-Klasse `theme-btn`.
 
-Die Navigationsleiste ist auf eine maximale Breite von 1400 Pixel begrenzt und zentriert sich im Browserfenster.
+Die Funktion der Schaltfläche ist aus dem CSS und der Definition eines dunklen Farbschemas sehr wahrscheinlich der Wechsel zwischen einem hellen und einem dunklen Erscheinungsbild. Die konkrete sichtbare Beschriftung der Schaltfläche ist im bereitgestellten Ausschnitt nicht enthalten.
 
-### Themenumschalter
+**Bestätigt:**  
+- Die Seite besitzt ein helles Standardfarbschema.
+- Ein dunkles Farbschema ist definiert.
+- Es existiert eine Schaltfläche mit der Klasse `theme-btn`.
 
-Die orange Schaltfläche rechts in der Navigationsleiste dient aufgrund der CSS-Klassen `theme-btn`, der Variable `[data-theme="dark"]` und der Beschreibung des dunklen Farbschemas sehr wahrscheinlich zum Umschalten zwischen:
+**Begründete Vermutung:**  
+- Die Schaltfläche schaltet zwischen hellen und dunklen Farben um.
 
-- hellem Erscheinungsbild,
-- dunklem Erscheinungsbild.
+## 3.2 Hero-Bereich
 
-**Bestätigt:** Für beide Erscheinungsbilder sind Farbvariablen hinterlegt.
+Unterhalb der Navigationsleiste wird ein zentrierter Begrüßungsbereich angezeigt. Er enthält:
 
-**Im Quellcode nicht eindeutig erkennbar:** Die sichtbare Beschriftung der Schaltfläche sowie der genaue Ablauf beim Umschalten. Die tatsächliche JavaScript-Logik für den Theme-Wechsel wurde im gekürzten Auszug nicht vollständig gezeigt.
+- eine große Hauptüberschrift,
+- einen erläuternden Text,
+- eine orange hervorgehobene Überschrift.
 
----
+Die konkreten Texte sind im bereitgestellten Ausschnitt nicht enthalten.
 
-## 3.2 Begrüßungsbereich
+## 3.3 Kartenbereich
 
-Unterhalb der Navigationsleiste befindet sich ein zentral ausgerichteter Hero-Bereich mit:
+Der Hauptbereich besteht aus zwei Karten. Die Karten werden auf Bildschirmen mit mehr als 1.000 Pixeln Breite nebeneinander und auf kleineren Bildschirmen untereinander dargestellt.
 
-- einer großen Überschrift in Akzentfarbe,
-- einem erläuternden Text in der Farbe `var(--muted)`.
+### Karte 1: Eingabe
 
-Die Überschrift verwendet im CSS eine Größe von 3rem und wird auf kleineren Bildschirmen auf 2rem reduziert.
+Die erste Karte enthält ein mehrzeiliges Textfeld mit der ID `html-input` beziehungsweise einer entsprechenden im Quellcode erkennbaren Eingabe-ID. Das Textfeld:
 
-Der konkrete Text dieser Überschrift und des Beschreibungstexts ist im gekürzten Quellcode nicht zuverlässig lesbar. Daher werden hier keine nicht belegten Formulierungen wiedergegeben.
+- ist mindestens 250 Pixel hoch,
+- kann in der Höhe vergrößert oder verkleinert werden,
+- verwendet eine Monospace-Schrift,
+- übernimmt die Text- und Hintergrundfarbe des gewählten Farbschemas.
 
----
+Die sichtbare Beschriftung des Textfeldes ist im Auszug nicht enthalten. Der Zweck ergibt sich jedoch aus dem Kontext der Website: Es handelt sich sehr wahrscheinlich um den HTML-Editor.
 
-## 3.3 Arbeitsbereich
+### Karte 2: Ausgabe und Vorschau
 
-Der zentrale Arbeitsbereich besteht aus einem Raster mit zwei gleich breiten Karten. Die Karten besitzen:
+Die zweite Karte enthält:
 
-- einen halbtransparenten weißen beziehungsweise dunklen Hintergrund,
-- abgerundete Ecken,
-- einen Schatten,
-- einen feinen Rahmen,
-- ausreichend Innenabstand.
+- eine Ausgabefläche mit der ID `output`,
+- einen eingebetteten Vorschau-Container mit der Klasse `preview`,
+- eine Höhe von 500 Pixeln für die Vorschau.
 
-Bis zu einer Bildschirmbreite von 1000 Pixeln werden die Karten untereinander angezeigt. Auf breiteren Bildschirmen stehen sie nebeneinander.
+**Bestätigt:**  
+- Für die Ausgabe ist eine eigene Fläche vorgesehen.
+- Eine HTML-Vorschau ist technisch vorgesehen.
+- Die Vorschau besitzt keinen sichtbaren Rahmen.
 
-### Eingabebereich
+**Begründete Vermutung:**  
+- Der Inhalt der Ausgabe wird gleichzeitig in der Vorschau gerendert.
+- Die Ausgabe kann kopiert, heruntergeladen oder an einen Server übermittelt werden.
 
-Im Quellcode ist ein `textarea` mit folgenden Eigenschaften vorhanden:
-
-- es nimmt die gesamte Breite des jeweiligen Bereichs ein,
-- es besitzt eine Mindesthöhe von 250 Pixeln,
-- es kann vertikal vergrößert oder verkleinert werden,
-- es verwendet eine Monospace-Schrift,
-- es übernimmt die Texte- und Rahmenfarben des aktiven Themes.
-
-Dieser Bereich dient sehr wahrscheinlich zur Eingabe von HTML-Code. Diese Zweckzuordnung ist durch die Seitenbenennung und das Vorhandensein eines separaten Vorschau-Bereichs naheliegend, im gekürzten HTML-Teil jedoch nicht vollständig ausgeschrieben.
-
-### Aktionsbereich
-
-Unterhalb des Eingabefeldes ist ein Bereich mit der Klasse `actions` vorgesehen. Er kann mehrere Schaltflächen aufnehmen, da er bei Platzmangel automatisch umbricht.
-
-Im Quellcode ist die Klasse `action-btn` für orange Aktionsschaltflächen definiert. Die tatsächlichen sichtbaren Beschriftungen der Schaltflächen sind im gekürzten Material nicht eindeutig feststellbar und werden deshalb hier nicht erfunden.
-
-### Ausgabebereich
-
-Ein Element mit der ID `output` besitzt eine Mindesthöhe von 250 Pixeln. Es ist für die Anzeige eines Ergebnisses vorgesehen.
-
-**Im Quellcode nicht eindeutig erkennbar:**
-
-- ob das Ergebnis als HTML-Quelltext,
-- als gerenderter HTML-Code,
-- oder als anderer Text ausgegeben wird.
-
-Ein separater `iframe` mit der Klasse `preview` ist ebenfalls vorhanden. Er besitzt eine Höhe von 500 Pixeln und dient sehr wahrscheinlich zur Live-Vorschau des eingegebenen HTMLs.
-
----
-
-## 3.4 Vorschau
-
-Der Vorschau-Bereich ist ein rahmenloses `iframe` mit weißem Hintergrund. In desktopbasierten Browsern wird er mit 500 Pixeln Höhe dargestellt.
-
-Bestätigt ist:
-
-- Das `iframe` ist Bestandteil der Seite.
-- Es besitzt eine feste Mindestdarstellungshöhe.
-- Es füllt die verfügbare Breite aus.
-- Die Darstellung ist unabhängig vom dunklen Seitenhintergrund weiterhin weiß.
-
-**Vermutung:** Das `iframe` erhält den Inhalt des Eingabefeldes als HTML und zeigt diesen gerendert an.
-
-**Im Quellcode nicht eindeutig erkennbar:**
-
-- ob die Vorschau sofort bei jeder Eingabe aktualisiert wird,
-- ob sie über eine eigene Schaltfläche gestartet wird,
-- ob externe Ressourcen in der Vorschau blockiert werden,
-- ob JavaScript in der Vorschau ausgeführt wird,
-- ob eine isolierte Sandbox verwendet wird.
-
----
-
-## 3.5 Fußbereich
-
-Am Ende der Seite steht ein zentrierter Footer mit grauer Textfarbe und zusätzlichem vertikalem Abstand.
-
-Der genaue Footer-Text ist im gekürzten Quellcode nicht eindeutig lesbar.
-
----
-
-## 3.6 Kundenservice-Chat
-
-Zusätzlich zum HTMLBuilder ist ein eigener Bereich mit der Bezeichnung „lamacHub Kundenservice“ eingebunden.
-
-### Öffnen und Schließen
-
-- Unten rechts befindet sich ein runder, grüner Öffner mit einem Chat-Symbol.
-- Der zugehörige aria-Beschriftung lautet „Kundensupport öffnen“.
-- Nach dem Öffnen erscheint ein fest positioniertes Fenster.
-- Im Fensteroberteil befindet sich die Schaltfläche „×“ mit der aria-Beschriftung „Chat schließen“.
-
-### Chatverlauf
-
-Der Chatverlauf befindet sich im Element „lamac-ai-messages“. Er ist standardmäßig mit folgender Begrüßung gefüllt:
-
-> Hallo! Wie kann ich dir weiterhelfen?
-
-Der Verlauf kann gescrollt werden. Eine animierte Anzeige mit drei Punkten signalisiert, während der Kundenservice antwortet.
-
-### Nachrichteneingabe
-
-Im Eingabefeld mit dem Platzhalter „Nachricht schreiben …“ kann der Besucher eine Frage eingeben.
-
-Eigenschaften:
-
-- Das Feld ist erforderlich.
-- Es akzeptiert maximal 1800 Zeichen.
-- Die automatische Vervollständigung ist deaktiviert.
-- Die aria-Beschriftung lautet „Deine Nachricht“.
-- Ein runder Pfeil sendet die Nachricht.
-
-### Darstellung der Antworten
-
-Antworten werden in Chatblöcken dargestellt. Die Oberfläche unterstützt die Darstellung von:
-
-- fettem und kursivem Text,
-- Überschriften,
-- Listen,
-- Zitaten,
-- Links,
-- Inline-Code,
-- Codeblöcken,
-- Tabellen,
-- Trennlinien.
-
-Eingebettetes HTML aus Antworten wird vor der Darstellung maskiert. Links werden nur für die Protokolle `http:` und `https:` zugelassen und öffnen sich in einem neuen Tab.
+Die genaue Belegung der sichtbaren Schaltflächen ist **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
 ## 4. Bedienung des HTMLBuilders
 
-Die folgende Anleitung beschreibt den wahrscheinlich vorgesehenen Arbeitsablauf. Die Punkte, die im gekürzten Quellcode nicht eindeutig belegt sind, werden ausdrücklich gekennzeichnet.
-
 ## 4.1 HTML-Code eingeben
 
-1. Öffnen Sie die Website im Browser.
-2. Suchen Sie das mehrzeilige Eingabefeld im Arbeitsbereich.
-3. Klicken Sie in das Eingabefeld.
-4. Geben Sie Ihren HTML-Code ein.
-5. Nutzen Sie den Ziehpunkt am rechten unteren Rand des Feldes, um dessen Höhe bei Bedarf zu verändern.
+1. Öffnen Sie die Website.
+2. Wechseln Sie zur Eingabekarte.
+3. Klicken Sie in das große Textfeld.
+4. Geben Sie Ihren HTML- beziehungsweise CSS-Code ein.
+5. Ziehen Sie bei Bedarf den unteren Rand des Textfeldes nach unten, um mehr Platz zu erhalten.
 
-Das Eingabefeld ist frei skalierbar. Es steht daher nicht fest, dass nur ein bestimmtes Format oder eine Höchstlänge für HTML-Code zulässig ist.
+Der Quellcode enthält keine automatische Formatierung, Syntaxhervorhebung oder Zeilennummern. Diese Funktionen sind daher nicht als bestätigt zu betrachten.
 
 ## 4.2 Code verarbeiten
 
-1. Prüfen Sie den eingegebenen Code.
-2. Verwenden Sie eine der sichtbaren Aktionsschaltflächen im Bereich unterhalb des Eingabefeldes.
-3. Warten Sie auf die Anzeige im Ausgabebereich und gegebenenfalls in der Vorschau.
+1. Prüfen Sie den eingegebenen Code auf Tippfehler und offene beziehungsweise geschlossene Tags.
+2. Betätigen Sie in der Aktionsleiste die zutreffende Aktionsschaltfläche.
+3. Warten Sie, bis die Ausgabe beziehungsweise Vorschau aktualisiert wird.
+4. Vergleichen Sie die Vorschau mit Ihrer Eingabe.
 
-**Im Quellcode nicht eindeutig erkennbar:** Die genaue Bezeichnung und Funktion der einzelnen Aktionsschaltflächen. Im Auszug ist nur erkennbar, dass mehrere orangefarbene Schaltflächen vorgesehen sind.
+Die sichtbaren Namen und die konkreten Funktionen der Schaltflächen aus der Klasse `action-btn` sind im Auszug nicht enthalten. Daher kann keine eindeutige Anleitung gegeben werden, ob beispielsweise eine Schaltfläche „Generieren“, „Ausführen“, „Kopieren“, „Leeren“ oder „Speichern“ ausführt.
 
-## 4.3 Vorschau prüfen
+## 4.3 Ausgabe verwenden
 
-1. Öffnen Sie den Eintrag beziehungsweise die Schaltfläche, deren Beschriftung auf „Vorschau“, „Anzeigen“ oder „Preview“ hinweist.
-2. Prüfen Sie das gerenderte Ergebnis im weißen Bereich.
-3. Passen Sie bei Abweichungen den HTML-Code im Eingabefeld an.
-4. Wiederholen Sie die Verarbeitung.
+1. Öffnen Sie den Ausgabebereich.
+2. Prüfen Sie das erzeugte Ergebnis.
+3. Markieren Sie den gewünschten Text mit der Maus.
+4. Kopieren Sie ihn über das Kontextmenü oder die Tastenkombination **Strg+C** beziehungsweise **Cmd+C**.
 
-Diese konkrete Schrittfolge setzt eine Vorschau-Aktionsschaltfläche voraus. Die tatsächliche sichtbare Beschriftung ist im gekürzten Quellcode nicht eindeutig erkennbar.
+Eine eigene Schaltfläche zum Kopieren ist im bereitgestellten Quellcode nicht eindeutig erkennbar.
 
-## 4.4 Ausgabe verwenden
+## 4.4 Vorschau prüfen
 
-Der Ausgabebereich ist mindestens 250 Pixel hoch. Er kann je nach Implementierung:
+1. Öffnen Sie die Karte mit der Vorschau.
+2. Prüfen Sie, ob Layout, Bilder, Farben und Responsivität wie erwartet dargestellt werden.
+3. Klicken Sie bei Bedarf mit der Maus in die Vorschau, um Links oder Bedienelemente des eingebetteten Inhalts zu testen.
 
-- den erzeugten HTML-Code,
-- eine Fehlermeldung,
-- oder ein anderes Verarbeitungsergebnis anzeigen.
-
-**Im Quellcode nicht eindeutig erkennbar:** Ob der Ausgabebereich Text kopierbar, herunterladbar oder anderweitig weiterverarbeitbar ist.
-
-## 4.5 Erscheinungsbild wechseln
-
-1. Kliczen Sie auf die Schaltfläche in der rechten Hälfte der Navigationsleiste.
-2. Prüfen Sie, ob Hintergrund, Karten, Texte und Rahmen in das dunkle Farbschema wechseln.
-3. Klicken Sie erneut, um zurückzuschalten.
-
-Die sichtbare Beschriftung dieser Schaltfläche und ihre genaue JavaScript-Implementierung sind im gekürzten Auszug nicht eindeutig erkennbar.
+Die Vorschau verwendet einen eingebetteten Rahmen. Ob der dargestellte Code vollständig isoliert von der Hauptseite ausgeführt wird, ist **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
-## 5. Bedienung des Kundenservice-Chats
+## 5. Dark Mode
 
-## 5.1 Support-Chat öffnen
+1. Suchen Sie in der Navigationsleiste die Schaltfläche mit der Klasse `theme-btn`.
+2. Betätigen Sie die Schaltfläche.
+3. Prüfen Sie, ob sich Hintergrund, Karten, Text und Rahmen entsprechend dem dunklen Farbschema geändert haben.
 
-1. Klicken Sie auf das runde grüne Chat-Symbol unten rechts.
-2. Das Fenster „lamacHub Kundenservice“ öffnet sich.
-3. Beginnen Sie mit Ihrer Frage im Feld „Nachricht schreiben …“.
+### Mögliche Einschränkungen
 
-## 5.2 Frage senden
+- Ob die gewählte Einstellung dauerhaft gespeichert wird, ist **im Quellcode nicht eindeutig erkennbar**.
+- Ob die Einstellung systemweit oder nur für diese Website gilt, ist nicht erkennbar.
+- Wird die Website neu geladen, kann die Farbe daher wieder auf den Standard zurückfallen, sofern keine Speicherung vorhanden ist.
 
-1. Tippen Sie Ihre Nachricht in das Eingabefeld.
-2. Senden Sie die Nachricht über den Pfeil rechts neben dem Eingabefeld.
-3. Während die Antwort vorbereitet wird, erscheint eine animierte Statusanzeige.
-4. Die Antwort wird anschließend im Chatverlauf angezeigt.
-5. Der Chatverlauf scrollt automatisch
+---
+
+## 6. Kundenservice-Chat
+
+## 6.1 Chat öffnen
+
+1. Klicken Sie unten rechts auf die runde grüne Schaltfläche mit dem Unterstützungssymbol.
+2. Das Chat-Fenster „lamacHub Kundenservice“ öffnet sich.
+3. In der Kopfzeile stehen der Name des Kundenservice und die Bezeichnung „KI-gestützter Support“.
+
+## 6.2 Nachricht senden
+
+1. Klicken Sie in das Feld mit dem Platzhalter „Nachricht schreiben …“.
+2. Geben Sie Ihre Frage ein.
+3. Klicken Sie auf das Senden-Symbol, oder senden Sie das Formular mit der Eingabetaste.
+4. Ihre Nachricht erscheint als grüne Nachricht in der Unterhaltung.
+5. Während der Verarbeitung zeigt eine animierte Statusanzeige an, dass geantwortet wird.
+
+Das Eingabefeld akzeptiert maximal 1.800 Zeichen. Das Attribut `required` verhindert das Absenden einer leeren Nachricht. Während laufender Anfragen wird die Sendeschaltfläche deaktiviert.
+
+## 6.3 Chat schließen
+
+1. Klicken Sie im Chat-Fenster oben rechts auf das Schließen-Symbol „×“.
+2. Das Fenster wird ausgeblendet.
+3. Über die runde Schaltfläche unten rechts können Sie es erneut öffnen.
+
+## 6.4 Unterstützte Darstellung
+
+Der Kundenservice kann Antworten in folgenden Formaten darstellen:
+
+- Absätze,
+- Überschriften,
+- fett und kursiv gesetzter Text,
+- durchgestrichener Text,
+- Inline-Code,
+- Codeblöcke,
+- Aufzählungen und nummerierte Listen,
+- Zitate,
+- Links,
+- Tabellen,
+- horizontale Trennlinien.
+
+Nur HTTP- und HTTPS-Links werden als klickbare Links erzeugt. Andere Linkformate werden nicht als Link übernommen. Von Antworten stammendes HTML wird vor der Darstellung maskiert, sodass die Antwort keine beliebigen HTML-Elemente direkt in den Chat einfügen kann.
+
+---
+
+## 7. Eingaben und Ausgaben
+
+## 7.1 HTML-Eingabefeld
+
+**Eingabe:** HTML-, CSS- oder sonstiger Quellcode  
+**Ausgabe:** Eine Ausgabefläche und eine grafische Vorschau  
+**Bestätigte Bearbeitungsfunktion:** vertikale Größenänderung des Textfelds
+
+## 7.2 Chat-Eingabefeld
+
+**Eingabe:** Text mit bis zu 1.800 Zeichen  
+**Ausgabe:** Eine sichtbare Nutzernachricht und eine Antwort des Kundenservice
+
+Der Quellcode enthält keine sichtbare Einstellung zum Löschen des Chatverlaufs. Ob der Verlauf beim Schließen, Neuladen oder Verlassen der Website gelöscht wird, ist **im Quellcode nicht eindeutig erkennbar**.
+
+---
+
+## 8. Mobile Darstellung
+
+Für schmale Bildschirme gelten folgende bestätigte Anpassungen:
+
+- Die beiden Hauptkarten werden untereinander angezeigt.
+- Die Hero-Überschrift wird kleiner.
+- Der Kundenservice-Button bewegt sich näher an den unteren und rechten Bildschirmrand.
+- Das Chat-Fenster nimmt fast die gesamte Bildschirmbreite ein.
+- Der Chat passt sich an die verfügbare Bildschirmhöhe an.
+- Animationen werden deaktiviert, wenn im Betriebssystem „reduzierte Bewegung“ aktiviert ist.
+
+---
+
+## 9. Typische Probleme und Fehlerbehebung
+
+## 9.1 Der HTML-Builder reagiert nicht
+
+1. Öffnen Sie die Seite in einem aktuellen Browser.
+2. Laden Sie die Seite vollständig neu.
+3. Deaktivieren Sie vorübergehend Erweiterungen, die Webseiteninhalte verändern.
+4. Prüfen Sie die JavaScript-Konsole des Browsers auf Meldungen.
+5. Falls vorhanden, verwenden Sie eine private Browsing-Fenster, um zwischengespeicherte Dateien auszuschließen.
+
+Der vollständige JavaScript-Code des Builders ist im bereitgestellten Ausschnitt nicht enthalten. Daher kann eine konkrete Ursache für einen Ausfall der Generierung nicht bestätigt werden.
+
+## 9.2 Die Vorschau bleibt leer
+
+1. Prüfen Sie, ob das Eingabefeld tatsächlich HTML-Code enthält.
+2. Stellen Sie sicher, dass zentrale HTML-Tags wie `<html>`, `<body>` und der Inhalt nicht durch ein Syntaxproblem beschädigt sind.
+3. Schließen Sie alle Tags vollständig.
+4. Klicken Sie die Aktionsschaltfläche erneut.
+5. Prüfen Sie, ob JavaScript im Browser blockiert wird.
+
+Ein leeres Ergebnis kann auch auf einen fehlerhaften Code oder eine nicht abgeschlossene HTML-Struktur zurückgehen. Das ist eine **begründete Vermutung**, da die konkrete Verarbeitungslogik nicht vollständig vorliegt.
+
+## 9.3 Das Layout ist auf dem Smartphone gestört
+
+1. Öffnen Sie die Website im mobilen Browser oder im Geräteemulationsmodus.
+2. Prüfen Sie die horizontale Ausrichtung.
+3. Entfernen Sie feste Breiten aus dem eingebetteten HTML.
+4. Verwenden Sie stattdessen responsive Regeln wie `max-width: 100%`.
+5. Prüfen Sie, ob eine zu breite Tabelle oder ein nicht umbrechbarer Text das Layout erweitert.
+
+## 9.4 Der Kundenservice öffnet sich nicht
+
+1. Klicken Sie die grüne Schaltfläche unten rechts erneut.
+2. Prüfen Sie, ob JavaScript aktiviert ist.
+3. Laden Sie die Seite neu.
+4. Prüfen Sie die Netzwerkverbindung.
+5. Öffnen Sie die Browserkonsole und prüfen Sie auf Netzwerk
