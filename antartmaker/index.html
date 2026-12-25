@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Ant Pixel Artist</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:24px;background:#10131c;color:#f4f5fa;
+  font-family:Arial,sans-serif
+}
+main{max-width:1100px;margin:auto}
+h1{margin-top:0}
+.panel{
+  background:#1b2030;padding:18px;border-radius:14px;
+  margin-bottom:16px
+}
+.controls{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px
+}
+label{display:block;font-size:14px;margin-bottom:7px;color:#c7cce0}
+input,select,button{
+  width:100%;padding:10px;border-radius:8px;
+  border:1px solid #424b63;background:#272e40;color:white
+}
+input[type=range]{padding:0;accent-color:#7c9cff}
+button{cursor:pointer;font-weight:bold}
+button:hover{background:#39445d}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.buttons button{flex:1;min-width:120px}
+canvas{
+  width:100%;height:auto;background:white;border-radius:12px;
+  image-rendering:pixelated;display:block
+}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;color:#cbd2e8}
+.speed-presets{display:flex;gap:7px;flex-wrap:wrap}
+.speed-presets button{width:auto;flex:1;min-width:75px}
+small{color:#aab2c9}
+</style>
+</head>
+<body>
+<main>
+<h1>🐜 Multi Ant Pixel Artist</h1>
+<p>Mehrere Ameisen malen gemeinsam ein Bild – jede Ameise mit ihrer eigenen Farbe.</p>
+
+<section class="panel">
+  <div class="controls">
+    <div>
+      <label>Bild hochladen</label>
+      <input id="file" type="file" accept="image/*">
+    </div>
+    <div>
+      <label>Anzahl der Ameisen / Farben</label>
+      <input id="ants" type="number" min="2" max="24" value="6">
+    </div>
+    <div>
+      <label>Pixelbreite des Bildes</label>
+      <input id="width" type="number" min="20" max="240" value="100">
+    </div>
+  </div>
+  <div class="buttons">
+    <button id="prepare">Bild vorbereiten</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>⚡ Geschwindigkeit</h3>
+  <div class="speed-presets">
+    <button data-speed="10">Langsam</button>
+    <button data-speed="100">Normal</button>
+    <button data-speed="1000">Schnell</button>
+    <button data-speed="5000">Sehr schnell</button>
+    <button data-speed="20000">Extrem</button>
+  </div>
+  <br>
+  <label>Geschwindigkeit: <strong id="speedLabel">1.000</strong> Pixel pro Sekunde je Ameise</label>
+  <input id="speedSlider" type="range" min="1" max="20000" value="1000">
+  <br><br>
+  <label>Exakte Geschwindigkeit eingeben</label>
+  <input id="speedNumber" type="number" min="1" max="20000" value="1000">
+  <small>Die Einstellung gilt für jede Ameise einzeln. Bei 6 Ameisen und 1.000 Pixel/s sind es zusammen bis zu 6.000 Pixel/s.</small>
+</section>
+
+<section class="panel">
+  <canvas id="canvas" width="600" height="400"></canvas>
+  <div class="stats">
+    <span id="progress">Fortschritt: 0 %</span>
+    <span id="painted">Gemalte Pixel: 0</span>
+    <span id="antCount">Ameisen: 0</span>
+  </div>
+  <div class="buttons">
+    <button id="start">▶ Start</button>
+    <button id="pause">⏸ Pause</button>
+    <button id="reset">↻ Neustart</button>
+    <button id="save">⬇ PNG speichern</button>
+  </div>
+</section>
+</main>
+
+<script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const fileInput=document.getElementById("file");
+const speedSlider=document.getElementById("speedSlider");
+const speedNumber=document.getElementById("speedNumber");
+const speedLabel=document.getElementById("speedLabel");
+
+let sourceImage=null;
+let ants=[];
+let pixels=[];
+let imageWidth=100,imageHeight=100;
+let running=false;
+let animationId=null;
+let lastTime=0;
+let painted=0;
+let totalPixels=0;
+
+function setSpeed(value){
+  value=Math.max(1,Math.min(20000,Math.round(Number(value)||1)));
+  speedSlider.value=value;
+  speedNumber.value=value;
+  speedLabel.textContent=value.toLocaleString("de-DE");
+}
+speedSlider.addEventListener("input",()=>setSpeed(speedSlider.value));
+speedNumber.addEventListener("input",()=>setSpeed(speedNumber.value));
+document.querySelectorAll("[data-speed]").forEach(button=>{
+  button.addEventListener("click",()=>setSpeed(button.dataset.speed));
+});
+
+fileInput.addEventListener("change",event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    sourceImage=new Image();
+    sourceImage.onload=prepareImage;
+    sourceImage.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("prepare").onclick=prepareImage;
+
+function prepareImage(){
+  if(!sourceImage){
+    alert("Bitte zuerst ein Bild hochladen!");
+    return;
+  }
+
+  stop();
+  const requestedAnts=Math.max(2,Math.min(24,
+    Number(document.getElementById("ants").value)||6));
+  imageWidth=Math.max(20,Math.min(240,
+    Number(document.getElementById("width").value)||100));
+  imageHeight=Math.max(1,Math.round(
+    imageWidth*sourceImage.height/sourceImage.width));
+
+  const temp=document.createElement("canvas");
+  temp.width=imageWidth;
+  temp.height=imageHeight;
+  const tctx=temp.getContext("2d",{willReadFrequently:true});
+  tctx.drawImage(sourceImage,0,0,imageWidth,imageHeight);
+  const data=tctx.getImageData(0,0,imageWidth,imageHeight).data;
+
+  const samples=[];
+  for(let i=0;i<data.length;i+=4){
+    samples.push([data[i],data[i+1],data[i+2]]);
+  }
+
+  // K-Means-Farbquantisierung
+  let centers=[];
+  for(let i=0;i<requestedAnts;i++){
+    centers.push([...samples[Math.floor(
+      i*samples.length/requestedAnts)]]);
+  }
+
+  let assignments=new Array(samples.length).fill(0);
+
+  for(let iteration=0;iteration<9;iteration++){
+    const sums=centers.map(()=>[0,0,0,0]);
+
+    for(let i=0;i<samples.length;i++){
+      let best=0,bestDistance=Infinity;
+      for(let j=0;j<centers.length;j++){
+        const d=distance(samples[i],centers[j]);
+        if(d<bestDistance){bestDistance=d;best=j;}
+      }
+      assignments[i]=best;
+      const s=sums[best];
+      s[0]+=samples[i][0];s[1]+=samples[i][1];
+      s[2]+=samples[i][2];s[3]++;
+    }
+
+    centers=centers.map((c,i)=>{
+      const s=sums[i];
+      return s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:c;
+    });
+  }
+
+  ants=centers.map((color,index)=>({
+    color:`rgb(${color.map(Math.round).join(",")})`,
+    path:[],
+    position:0
+  }));
+
+  for(let i=0;i<assignments.length;i++){
+    ants[assignments[i]].path.push(i);
+  }
+
+  // Jede Ameise erhält ihre Pixel in Schlangenlinien-Reihenfolge.
+  for(const ant of ants){
+    ant.path.sort((a,b)=>{
+      const ay=Math.floor(a/imageWidth),by=Math.floor(b/imageWidth);
+      if(ay!==by)return ay-by;
+      const ax=a%imageWidth,bx=b%imageWidth;
+      return ay%2===0?ax-bx:bx-ax;
+    });
+  }
+
+  ants=ants.filter(a=>a.path.length>0);
+  totalPixels=imageWidth*imageHeight;
+  painted=0;
+
+  pixels=new Array(totalPixels).fill(null);
+  canvas.width=imageWidth;
+  canvas.height=imageHeight;
+  ctx.fillStyle="#fff";
+  ctx.fillRect(0,0,imageWidth,imageHeight);
+
+  updateStats();
+}
+
+function distance(a,b){
+  return (a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
+}
+
+function stop(){
+  running=false;
+  if(animationId)cancelAnimationFrame(animationId);
+  animationId=null;
+}
+
+function start(){
+  if(!ants.length)return;
+  if(ants.every(a=>a.position>=a.path.length))return;
+  running=true;
+  lastTime=performance.now();
+  animationId=requestAnimationFrame(loop);
+}
+
+function loop(now){
+  if(!running)return;
+  const elapsed=Math.min((now-lastTime)/1000,0.1);
+  lastTime=now;
+
+  const speed=Number(speedSlider.value);
+  const perAnt=Math.max(1,Math.floor(speed*elapsed));
+
+  for(const ant of ants){
+    const end=Math.min(ant.position+perAnt,ant.path.length);
+    for(;ant.position<end;ant.position++){
+      const index=ant.path[ant.position];
+      const x=index%imageWidth;
+      const y=Math.floor(index/imageWidth);
+      ctx.fillStyle=ant.color;
+      ctx.fillRect(x,y,1,1);
+      pixels[index]=ant.color;
+      painted++;
+    }
+  }
+
+  updateStats();
+
+  if(ants.every(a=>a.position>=a.path.length)){
+    stop();
+    return;
+  }
+  animationId=requestAnimationFrame(loop);
+}
+
+function updateStats(){
+  document.getElementById("progress").textContent=
+    "Fortschritt: "+(totalPixels?Math.round(painted/totalPixels*100):0)+" %";
+  document.getElementById("painted").textContent=
+    "Gemalte Pixel: "+painted.toLocaleString("de-DE")+" / "+
+    totalPixels.toLocaleString("de-DE");
+  document.getElementById("antCount").textContent=
+    "Ameisen: "+ants.length;
+}
+
+document.getElementById("start").onclick=start;
+document.getElementById("pause").onclick=stop;
+
+document.getElementById("reset").onclick=()=>{
+  stop();
+  if(!ants.length)return;
+  for(const ant of ants)ant.position=0;
+  painted=0;
+  pixels.fill(null);
+  ctx.fillStyle="#fff";
+  ctx.fillRect(0,0,imageWidth,imageHeight);
+  updateStats();
+};
+
+document.getElementById("save").onclick=()=>{
+  if(!ants.length)return;
+  const link=document.createElement("a");
+  link.download="ameisen-pixel-art.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+};
+
+setSpeed(1000);
+</script>
+</body>
+</html>
