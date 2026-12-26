@@ -2,292 +2,229 @@
 <!-- source-path: FlohmarktScanner -->
 <!-- source-files: ["FlohmarktScanner/index.html"] -->
 
-# FlohmarktScanner – Support-Dokumentation
+# Support-Dokumentation: FlohmarktScanner
 
-**Vermuteter Zweck:** FlohmarktScanner ist dem Namen nach eine Website zum Auffinden oder Vergleichen von Flohmarkt-Angeboten. Im bereitgestellten Quellcode sind jedoch **keine eigentlichen Such-, Scanner- oder Angebotsfunktionen** erkennbar. Bestätigt ist ausschließlich ein eingebauter, KI-gestützter Kundenservice-Chat.
-
-**Repository-Pfad:** `FlohmarktScanner`
-
-**Datum der Erstellung:** 22.03.2025
-
-> **Hinweis zur Quellcode-Basis:** Der bereitgestellte Auszug ist gekürzt. Die Aussagen zu bestätigten Funktionen stützen sich auf den sichtbaren HTML-, CSS- und JavaScript-Code. Nicht erkennbare Funktionen werden ausdrücklich als **„Im Quellcode nicht eindeutig erkennbar“** gekennzeichnet.
+| | |
+|---|---|
+| **Website-Name** | FlohmarktScanner |
+| **Vermuteter Zweck** | Flohmarkt-Preise per Kamera fotografieren, speichern und später per Farbanalyse wiedererkennen |
+| **Quellcode-Pfad** | `FlohmarktScanner/index.html` |
+| **Datum der Erstellung** | 6. Juli 2025 |
 
 ---
 
 ## 1. Überblick
 
-### 1.1 Was auf der Website bestätigt vorhanden ist
+**FlohmarktScanner** ist eine einzelne, rein clientseitige HTML-Seite (Single-Page-Anwendung ohne Backend). Der Nutzer kann per Kamera Fotos von Gegenständen aufnehmen, einen Preis zuordnen und lokal im Browser speichern. Beim sogenannten **Scan-Modus** wird ein neues Foto per Farbanalyse mit bereits gespeicherten Objekten verglichen, um den zugehörigen Preis anzuzeigen.
 
-Der Quellcode enthält einen fest positionierten Kundenservice:
+### Voraussetzungen
 
-- eine runde Schaltfläche mit einem Chat-Symbol,
-- ein aufklappbares Chat-Fenster,
-- die Überschrift **„lamacHub Kundenservice“**,
-- den Hinweis **„KI-gestützter Support“**,
-- eine Begrüßung mit **„Hallo! Wie kann ich dir weiterhelfen?“**,
-- ein Nachrichtenfeld mit dem Platzhalter **„Nachricht schreiben …“**,
-- eine Schaltfläche mit einem Papiersymbol zum Absenden,
-- eine animierte Statusanzeige während eine Antwort verarbeitet wird,
-- Unterstützung der Antwortdarstellung in Markdown,
-- responsive Darstellung für Smartphones und Tablets.
-
-### 1.2 Funktionen, die im vorliegenden Quellcode nicht erkennbar sind
-
-Die folgenden Funktionen sind **im Quellcode nicht eindeutig erkennbar**:
-
-- eine Flohmarkt- oder Angebotssuche,
-- Scanner- oder Kamerafunktionen,
-- Standort-, Entfernungs- oder Kategoriefilter,
-- Detailseiten für Angebote,
-- Merklisten oder Benachrichtigungen,
-- eine Benutzeranmeldung,
-- Preise, Abos oder Zahlungen,
-- ein Warenkorb,
-- ein eigenständiges Menü oder eine Navigationsleiste,
-- ein Export, Teilen oder Speichern von Ergebnissen,
-- eine Verwaltung von Nutzerkonten,
-- eine Offline-Funktion.
-
-Diese Elemente dürfen daher nicht als Bestandteil der Website vorausgesetzt werden.
+- Moderner Browser mit Unterstützung für `navigator.mediaDevices.getUserMedia` (Chrome, Firefox, Edge, Safari ab bestimmten Versionen).
+- **Kamerazugriff** – der Browser fragt beim ersten Aufruf der Kamera-Funktion eine Berechtigung an.
+- **JavaScript aktiviert** – die gesamte Logik ist in JavaScript implementiert.
+- **LocalStorage** muss im Browser erlaubt sein, da Daten ausschließlich dort gespeichert werden.
 
 ---
 
-## 2. Voraussetzungen
+## 2. Benutzeroberfläche – Bereiche im Überblick
 
-Für die sichtbaren Bestandteile der Website gelten folgende Voraussetzungen:
+### 2.1 Navigationsleiste (Navbar)
 
-1. Die Seite muss mit einem aktuellen Browser geöffnet werden.
-2. JavaScript muss im Browser aktiviert sein.
-3. Für die Verarbeitung von Chatnachrichten ist eine funktionierende Internetverbindung erforderlich, sofern die Kommunikation mit dem externen KI-Dienst – wie im Quellcode angelegt – genutzt wird.
-4. Der Browser muss grundsätzlich `fetch` und moderne Web-APIs unterstützen.
-5. Für die vollständige mobile Darstellung wird die CSS-Angabe `100dvh` verwendet. Ältere Browser, die diese Einheit nicht unterstützen, können das Chat-Fenster möglicherweise zu groß oder zu klein anzeigen.
+| Element | Beschreibung |
+|---|---|
+| **Logo** | Wird von einem externen GitHub-Repository geladen (`lamacos/lamacos.github.io`). |
+| **Titel „FlohmarktScanner"** | Statische Beschriftung neben dem Logo. |
+| **🌗 Button (Toggle)** | Schaltet zwischen **Hell- und Dunkelmodus** um. |
 
-Ob FlohmarktScanner selbst eine Anmeldung, Zahlung oder sonstige Freischaltung voraussetzt, ist **im Quellcode nicht eindeutig erkennbar**.
+### 2.2 Hero-Bereich
 
----
+- **Überschrift:** „FlohmarktScanner" (orange hervorgehoben).
+- **Untertitel:** *„Scanne Gegenstände und speichere Preise smarter 🔍"*
 
-## 3. Sichtbare Bereiche der Website
+### 2.3 Hauptkartenbereich (Card)
 
-### 3.1 Kundenservice-Schaltfläche
+Enthält je nach Modus unterschiedliche Elemente:
 
-In der rechten unteren Ecke der Seite befindet sich eine feste, runde grüne Schaltfläche. Sie trägt ein Chat-Symbol und hat die Barrierefreiheitsbezeichnung **„Kundensupport öffnen“**.
+| Element | Sichtbarkeit |
+|---|---|
+| **📦 Neues Objekt hinzufügen** (Button) | Standardmäßig sichtbar |
+| **🔍 Objekt scannen** (Button) | Standardmäßig sichtbar |
+| **Kamerabereich** (Video + Canvas) | Unsichtbar bis Kamera aktiviert wird |
+| **📸 Foto / 🔄 Kamera / ✖ Abbrechen** (Steuerbuttons) | Unsichtbar bis Kamera aktiviert wird |
+| **Preiseingabefeld + Speichern-Button** | Unsichtbar bis ein Foto im Hinzufüge-Modus gemacht wurde |
 
-Die Schaltfläche:
+### 2.4 „Zurück"-Button (nur bei Einbindung von lamachub.de)
 
-- bleibt beim Scrollen an der unteren rechten Bildschirmecke,
-- wird beim Darüberfahren etwas größer,
-- öffnet das Kundenservice-Fenster,
-- ist auf kleinen Bildschirmen näher am unteren Rand und an der rechten Bildschirmkante positioniert.
-
-### 3.2 Chat-Fenster
-
-Nach dem Öffnen erscheint rechts unten ein separates Fenster mit dem Titel:
-
-- **„lamacHub Kundenservice“**
-- **„KI-gestützter Support“**
-
-Im Kopfbereich befindet sich rechts ein **„×“** mit der Barrierefreiheitsbezeichnung **„Chat schließen“**.
-
-Der Dialog enthält:
-
-1. einen Kopfbereich,
-2. einen scrollbaren Nachrichtenbereich,
-3. ein Eingabefeld,
-4. eine Absenden-Schaltfläche.
-
-Das Fenster ist bei Desktop-Bildschirmen höchstens ungefähr 390 Pixel breit und 570 Pixel hoch. Auf Smartphones wird es fast über die gesamte verfügbare Breite dargestellt.
-
-### 3.3 Nachrichtenbereich
-
-Beim Öffnen ist im Nachrichtenbereich die Begrüßung sichtbar:
-
-> Hallo! Wie kann ich dir weiterhelfen?
-
-Eigene Nachrichten erscheinen rechts in einem grünen Farbfeld. Antworten des Kundenservice erscheinen links in einem hellen Feld.
-
-Während auf eine Antwort gewartet wird, zeigt das Chat-Fenster eine Statusanzeige mit drei animierten Punkten. Diese Statusanzeige ist zusätzlich als **„Kundenservice antwortet“** gekennzeichnet.
-
-Der Nachrichtenbereich kann bei längeren Unterhaltungen gescrollt werden.
-
-### 3.4 Eingabefeld
-
-Im unteren Bereich des Chat-Fensters befindet sich ein Eingabefeld mit dem Platzhalter:
-
-> Nachricht schreiben …
-
-Eigenschaften des Eingabefelds:
-
-- Es ist erforderlich; leere Nachrichten werden nicht versendet.
-- Die maximale Länge beträgt **1.800 Zeichen**.
-- Die automatische Browser-Vervollständigung ist abgeschaltet.
-- Beim Fokussieren wird der Rand grün hervorgehoben.
-
-### 3.5 Absenden-Schaltfläche
-
-Rechts neben dem Eingabefeld befindet sich eine runde grüne Schaltfläche mit einem Papiersymbol. Ihre Barrierefreiheitsbezeichnung lautet **„Nachricht senden“**.
-
-Während bereits eine Anfrage verarbeitet wird, ist die Schaltfläche deaktiviert und wird weniger kräftig dargestellt.
+Wenn die Seite über `https://www.lamachub.de` aufgerufen wird (Referrer-Prüfung), wird oben links ein orangefarbener **„← Zurück"-Button** eingeblendet, der zum Hauptportal `lamachub.de` navigiert. Dieser Button ist in einem Shadow-DOM-Container gekapselt und wird bei direktem Aufruf der Seite **nicht** angezeigt.
 
 ---
 
-## 4. Bedienung des Kundenservice
+## 3. Bedienung – Schritt für Schritt
 
-## 4.1 Kundenservice öffnen
+### 3.1 Hell-/Dunkelmodus wechseln
 
-1. Öffnen Sie die Website **FlohmarktScanner**.
-2. Suchen Sie die runde grüne Chat-Schaltfläche in der rechten unteren Ecke.
-3. Klicken Sie auf die Schaltfläche mit dem Chat-Symbol.
-4. Das Fenster **„lamacHub Kundenservice“** öffnet sich.
-5. Lesen Sie die Begrüßung im Nachrichtenbereich.
+1. Klicke oben rechts auf den **🌗**-Button.
+2. Die Farbpalette wechselt sofort zwischen hellem und dunklem Design.
 
-### Bestätigte Schaltfläche
-
-Verwenden Sie die grüne runde Schaltfläche mit dem Chat-Symbol. Im Quellcode besitzt sie die Barrierefreiheitsbezeichnung **„Kundensupport öffnen“**.
-
-## 4.2 Eine Nachricht senden
-
-1. Tippen oder klicken Sie in das Feld **„Nachricht schreiben …“**.
-2. Geben Sie Ihre Frage oder Beschreibung Ihres Problems ein.
-3. Klicken Sie auf das Papiersymbol rechts neben dem Eingabefeld.
-4. Ihre Nachricht wird im Chatverlauf angezeigt.
-5. Während die Antwort verarbeitet wird, erscheint die animierte Statusanzeige.
-6. Die Antwort wird anschließend links im Chatverlauf dargestellt.
-
-Alternativ kann die Eingabetaste verwendet werden, sofern der Browser das Absenden des Formulars bei der Eingabetaste unterstützt. Die bevorzugte und im Code eindeutig erkennbare Methode ist jedoch die Schaltfläche mit dem Papiersymbol.
-
-## 4.3 Den Chat schließen
-
-1. Klicken Sie oben rechts im Chat-Fenster auf das **„×“**.
-2. Das Kundenservice-Fenster wird ausgeblendet.
-3. Die Chat-Schaltfläche in der unteren rechten Ecke bleibt sichtbar.
-
-## 4.4 Den Chat erneut öffnen
-
-1. Klicken Sie erneut auf die runde Chat-Schaltfläche.
-2. Der bisherige Chatverlauf wird in der aktuellen Browseransicht weiterhin angezeigt.
-
-Ob der Chatverlauf dauerhaft gespeichert, beim Neuladen wiederhergestellt oder zwischen verschiedenen Seiten synchronisiert wird, ist **im vorliegenden Quellcode nicht eindeutig erkennbar**.
+> **Hinweis:** Der Modus wird **nicht** gespeichert – nach einem Seitenreload ist wieder der Hellmodus aktiv.
 
 ---
 
-## 5. Eingaben und Ausgaben
+### 3.2 Neues Objekt hinzufügen (Preis speichern)
 
-### 5.1 Eingegebene Informationen
-
-Der Nutzer kann im Eingabefeld frei Text eingeben. Der Code setzt keine sichtbare Filterung für einzelne Wörter, Links oder Dateitypen voraus.
-
-Nicht unterstützt beziehungsweise im Quellcode nicht erkennbar sind:
-
-- Datei-Uploads,
-- Bilder oder Fotos,
-- Sprachaufnahmen,
-- Anhänge,
-- strukturierte Formulare,
-- eine Auswahl aus festen Support-Themen.
-
-### 5.2 Angezeigte Antworten
-
-Antworten können im Chat in folgenden Formaten dargestellt werden:
-
-- Absätze,
-- Überschriften der Ebenen 1 bis 4,
-- fett und kursiv geschriebener Text,
-- durchgestrichener Text,
-- unnummerierte und nummerierte Listen,
-- Inline-Code,
-- mehrzeilige Codeblöcke,
-- Tabellen,
-- Zitate,
-- Links,
-- horizontale Trennlinien.
-
-### 5.3 Behandlung von Links
-
-Links in Antworten:
-
-- öffnen sich in einem neuen Browser-Tab,
-- dürfen nur über die Protokolle `http` oder `https` erzeugt werden,
-- erhalten technische Sicherheitsattribute, die ein direktes Öffnen der Zielseite im Ausgabefenster verhindern sollen.
-
-Nicht erlaubte Linkformate werden nicht als aktiver Link ausgegeben.
-
-### 5.4 Behandlung von HTML in Antworten
-
-Antwortinhalte werden vor der HTML-Darstellung maskiert. Dadurch kann eine KI-Antwort grundsätzlich keine eigenen HTML-Tags in die Seite einfügen. Anschließend werden nur ausgewählte, kontrollierte Markdown-Elemente erzeugt.
-
-Dies ist eine technische Schutzmaßnahme. Eine vollständige Sicherheitsprüfung des externen Dienstes oder der Netzwerkkommunikation kann aus dem gekürzten Quellcode nicht abgeleitet werden.
+1. Klicke auf **„📦 Neues Objekt hinzufügen"**.
+2. Die Start-Buttons verschwinden, die **Kamera** wird aktiviert.
+   - Der Browser fragt ggf. Kameraberechtigung an – bitte erlauben.
+3. Richte die Kamera auf den Gegenstand.
+4. Klicke auf **„📸 Foto"**.
+   - Das Video wird durch ein **Vorschaubild** (Canvas, 200 × 200 Pixel) ersetzt.
+5. Unter dem Vorschaubild erscheint ein **Eingabefeld** mit dem Platzhalter *„z.B. 3.50"*.
+6. Gib den Preis ein (z. B. `3.50` oder `3,50` – Komma wird automatisch zu Punkt).
+7. Klicke auf **„Speichern"**.
+   - Das Objekt (Foto + Preis) wird im **LocalStorage** des Browsers gespeichert.
+   - Eine Meldung *„Gespeichert!"* erscheint.
+   - Die Ansicht kehrt zur Startseite zurück.
 
 ---
 
-## 6. Mobile Bedienung
+### 3.3 Objekt scannen (Preis wiedererkennen)
 
-Für Bildschirmbreiten bis 480 Pixel sind folgende Anpassungen vorgesehen:
-
-- Die Chat-Schaltfläche befindet sich 16 Pixel vom rechten und unteren Rand entfernt.
-- Das Chat-Fenster nutzt fast die gesamte Bildschirmbreite.
-- Der Abstand zum unteren Rand wird reduziert.
-- Der Nachrichtenbereich erhält etwas kleinere innere Abstände.
-
-Bei sehr kleinen Bildschirmen kann das Fenster wegen der Mindesthöhe von 300 Pixeln möglicherweise nicht vollständig in den sichtbaren Bereich passen. In diesem Fall sollte die Seite nicht in einem vergrößerten Zoomzustand betrachtet werden.
-
-Die Website berücksichtigt außerdem die Browsereinstellung für reduzierte Bewegung:
-
-- Die Öffnungsanimation des Fensters wird deaktiviert.
-- Die Bewegung der Statuspunkte wird deaktiviert.
-- Der Hover-Effekt der Chat-Schaltfläche wird ohne Übergang dargestellt.
+1. Klicke auf **„🔍 Objekt scannen"**.
+2. Die Kamera wird aktiviert.
+3. Richte die Kamera auf den Gegenstand, den du vergleichen möchtest.
+4. Klicke auf **„📸 Foto"**.
+5. Das Foto wird automatisch analysiert:
+   - Die **Durchschnittsfarbe** des Fotos wird berechnet.
+   - Alle gespeicherten Objekte werden auf ihre Durchschnittsfarbe hin verglichen.
+   - Bei einer **Farbabweichung unter 40** (Euklidische Distanz im RGB-Raum) wird der zugehörige Preis in einem Popup angezeigt: *„Preis: X,XX €"*.
+   - Ist kein passendes Objekt gefunden, erscheint: *„Kein Treffer"*.
+6. Die Ansicht kehrt automatisch zur Startseite zurück.
 
 ---
 
-## 7. Typische Probleme und Fehlerbehebung
+### 3.4 Kamera wechseln (Front-/Rückkamera)
 
-## 7.1 Die Chat-Schaltfläche reagiert nicht
+1. Während der Kameraansicht auf **„🔄 Kamera"** klicken.
+2. Die Kamera wechselt zwischen **Rückkamera** (`environment`) und **Frontkamera** (`user`).
+   - Auf Geräten mit nur einer Kamera kann dies keinen sichtbaren Effekt haben.
 
-### Mögliche Ursachen
+---
 
-1. JavaScript ist deaktiviert.
-2. Das Seiten-JavaScript wurde nicht vollständig geladen.
-3. Der Browser blockiert Skripte oder Netzwerkzugriffe.
-4. Die Seite ist noch nicht vollständig geladen.
-5. Der eingebettete Quellcode wurde nicht korrekt in die HTML-Datei übernommen.
+### 3.5 Vorgang abbrechen
 
-### Prüfung und Abhilfe
+1. Klicke jederzeit während der Kameraansicht auf **„✖ Abbrechen"**.
+2. Die Kamera wird gestoppt, die Ansicht kehrt zur Startseite zurück.
+3. Es werden **keine Daten gespeichert**.
 
-1. Laden Sie die Seite neu.
-2. Prüfen Sie, ob JavaScript in den Browsereinstellungen aktiviert ist.
-3. Öffnen Sie die Browser-Entwicklerkonsole.
-4. Prüfen Sie, ob beim Laden ein JavaScript-Fehler angezeigt wird.
-5. Testen Sie die Seite in einem aktuellen Browser.
-6. Falls eine Erweiterung eingreift, testen Sie die Seite im privaten Fenster oder mit deaktivierten Erweiterungen.
+---
 
-Der genaue Fehlertext und die technische Ursache eines Fehlers lassen sich ohne die konkrete Browserkonsole nicht bestimmen.
+## 4. Eingaben und Ausgaben
 
-## 7.2 Das Chat-Fenster öffnet sich, aber es bleibt leer
+### Eingaben
 
-### Mögliche Ursachen
+| Eingabe | Format | Bemerkung |
+|---|---|---|
+| Kamerafoto | Automatisch (JPEG, 200 × 200 px, Qualität 60 %) | Wird per Canvas erzeugt |
+| Preis | Texteingabe, z. B. `3.50` oder `3,50` | Komma wird intern zu Punkt konvertiert |
 
-- Der relevante HTML- oder JavaScript-Code wurde beim Einfügen in die Datei verändert.
-- Elemente wie `lamac-ai-window` oder `lamac-ai-messages` fehlen.
-- CSS oder JavaScript wird durch eine nachfolgende Datei überschrieben.
-- Der Browser blockiert einzelne Ressourcen.
+### Ausgaben
 
-### Abhilfe
+| Ausgabe | Beschreibung |
+|---|---|
+| Vorschaubild | 200 × 200 px Canvas-Darstellung des aufgenommenen Fotos |
+| Bestätigung *„Gespeichert!"* | Alert-Popup nach erfolgreichem Speichern |
+| Preisanzeige *„Preis: X,XX €"* | Alert-Popup beim erfolgreichen Scan |
+| *„Kein Treffer"* | Alert-Popup, wenn kein passendes Objekt gefunden wurde |
+| *„Ungültig"* | Alert-Popup, wenn kein Foto oder kein gültiger Preis eingegeben wurde |
+| *„Kamera Fehler: …"* | Alert-Popup, wenn der Kamerazugriff fehlschlägt |
 
-1. Prüfen Sie die Seite in einem privaten Fenster.
-2. Aktualisieren Sie den Browser-Cache.
-3. Öffnen Sie die Entwicklerkonsole und suchen Sie nach Fehlern bei den Elementen `lamac-ai-window` und `lamac-ai-messages`.
-4. Prüfen Sie, ob die Chat-Schaltfläche und der Dialog dieselbe übergeordnete Struktur besitzen.
-5. Stellen Sie sicher, dass der JavaScript-Code nach den HTML-Elementen geladen oder korrekt auf das Laden der Seite vorbereitet ist.
+---
 
-## 7.3 Eine Nachricht wird nicht gesendet
+## 5. Datenaufbewahrung und Datenschutz
 
-### Mögliche Ursachen
+| Aspekt | Details |
+|---|---|
+| **Speicherort** | Ausschließlich **LocalStorage** des Browsers (Schlüssel: `objects`). |
+| **Gespeicherte Daten** | JPEG-farbiges Vorschaubild (als Data-URL) und Preis (als String). |
+| **Serverübertragung** | **Keine.** Alle Daten verbleiben im Browser. Es gibt keine API-Aufrufe oder Backend-Kommunikation. |
+| **Externe Ressourcen** | Google Fonts (Inter-Schriftart) und ein Logo von GitHub werden geladen. Dabei kann eine IP-Adresse an Dritte (Google bzw. GitHub) übertragen werden. |
+| **Löschung** | Gespeicherte Objekte können **nicht über die Benutzeroberfläche gelöscht** werden. Lösche sie manuell über die Browser-Einstellungen (LocalStorage leeren) oder über die Entwicklerkonsole (`localStorage.removeItem('objects')`). |
+| **Keine Cookies, kein Tracking** | Im Quellcode sind keine Cookie- oder Tracking-Mechanismen erkennbar. |
 
-- Das Eingabefeld ist leer.
-- Die maximale Länge von 1.800 Zeichen wurde überschritten.
-- Die externe Verbindung zum KI-Dienst ist nicht verfügbar.
-- Das Netzwerk, ein Browser-Sicherheitsfilter oder eine Firewall blockiert die Verbindung.
-- Eine Anfrage wird bereits verarbeitet, sodass die Sendeschaltfläche deaktiviert ist.
+---
 
-### Abhilfe
+## 6. Häufige Probleme und Fehlerbehebung
 
-1. Prüfen Sie, ob Text im Eingab
+### 6.1 Kamera wird nicht gestartet / *„Kamera Fehler: …"*
+
+| Mögliche Ursache | Lösung |
+|---|---|
+| Kameraberechtigung wurde verweigert | In den Browser-Einstellungen die Kamera-Berechtigung für die Seite erlauben. |
+| Seite wird über `http://` aufgerufen | Die Seite muss über **HTTPS** oder `localhost` aufgerufen werden, sonst blockiert der Browser den Kamerazugriff. |
+| Kein kamerafähiges Gerät vorhanden | Ein Gerät mit Kamera anschließen oder die Seite auf einem Smartphone/Tablet öffnen. |
+| Another Tab/App nutzt die Kamera | Andere Anwendungen schließen, die möglicherweise die Kamera belegen. |
+
+### 6.2 *„Ungültig"* beim Speichern
+
+- **Ursache:** Entweder wurde kein Foto aufgenommen oder der Preiseingabewert ist keine gültige Zahl.
+- **Lösung:** Stelle sicher, dass ein Foto aufgenommen wurde und im Eingabefeld eine Zahl steht (z. B. `2.50` oder `2,50`).
+
+### 6.3 *„Kein Treffer"* beim Scannen
+
+- **Ursache:** Die Durchschnittsfarbe des gescannten Objekts weicht von allen gespeicherten Objekten um **40 oder mehr** (RGB-Distanz) ab.
+- **Lösung:** Das Objekt unter besserem Licht oder aus ähnlichem Winkel fotografieren. Die Scan-Funktion vergleicht nur die Durchschnittsfarbe – detailliertes Objekterkennung findet **nicht** statt.
+
+### 6.4 Gespeicherte Objekte verschwinden
+
+- **Ursache:** LocalStorage kann beim Löschen von Browserdaten, Nutzung des Privaten Modus oder beim Leeren des Browserspeichers gelöscht werden.
+- **Lösung:** Daten regelmäßig exportieren (im Quellcode ist jedoch **keine Export-Funktion** vorhanden) oder die Seite im normalen Browsermodus nutzen.
+
+### 6.5 Logo wird nicht angezeigt
+
+- **Ursache:** Das Logo wird von `raw.githubusercontent.com` geladen. Bei Netzwerkproblemen oder Blockern (Ad-Blocker) kann das Laden fehlschlagen.
+- **Lösung:** Netzwerkverbindung prüfen, Ad-Blocker für diese Domain deaktivieren.
+
+---
+
+## 7. Bekannte Einschränkungen
+
+| Einschränkung | Beschreibung |
+|---|---|
+| **Keine Objektlöschung** | Es gibt keine UI-Funktion, um gespeicherte Objekte einzeln oder gesammelt zu löschen. |
+| **Keine Objektliste** | Gespeicherte Objekte werden nirgends in einer Liste angezeigt. |
+| **Kein Export/Import** | Daten können nicht exportiert oder auf ein anderes Gerät übertragen werden. |
+| **Einfacher Scan-Algorithmus** | Der Scan vergleicht nur die Durchschnittsfarbe – keine KI-gestützte Objekterkennung. |
+| **Kein Dark-Mode-Persistenz** | Der Hell-/Dunkelmodus wird nicht gespeichert. |
+| **HTML-Struktur** | Der Quellcode enthält mehrfach geschlossene `<body>`- und `<head>`-Tags sowie ein `<script>`-Tag vor dem `<body>`. Browser korrigieren dies automatisch, aber es ist nicht valides HTML. |
+
+---
+
+## 8. FAQ
+
+### F: Brauche ich ein Konto oder eine Registrierung?
+**A:** Nein. Die Seite funktioniert ohne Anmeldung. Alle Daten werden lokal im Browser gespeichert.
+
+### F: Funktioniert die Seite offline?
+**A:** Nach dem ersten Laden könnte die Seite theoretisch offline funktionieren, sofern die Schriftart und das Logo gecacht wurden. Da kein Service Worker implementiert ist, ist eine zuverlässige Offline-Nutzung im Quellcode **nicht eindeutig erkennbar**.
+
+### F: Kann ich die Daten auf einem anderen Gerät weiterverwenden?
+**A:** Nein. Die Daten sind an den jeweiligen Browser und das Gerät gebunden. Ein Export ist im Quellcode **nicht vorgesehen**.
+
+### F: Wie genau ist der Scan-Vergleich?
+**A:** Der Vergleich basiert ausschließlich auf der **Durchschnittsfarbe** des 200 × 200 px Fotos. Zwei Objekte mit ähnlicher Grundfarbe können als Treffer erkannt werden, auch wenn es unterschiedliche Gegenstände sind. Umgekehrt können gleichfarbige Objekte unter schlechtem Licht nicht erkannt werden.
+
+### F: Was passiert, wenn ich die Seite in einem Privaten/F Inkognito-Fenster öffne?
+**A:** Die Funktion steht zur Verfügung, aber alle gespeicherten Daten werden beim Schließen des Fensters **automatisch gelöscht**.
+
+### F: Wird der „Zurück"-Button immer angezeigt?
+**A:** Nein. Der Button wird nur eingeblendet, wenn die Seite über `https://www.lamachub.de` aufgerufen wurde (Referrer-Prüfung). Bei direktem Aufruf der URL ist er nicht sichtbar.
+
+### F: Kann ich die gespeicherten Objekte über die Developer-Konsole löschen?
+**A:** Ja. Mit folgendem Befehl in der Browser-Konsole werden alle gespeicherten Objekte entfernt:
+```javascript
+localStorage.removeItem('objects');
+```
+
+---
+
+*Diese Dokumentation wurde ausschließlich auf Basis des bereitgestellten Quellcodes erstellt. Nicht erkannte oder nicht implementierte Funktionen wurden als solche gekennzeichnet.*

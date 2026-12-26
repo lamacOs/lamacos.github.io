@@ -2,291 +2,317 @@
 <!-- source-path: LaunchKit -->
 <!-- source-files: ["LaunchKit/index.html"] -->
 
-# LaunchKit – Support-Dokumentation
+# LaunchKit
 
-**Vermuteter Zweck:** LaunchKit ist eine Plattform zur Präsentation und Verwaltung digitaler Produkte wie Software, Spiele, Apps, Plugins und Open-Source-Projekte. Die Website soll Produktseiten, Downloads, Versionen, Changelogs und Analysedaten an einem zentralen Ort bündeln.  
-**Quellcode-Pfad:** `LaunchKit/index.html`  
-**Datum der Erstellung:** 10.03.2025
+- **Vermuteter Zweck:** LaunchKit ist eine Produkt- und Download-Plattform für digitale Produkte wie Software, Spiele, Apps, Plugins und Open-Source-Projekte.
+- **Quellcode-Pfad:** `LaunchKit`
+- **Quellcode-Datei:** `LaunchKit/index.html`
+- **Datum der Erstellung:** 22.02.2025
 
-> **Hinweis zur Quellcode-Basis:** Der bereitgestellte Auszug aus `LaunchKit/index.html` ist gekürzt und endet im CSS-Abschnitt bei der Gestaltung der Produktdetailseite. Sichtbare Texte, Links, Schaltflächen, JavaScript-Funktionen und der vollständige Seiteninhalt sind daher nicht zuverlässig überprüfbar. Diese Dokumentation unterscheidet deshalb strikt zwischen bestätigten Angaben und Funktionen, deren Existenz lediglich aus CSS-Klassen, Metadaten oder der Seitenbeschreibung hervorgeht.
+> **Hinweis zum Quellcode:** Der bereitgestellte Auszug enthält den vollständigen HTML-Kopf sowie große Teile des Stylesheets. Der eigentliche HTML-Inhalt und der JavaScript-Code wurden gekürzt. Funktionen, die im sichtbaren Auszug nicht eindeutig belegt sind, sind entsprechend gekennzeichnet.
 
 ---
 
-## 1. Zweck und Zielgruppe
+## 1. Überblick
 
-LaunchKit richtet sich laut der im Quellcode angegebenen Meta-Beschreibung an Nutzerinnen und Nutzer, die digitale Produkte veröffentlichen, verwalten oder entdecken möchten.
+LaunchKit ist als zentrale Anlaufstelle für digitale Produkte gedacht. Die Website stellt laut Seitenbeschreibung folgende Inhalte und Funktionen bereit:
 
-Genannt werden folgende Anwendungsbereiche:
+- Produktseiten
+- Downloads
+- Versionsinformationen
+- Changelogs
+- Analytics
+- eine responsive Darstellung für Desktop- und Mobilgeräte
+- ein helles und ein dunkles Erscheinungsbild
 
-- Software
-- Spiele
-- Apps
-- Plugins
-- Open-Source-Projekte
+Die Gestaltung verwendet eine orangefarbene Markenfarbe, Karten, abgerundete Ecken, Schatteneffekte und einen fixierten Kopfbereich. Inhalte können über die Navigation oder eine mobile Menüfläche erreicht werden.
 
-Als zentrale Aufgaben der Plattform werden in der Meta-Beschreibung aufgeführt:
+---
+
+## 2. Voraussetzungen
+
+### 2.1 Technische Voraussetzungen
+
+Für die Nutzung wird ein aktueller Browser mit Unterstützung für folgende moderne Web-Funktionen empfohlen:
+
+- CSS Grid
+- CSS Custom Properties
+- `backdrop-filter`
+- JavaScript für die interaktiven Funktionen
+- lokaler Browserspeicher, sofern die Theme-Einstellung dauerhaft gespeichert wird
+
+Ob das Theme dauerhaft gespeichert wird, ist im vorliegenden Auszug **nicht eindeutig erkennbar**, da der zugehörige JavaScript-Code fehlt.
+
+### 2.2 Internetverbindung
+
+Eine Internetverbindung ist erforderlich, wenn die Website über das Web ausgeliefert wird. Zusätzlich werden im Quellcode externe Ressourcen geladen:
+
+- Schriften von Google Fonts
+- ein Website-Icon von einer GitHub-Raw-URL
+
+Falls diese externen Ressourcen nicht erreichbar sind, kann die Website weiterhin geladen werden. Die verwendeten Schriften oder das Icon könnten dann jedoch nicht wie vorgesehen dargestellt werden.
+
+### 2.3 Zugangsrechte
+
+Im gezeigten Quellcode-Auszug ist keine Anmeldung, kein Login und keine Rollenverwaltung erkennbar. Auch Preise, Käufe oder kostenpflichtige Funktionen sind nicht belegt.
+
+Ob geschützte Produktbereiche, Download-Berechtigungen oder Benutzerkonten existieren, ist **im Quellcode nicht eindeutig erkennbar**.
+
+---
+
+## 3. Aufbau der Website
+
+### 3.1 Kopfbereich
+
+Die Website besitzt einen oben fixierten Kopfbereich (`site-header`). Er bleibt beim Scrollen sichtbar und erhält ein leicht durchscheinendes, unscharfes Erscheinungsbild.
+
+Bestätigte Bestandteile:
+
+- LaunchKit-Logo mit Produktname
+- zentrale Navigationslinks
+- Umschalter für das Erscheinungsbild
+- weitere Schaltflächen im rechten Bereich
+- auf kleinen Bildschirmen eine Schaltfläche zum Öffnen des mobilen Menüs
+
+Die konkreten sichtbaren Bezeichnungen der Navigationslinks und Schaltflächen sind im gekürzten HTML-Auszug nicht vollständig enthalten. Sie sollten daher anhand der tatsächlich gerenderten Seite verwendet werden.
+
+### 3.2 Navigation
+
+Die Desktop-Navigation ist als horizontale Linkliste angelegt. Beim Überfahren eines Links werden dessen Hintergrund und Farbe verändert. Ein aktiver Navigationspunkt erhält eine orange Hervorhebung.
+
+#### So blättern Sie
+
+1. Öffnen Sie die LaunchKit-Startseite.
+2. Identifizieren Sie im fixierten Kopfbereich die gewünschte Navigation.
+3. Klicken Sie auf den entsprechenden Navigationspunkt.
+4. Die Seite springt bei Sprungmarken weich zum gewünschten Bereich.
+
+Ob die Navigation tatsächlich Sprungmarken oder separate Seiten verwendet, ist im Ausschnitt **nicht eindeutig erkennbar**. Der CSS-Code enthält jedoch die Option zum weichen Scrollen.
+
+### 3.3 Mobilmenü
+
+Für kleinere Bildschirme ist ein Menüschalter (`nav-toggle`) vorgesehen. Das mobilen Menü (`mobile-menu`) ist zunächst aus dem sichtbaren Bereich verschoben und kann über den Schalter eingeblendet werden.
+
+#### So öffnen Sie das Mobilmenü
+
+1. Öffnen Sie die Website auf einem Smartphone oder einem schmalen Browserfenster.
+2. Tippen Sie oben rechts auf die Menüschaltfläche mit den drei Linien.
+3. Wählen Sie im eingeblendeten Menü den gewünschten Eintrag.
+
+Das Menü lässt sich durch Scrollen in seinem Bereich bedienen. Ob ein Tippen auf einen Menüpunkt das Menü automatisch schließt, ist **im Quellcode nicht eindeutig erkennbar**.
+
+---
+
+## 4. Startseite
+
+### 4.1 Hero-Bereich
+
+Der obere Startseitenbereich ist als „Hero“ aufgebaut. Er enthält:
+
+- eine große Überschrift
+- einen hervorgehobenen Textteil in Markenfarbe
+- einen einleitenden Text
+- mehrere Schaltflächen
+- eine Zeile mit kurzen Vertrauens- oder Produktmerkmalen
+- eine grafische Produktkarte
+
+Die Produktkarte zeigt gestalterisch:
+
+- einen Produktnamen und eine Statuszeile
+- drei Kennzahlen
+- ein kleines Balkendiagramm
+- einen Status- oder Aktivitätspunkt
+
+Die Werte in dieser Karte sind im gezeigten Quellcode-Auszug nicht als tatsächliche Live-Auswertung erkennbar. Sie wirken daher wie eine statische oder demonstrative Dashboard-Vorschau.
+
+### 4.2 Schaltflächen
+
+Im Hero-Bereich sind mehrere Schaltflächen vorgesehen. Im Stylesheet sind drei Hauptvarianten erkennbar:
+
+- **Primäre Schaltfläche:** orange Farbfläche mit weißer Beschriftung
+- **Sekundäre Schaltfläche:** helle Fläche mit Rahmen
+- **Ghost-Schaltfläche:** ohne auffälligen Farbverlauf, meist für weniger wichtige Aktionen
+
+Die tatsächlichen sichtbaren Beschriftungen der Schaltflächen sind im gekürzten HTML nicht enthalten. Nutzen Sie daher die jeweils auf der Seite angezeigte Bezeichnung.
+
+### 4.3 Funktionsübersicht
+
+Im Bereich „Features“ ist ein Raster mit vier Funktionskarten vorgesehen. Jede Karte enthält:
+
+- ein orangefarbares Symbol
+- eine Überschrift
+- einen erklärenden Text
+
+Die Gestaltung unterstützt das Konzept einer zentralen Produktplattform. Die konkreten Funktionen sind aus dem CSS-Auszug nicht vollständig ableitbar. Die Seitenbeschreibung nennt jedoch bestätigt:
 
 - Produktseiten
 - Downloads
 - Versionen
-- Changelogs
+- Changelog
 - Analytics
 
-**Bestätigt:** Diese Aufgaben sind in der Seitenbeschreibung ausdrücklich genannt.
+Weitere einzelne Funktionsnamen sind **im Quellcode-Auszug nicht eindeutig erkennbar**.
 
-**Im Quellcode nicht eindeutig erkennbar:** Ob LaunchKit ein öffentlich zugängliches Marktplatzverzeichnis, ein ausschließlich internes Produktmanagement oder eine Mischung aus beidem ist. Auch Umfang und Funktionsweise der genannten Analytics sind im vorliegenden Auszug nicht belegt.
+### 4.4 Showcase-Bereich
 
----
+Der Showcase ist eine große, zweispaltige Fläche mit:
 
-# 2. Technische Grundlagen
+- einer Liste von Kennzeichnungen beziehungsweise „Pills“
+- einer Überschrift
+- einem einleitenden Text
+- einer visuellen Bildschirmdarstellung
 
-## 2.1 Voraussetzungen für Besucher
+Die Pill-Formate dienen zur Hervorhebung von Produktmerkmalen. Eine Pill mit orangefarbener Hervorhebung wird anders dargestellt als neutrale Pillen.
 
-LaunchKit ist als statische HTML-Website angelegt. Für die grundlegende Nutzung ist kein im Quellcode erkennbarer Login erforderlich.
-
-Der Besucher benötigt:
-
-- einen aktuellen Browser,
-- eine Internetverbindung,
-- JavaScript-Fähigkeiten nur für Funktionen, die möglicherweise über ein separates oder eingebettetes Skript umgesetzt werden.
-
-Der Quellcode enthält keine bestätigte Anmeldung, Benutzerkontoverwaltung oder serverseitige Formularverarbeitung.
-
-## 2.2 Verwendete Technologien
-
-Im vorliegenden Auszug sind folgende Elemente erkennbar:
-
-- HTML5
-- CSS
-- responsive Gestaltung mit Media-Abfragen, sofern der vollständige CSS-Teil diese enthält
-- eingebettetes Designsystem in einer einzelnen HTML-Datei
-- externe Schriftarten von Google Fonts
-- externes Favicon von GitHub Raw
-- JavaScript für die Website ist im bereitgestellten Auszug nicht enthalten
-
-### Externe Ressourcen
-
-Die Seite lädt Schriftarten von Google Fonts und ein Symbolbild über eine externe GitHub-URL. Bei blockierten oder nicht verfügbaren externen Ressourcen kann es zu veränderter Typografie oder einem fehlenden Favicon kommen. Die Kerninhalte sollten davon nach dem sichtbaren Quellcode jedoch grundsätzlich unabhängig bleiben.
-
-**Im Quellcode nicht eindeutig erkennbar:** Ob zusätzliche Schriftarten, Skripte, Frameworks oder serverseitige Funktionen im nicht eingebundenen Teil der Datei vorhanden sind.
+Die zwei rechten Elemente sind CSS-basierte Platzhalter-Darstellungen. Ob an dieser Stelle echte Screenshots, Videos oder Produktvorschauen geladen werden, ist **im Quellcode-Auszug nicht eindeutig erkennbar**.
 
 ---
 
-# 3. Aufbau der Website
+## 5. Produktübersicht und Filter
 
-## 3.1 Kopf- und Navigationsbereich
+### 5.1 Werkzeugleiste
 
-Am oberen Seitenrand ist ein **sticky Header** vorgesehen. Das bedeutet: Beim Scrollen bleibt der Kopfbereich grundsätzlich am oberen Bildschirmrand sichtbar.
+Für die Produktdarstellung ist eine Werkzeugleiste mit folgenden Feldern vorgesehen:
 
-### Linke Seite: Markenbereich
+1. ein Suchfeld
+2. vier Auswahlfelder
+3. eine weitere Schaltfläche am rechten Rand
 
-Bestätigt vorhanden ist ein Markenbereich mit:
+Die sichtbaren Namen und Auswahlmöglichkeiten der Filter sind im gekürzten HTML-Auszug nicht enthalten. Im Quellcode ist lediglich erkennbar, dass es sich um ein Textfeld sowie vier Auswahlfelder handelt.
 
-- einem 30 × 30 Pixel großen Logo,
-- dem sichtbaren Markennamen **LaunchKit**,
-- einem im CSS vorgesehenen Bereich `brand-sub`,
-- einem optionalen Trennzeichen `brand-sep`.
+Die konkreten Filterkategorien, beispielsweise Produkttyp, Lizenz oder Sortierung, sind **im Quellcode nicht eindeutig erkennbar**.
 
-**Im Quellcode nicht eindeutig erkennbar:** Welcher zusätzliche Text neben „LaunchKit“ im Untertitel erscheint und ob dieser Teil sichtbar ist.
+### 5.2 Suche
 
-### Mittlerer Bereich: Hauptnavigation
+So verwenden Sie die sichtbare Suche:
 
-Der CSS-Code sieht mehrere Navigationselemente mit der Klasse `nav-link` vor. Sie sind für Desktop-Bildschirme horizontal angeordnet.
+1. Tippen Sie in das Suchfeld der Werkzeugleiste.
+2. Geben Sie einen Suchbegriff ein.
+3. Beobachten Sie die Liste der Produkte.
 
-Mögliche Navigationsziele sind anhand des Seitenkonzepts denkbar, etwa Produkte, Funktionen, Changelog oder Analytics. Die tatsächlichen Bezeichnungen und Zielseiten sind im gekürzten Auszug jedoch **nicht sichtbar**.
+Ob die Suche sofort beim Tippen wirkt oder erst nach einem Klick oder einer Taste ausgeführt wird, ist **im Quellcode-Auszug nicht eindeutig erkennbar**.
 
-Daher gilt:
+### 5.3 Filter
 
-- Eine Navigation mit mehreren Einträgen ist gestalterisch vorgesehen.
-- Die sichtbaren Namen der Einträge sind nicht bestätigt.
-- Das Verhalten beim Anklicken ist nicht vollständig belegt.
-- Ein aktiver Navigationspunkt erhält eine orange Hervorhebung.
+So filtern Sie die Produktliste:
 
-### Rechte Seite: Aktionen
+1. Öffnen Sie eines der vier Auswahlfelder.
+2. Wählen Sie einen der angebotenen Werte.
+3. Prüfen Sie, ob sich die angezeigten Produkte ändern.
 
-Für den rechten Bereich der Navigation sind folgende Bedienelemente gestalterisch vorgesehen:
+Ob Filter kombinierbar sind und ob eine Schaltfläche zum Zurücksetzen vorhanden ist, ist **im Quellcode nicht eindeutig erkennbar**.
 
-1. **Theme-Umschalter** – eine Schaltfläche mit einem Umschalt-Symbol.
-2. Mobile Navigation
-3. Weitere Aktionen mit dem Style `btn`
+### 5.4 Produktkarten
 
-Der Theme-Umschalter ist mit einem Icon und einem sichtbaren Hintergrund gestaltet. Ob er das Erscheinungsbild zwischen hell und dunkel umschaltet, ist durch die CSS-Definitionen naheliegend und wird durch die Definition eines dunklen Farbschemas `data-theme="dark"` gestützt.
+Produkte werden als Raster aus anklickbaren Karten dargestellt. Jede Karte kann enthalten:
 
-**Bestätigt:** Dunkles Farbschema ist definiert.  
-**Im Quellcode nicht eindeutig erkennbar:** Ob die Auswahl automatisch gespeichert wird, ob sie beim nächsten Besuch erhalten bleibt und ob ein Systemstandard berücksichtigt wird.
+- ein Produktlogo oder eine Logoeinlage
+- Produktname
+- kurze Unterzeile
+- Beschreibung
+- mehrere Schlagwörter
+- Versionsangabe
+- weitere Metadaten
 
-## 3.2 Mobile Navigation
+Beim Überfahren wird die Karte angehoben und erhält einen orangefarbigen Rand sowie einen Schatten.
 
-Für kleinere Bildschirme ist eine Schaltfläche mit drei horizontalen Linien vorgesehen. Sie öffnet beziehungsweise schließt ein separates mobiles Menü.
+#### So öffnen Sie ein Produkt
 
-### Bedienung
+1. Suchen Sie die gewünschte Produktkarte.
+2. Prüfen Sie Name, Beschreibung und Schlagwörter.
+3. Klicken Sie auf die Karte.
+4. Eine Produktdetailseite beziehungsweise ein entsprechender Bereich sollte geöffnet werden.
 
-1. Öffnen Sie LaunchKit auf einem kleinen Display.
-2. Tippen Sie oben rechts auf das Symbol mit den drei Linien.
-3. Das mobile Menü erscheint unterhalb des Kopfbereichs.
-4. Tippen Sie auf einen Menüeintrag, um die gewünschte Seite oder den gewünschten Bereich zu öffnen.
-5. Tippen Sie erneut auf das Symbol, um das Menü zu schließen.
+Im Stylesheet ist die gesamte Karte als Verweis beziehungsweise anklickbares Element angelegt. Der genaue Zielinhalt der Detailansicht ist im gekürzten Quellcode-Auszug **nicht eindeutig erkennbar**.
 
-**Im Quellcode nicht eindeutig erkennbar:** Ob das Menü nach Auswahl eines Eintrags automatisch geschlossen wird. Das für das mobile Menü erforderliche JavaScript ist im Auszug nicht enthalten.
+### 5.5 Keine Ergebnisse
 
----
+Für eine leere Trefferliste ist ein eigener Zustand vorgesehen. Er enthält:
 
-# 4. Startseite
+- ein Symbol
+- einen zentralen Hinweis
 
-## 4.1 Hero-Bereich
-
-Der erste sichtbare Inhaltsbereich ist für eine zentrale Produktpräsentation vorgesehen.
-
-### Inhaltliche Elemente
-
-Der CSS-Code sieht vor:
-
-- eine kurze Einstiegskategorie über `eyebrow`,
-- eine große Hauptüberschrift,
-- einen hervorgehobenen Textteil in Akzentfarbe,
-- einen einleitenden Absatz,
-- eine Schaltflächenreihe,
-- eine Informations- oder Vertrauenszeile.
-
-Die Seite erwartet laut HTML-Titel und Meta-Beschreibung eine Aussage wie „LaunchKit – Die professionelle Plattform für dein digitales Produkt“.
-
-**Bestätigt:** Der dokumentierte Seitentitel lautet:
-
-> LaunchKit – Die professionelle Plattform für dein digitales Produkt
-
-**Im Quellcode nicht eindeutig erkennbar:** Der genaue sichtbare Text der Hauptüberschrift, der Beschreibungstext und die Beschriftungen der Schaltflächen.
-
-### Schaltflächen
-
-Im Hero-Bereich sind zwei Schaltflächen im Stil `cta-row` vorgesehen. Sie verwenden vermutlich die sichtbaren Stile „Primär“ und „Sekundär“, können aber aus dem CSS allein nicht mit bestimmten Bezeichnungen gleichgesetzt werden.
-
-- Eine orange Hauptaktion soll zu prominenten Inhalten oder zum Produktstart führen.
-- Eine sekundäre Aktion führt zu einer ergänzenden Information.
-
-**Im Quellcode nicht eindeutig erkennbar:** Zieladressen, tatsächliche Namen und ob die Schaltflächen interne Sprungziele oder externe Links sind.
-
-## 4.2 Vorschaukarte rechts
-
-Auf der rechten Seite ist eine Karte mit Produkt- beziehungsweise Dashboard-Informationen vorgesehen.
-
-Sie enthält:
-
-- einen Statusindikator mit pulsierendem orangefarbenem Punkt,
-- einen Produktnamen und eine kurze Metazeile,
-- drei Kennzahlen beziehungsweise KPI-Felder,
-- eine einfache Balkengrafik,
-- einen unteren Bereich mit weiteren Statusinformationen.
-
-Die Grafik ist im Quellcode als dekorative CSS-Darstellung angelegt. Ob echte, dynamisch geladene Analysedaten angezeigt werden, ist nicht belegt.
-
-**Wichtig:** Die sichtbaren Zahlen und Balken können deshalb eine statische Vorschau sein. Eine echte Analytics-Anbindung ist im vorliegenden Auszug nicht erkennbar.
+Die genaue Meldung ist im gekürzten Auszug nicht sichtbar. Typischerweise wird in diesem Bereich erklärt, dass keine Produkte zu den gewählten Kriterien gefunden wurden.
 
 ---
 
-# 5. Funktionsübersicht
+## 6. Produktdetails
 
-## 5.1 Produkte darstellen
+Der Quellcode enthält Styles für einen Abschnitt mit der Klasse `produ…`; die Datei wurde an dieser Stelle jedoch gekürzt. Daher lassen sich die einzelnen Produktdetail-Bereiche nicht zuverlässig aufzählen.
 
-Ein Raster mit Produktkarten ist vorgesehen. Jede Karte kann enthalten:
+Aus der Seitenbeschreibung und den vorhandenen Klassen ist folgender Themenumfang erkennbar:
 
-- Produktlogo oder Platzhalter-Logo,
-- Produktname,
-- kurze Unterzeile,
-- Beschreibung,
-- Schlagwörter beziehungsweise Kategorien,
-- Versionsangabe,
-- Verknüpfung zu einer Produktdetailseite.
+- Produktbeschreibung
+- Download-Bereich
+- Versionsangaben
+- Changelog
+- Analytics beziehungsweise statistische Kennzahlen
 
-### Schritt-für-Schritt-Navigation
-
-1. Öffnen Sie den Bereich mit den Produktkarten.
-2. Identifizieren Sie eine Karte anhand von Logo, Name und Beschreibung.
-3. Prüfen Sie die Schlagwörter und die Versionsangabe.
-4. Klicken Sie auf die gesamte Produktkarte.
-5. Die Detailseite des jeweiligen Produkts sollte geöffnet werden.
-
-**Bestätigt:** Produktkarten sind als anklickbare Links beziehungsweise anklickbare Karten gestaltet.  
-**Im Quellcode nicht eindeutig erkennbar:** Die konkreten Produktnamen, Beschreibungen, Versionen und Detailseiten.
-
-## 5.2 Produkte suchen und filtern
-
-Für den Produktbereich ist eine Werkzeugleiste mit folgenden Feldern vorgesehen:
-
-- ein Suchfeld,
-- vier Auswahlfelder,
-- ein zusätzlicher Aktionsbereich rechts.
-
-Die vier Auswahlfelder könnten beispielsweise Kategorie, Lizenz, Plattform und Sortierung abbilden.
-
-### Bedienung
-
-1. Geben Sie in das Suchfeld einen Produktnamen oder Suchbegriff ein.
-2. Wählen Sie in den Auswahlfeldern die gewünschten Einschränkungen aus.
-3. Beobachten Sie, wie sich die angezeigten Produktkarten ändern.
-4. Entfernen Sie den Suchtext oder setzen Sie die Filter zurück, um wieder mehr Ergebnisse zu sehen.
-
-**Im Quellcode nicht eindeutig erkennbar:**
-
-- die sichtbaren Namen und Filteroptionen,
-- ob die Filter live oder erst nach einem Klick reagieren,
-- ob eine Schaltfläche zum Zurücksetzen vorhanden ist,
-- ob die Suche Groß-/Kleinschreibung beachtet,
-- wie die Sortierung technisch umgesetzt wird.
-
-Da das zugehörige JavaScript im Auszug fehlt, lässt sich die Filterlogik nicht sicher beschreiben.
-
-## 5.3 Keine Ergebnisse
-
-Für den Fall, dass keine Produkte den Kriterien entsprechen, ist ein eigener Zustand mit einem Suchsymbol und einem Hinweistext vorgesehen.
-
-### Vorgehen bei „keine Ergebnisse“
-
-1. Prüfen Sie, ob im Suchfeld versehentlich ein Leerzeichen steht.
-2. Entfernen Sie den Suchbegriff vollständig.
-3. Setzen Sie alle Auswahlfilter auf die Standardwerte zurück.
-4. Prüfen Sie, ob die Kombination mehrerer Filter zu restrictive ist.
-5. Laden Sie die Seite neu, falls die Ergebnisse weiterhin nicht aktualisiert werden.
+Ob diese Informationen auf einer gemeinsamen Produktdetailseite erscheinen oder über einzelne Registerkarten beziehungsweise Unterseiten verteilt sind, ist **im Quellcode nicht eindeutig erkennbar**.
 
 ---
 
-# 6. Produktdetailseite
+## 7. Erscheinungsbild und Design
 
-Der Quellcode enthält den Beginn einer gestalterischen Definition für die Produktdetailseite. Der Abschnitt ist jedoch gekürzt.
+### 7.1 Helles und dunkles Design
 
-## 6.1 Erkennbare Darstellungsbereiche
+Der Quellcode enthält zwei getrennte Farbsätze:
 
-Aus den vorhandenen Klassen lässt sich ableiten, dass die Detailseite mindestens folgende Bereiche vorsieht:
+- ein helles Standarddesign
+- ein dunkles Design über das Attribut `data-theme="dark"`
 
-- Seitenkopf mit Produktkontext,
-- Produkt- oder versionsbezogene Metadaten,
-- Download-bezogene Inhalte,
-- Versionsinformationen,
-- Changelog-Informationen,
-- weitere Inhalte oder Kennzahlen.
+Der Farbwechsel wird über die Schaltfläche mit dem Sonnen-/Mond-Symbol gesteuert.
 
-**Bestätigt:** Die Klasse `.produ...` weist auf einen begonnenen Produktdetail-Abschnitt hin. Der genaue HTML-Aufbau und die sichtbaren Beschriftungen sind nicht im Auszug enthalten.
+#### So wechseln Sie das Erscheinungsbild
 
-## 6.2 Downloads
+1. Klicken oder tippen Sie oben auf die Schaltfläche mit dem Sonnen-/Mond-Symbol.
+2. Die Website wechselt zwischen hellem und dunklem Farbschema.
+3. Beim Wechsel werden Farben und Schatten weich animiert.
 
-Downloads sind Bestandteil der in der Meta-Beschreibung genannten Plattformfunktion. Der vorliegende CSS-Ausschnitt enthält jedoch noch keine hinreichende Definition für Download-Schaltflächen oder Download-Dateien.
+Ob die Auswahl automatisch beim nächsten Besuch wiederhergestellt wird, ist **im Quellcode nicht eindeutig erkennbar**.
 
-Daher ist im Quellcode nicht eindeutig erkennbar:
+### 7.2 Responsives Design
 
-- welche Downloadformate angeboten werden,
-- ob die Downloads direkt oder über eine Freigabeseite erfolgen,
-- ob Dateien für jedes Betriebssystem verfügbar sind,
-- ob eine Lizenz- oder Zustimmungsabfrage vorausgeht,
-- ob Downloadzähler angezeigt werden.
+Der HTML-Kopf enthält:
 
-## 6.3 Versionen
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+```
 
-Versionen werden ausdrücklich als Bestandteil der LaunchKit-Funktionen genannt. Das Produktkarten-CSS sieht außerdem eine Versionsangabe im unteren Bereich jeder Karte vor.
+Damit ist die Grundlage für eine an das Gerät angepasste Darstellung vorhanden. Im Stylesheet wechseln Navigation und Produktraster offenbar abhängig von der verfügbaren Breite in mobile beziehungsweise kompakte Varianten.
 
-**Bestätigt:** Versionen sind ein vorgesehenes Datenfeld.  
-**Im Quellcode nicht eindeutig erkennbar:** Ob Nutzer einzelne Versionen auswählen, herunterladen, installieren oder miteinander vergleichen können.
+Die genauen Breakpoints und das exakte Verhalten einzelner Elemente sind im gekürzten Auszug nicht vollständig sichtbar.
 
-## 6.4 Changelog
+---
 
-Ein Changelog wird in der Meta-Beschreibung als Plattformfunktion genannt. Das vorliegende Design enthält außerdem eine Navigationsklasse mit dem Namen `nav-link`; ein sichtbarer Changelog-Eintrag ist jedoch nicht belegt.
+## 8. Downloads und Changelog
 
-**Im Quellcode nicht eindeutig erkennbar:**
+LaunchKit wird ausdrücklich als Plattform für Downloads, Versionen und Changelogs beschrieben. Für den Downloadbereich existieren im Ausschnitt jedoch keine vollständig sichtbaren Bedienelemente.
+
+Daher ist nur Folgendes bestätigt:
+
+- Die Website ist für Download- und Versionsinformationen vorgesehen.
+- Produktkarten enthalten mindestens eine Versionsangabe.
+- Die Seite stellt einen Changelog als Bestandteil des Funktionsumfangs dar.
+
+Nicht eindeutig erkennbar sind:
+
+- die genaue Bezeichnung des Download-Buttons
+- die unterstützten Dateiformate
+- ob mehrere Betriebssysteme unterschieden werden
+- ob ältere Versionen heruntergeladen werden können
+- ob Prüfsummen oder Signaturen angezeigt werden
+- ob ein Download erst nach Zustimmung zu Lizenz- oder Nutzungsbedingungen startet
+
+Nutzen Sie deshalb ausschließlich die auf der Produktseite sichtbaren Anweisungen.
+
+---
+
+## 9. Datenschutz und Berechtigungen
+
+### 9.1 Externe Ressourcen
+
+Beim Laden der Seite werden externe Ressourcen eingebunden:
+
+- Google Fonts
+- ein Logo beziehungsweise Website-Icon von GitHub
