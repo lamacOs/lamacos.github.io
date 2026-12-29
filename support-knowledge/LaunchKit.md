@@ -2,317 +2,310 @@
 <!-- source-path: LaunchKit -->
 <!-- source-files: ["LaunchKit/index.html"] -->
 
-# LaunchKit
+# Support-Dokumentation: LaunchKit
 
-- **Vermuteter Zweck:** LaunchKit ist eine Produkt- und Download-Plattform für digitale Produkte wie Software, Spiele, Apps, Plugins und Open-Source-Projekte.
-- **Quellcode-Pfad:** `LaunchKit`
-- **Quellcode-Datei:** `LaunchKit/index.html`
-- **Datum der Erstellung:** 22.02.2025
-
-> **Hinweis zum Quellcode:** Der bereitgestellte Auszug enthält den vollständigen HTML-Kopf sowie große Teile des Stylesheets. Der eigentliche HTML-Inhalt und der JavaScript-Code wurden gekürzt. Funktionen, die im sichtbaren Auszug nicht eindeutig belegt sind, sind entsprechend gekennzeichnet.
+| | |
+|---|---|
+| **Website-Name** | LaunchKit |
+| **Vermuteter Zweck** | Professionelle Plattform zur Präsentation digitaler Produkte (Software, Spiele, Apps, Plugins, Open-Source-Projekte) – mit Produktseiten, Downloads, Versionen, Changelog und Analytics |
+| **Quellcode-Pfad** | `LaunchKit/index.html` |
+| **Datum der Erstellung** | 25. Juni 2025 |
+| **Sprache der Website** | Deutsch (`lang="de"`) |
 
 ---
 
-## 1. Überblick
+## 1. Überblick & Zweck
 
-LaunchKit ist als zentrale Anlaufstelle für digitale Produkte gedacht. Die Website stellt laut Seitenbeschreibung folgende Inhalte und Funktionen bereit:
+LaunchKit ist eine Single-Page-Website (basierend auf HTML, CSS und JavaScript), die als zentrale Plattform für digitale Produkte dient. Laut Meta-Beschreibung im Quellcode bietet die Plattform:
 
 - Produktseiten
 - Downloads
-- Versionsinformationen
+- Versionsverwaltung
 - Changelogs
 - Analytics
-- eine responsive Darstellung für Desktop- und Mobilgeräte
-- ein helles und ein dunkles Erscheinungsbild
 
-Die Gestaltung verwendet eine orangefarbene Markenfarbe, Karten, abgerundete Ecken, Schatteneffekte und einen fixierten Kopfbereich. Inhalte können über die Navigation oder eine mobile Menüfläche erreicht werden.
+> **Hinweis:** Der bereitgestellte Quellcode-Auszug ist unvollständig (die Datei wurde mitten in den Styles abgeschnitten). JavaScript-Logik, dynamische Inhalte und weitere Seiten wurden nicht mitgeliefert. Diese Dokumentation basiert ausschließlich auf dem analysierbaren Teil.
 
 ---
 
 ## 2. Voraussetzungen
 
-### 2.1 Technische Voraussetzungen
+### Für Besucher
 
-Für die Nutzung wird ein aktueller Browser mit Unterstützung für folgende moderne Web-Funktionen empfohlen:
+| Anforderung | Details |
+|---|---|
+| **Browser** | Jeder moderne Browser (Chrome, Firefox, Safari, Edge) |
+| **Internetverbindung** | Erforderlich, da externe Ressourcen geladen werden (Google Fonts, GitHub-Logo) |
+| **JavaScript** | Erforderlich für Interaktivität (Navigation, Theme-Umschaltung, Filter) |
+| **Gerät** | Responsives Design – funktioniert auf Desktop, Tablet und Mobilgerät |
 
-- CSS Grid
-- CSS Custom Properties
-- `backdrop-filter`
-- JavaScript für die interaktiven Funktionen
-- lokaler Browserspeicher, sofern die Theme-Einstellung dauerhaft gespeichert wird
+### Externe Abhängigkeiten
 
-Ob das Theme dauerhaft gespeichert wird, ist im vorliegenden Auszug **nicht eindeutig erkennbar**, da der zugehörige JavaScript-Code fehlt.
-
-### 2.2 Internetverbindung
-
-Eine Internetverbindung ist erforderlich, wenn die Website über das Web ausgeliefert wird. Zusätzlich werden im Quellcode externe Ressourcen geladen:
-
-- Schriften von Google Fonts
-- ein Website-Icon von einer GitHub-Raw-URL
-
-Falls diese externen Ressourcen nicht erreichbar sind, kann die Website weiterhin geladen werden. Die verwendeten Schriften oder das Icon könnten dann jedoch nicht wie vorgesehen dargestellt werden.
-
-### 2.3 Zugangsrechte
-
-Im gezeigten Quellcode-Auszug ist keine Anmeldung, kein Login und keine Rollenverwaltung erkennbar. Auch Preise, Käufe oder kostenpflichtige Funktionen sind nicht belegt.
-
-Ob geschützte Produktbereiche, Download-Berechtigungen oder Benutzerkonten existieren, ist **im Quellcode nicht eindeutig erkennbar**.
+- **Google Fonts:** Poppins und Inter (Schriftarten)
+- **GitHub-Logo:** Wird von `raw.githubusercontent.com` geladen
 
 ---
 
-## 3. Aufbau der Website
+## 3. Design-System & Farbschema
 
-### 3.1 Kopfbereich
+### 3.1 Hauptfarben
 
-Die Website besitzt einen oben fixierten Kopfbereich (`site-header`). Er bleibt beim Scrollen sichtbar und erhält ein leicht durchscheinendes, unscharfes Erscheinungsbild.
+| Rolle | Farbe | Verwendung |
+|---|---|---|
+| **Brand-Orange** | `#ff7a00` | Primäre Akzentfarbe, Buttons, Links, Icons |
+| **Brand-Soft** | `#ffb86b` | Sekundärer Orange-Ton |
+| **Brand-Deep** | `#d96300` | Dunkler Orange-Ton für Verläufe |
+| **Accent-Warm** | `#ff5a1f` | Zusätzlicher Akzent |
 
-Bestätigte Bestandteile:
+### 3.2 Themes
 
-- LaunchKit-Logo mit Produktname
-- zentrale Navigationslinks
-- Umschalter für das Erscheinungsbild
-- weitere Schaltflächen im rechten Bereich
-- auf kleinen Bildschirmen eine Schaltfläche zum Öffnen des mobilen Menüs
+Die Website unterstützt **zwei Themes**, die über einen Toggle-Button umgeschaltet werden können:
 
-Die konkreten sichtbaren Bezeichnungen der Navigationslinks und Schaltflächen sind im gekürzten HTML-Auszug nicht vollständig enthalten. Sie sollten daher anhand der tatsächlich gerenderten Seite verwendet werden.
+| Theme | Hintergrund | Textfarbe |
+|---|---|---|
+| **Hell (Standard)** | `#f7f7f8` (Helles Grau) | `#0d0f12` (Dunkles Schwarz) |
+| **Dunkel** | `#0b0c0e` (Sehr dunkles Schwarz) | `#f3f4f6` (Helles Grau) |
 
-### 3.2 Navigation
-
-Die Desktop-Navigation ist als horizontale Linkliste angelegt. Beim Überfahren eines Links werden dessen Hintergrund und Farbe verändert. Ein aktiver Navigationspunkt erhält eine orange Hervorhebung.
-
-#### So blättern Sie
-
-1. Öffnen Sie die LaunchKit-Startseite.
-2. Identifizieren Sie im fixierten Kopfbereich die gewünschte Navigation.
-3. Klicken Sie auf den entsprechenden Navigationspunkt.
-4. Die Seite springt bei Sprungmarken weich zum gewünschten Bereich.
-
-Ob die Navigation tatsächlich Sprungmarken oder separate Seiten verwendet, ist im Ausschnitt **nicht eindeutig erkennbar**. Der CSS-Code enthält jedoch die Option zum weichen Scrollen.
-
-### 3.3 Mobilmenü
-
-Für kleinere Bildschirme ist ein Menüschalter (`nav-toggle`) vorgesehen. Das mobilen Menü (`mobile-menu`) ist zunächst aus dem sichtbaren Bereich verschoben und kann über den Schalter eingeblendet werden.
-
-#### So öffnen Sie das Mobilmenü
-
-1. Öffnen Sie die Website auf einem Smartphone oder einem schmalen Browserfenster.
-2. Tippen Sie oben rechts auf die Menüschaltfläche mit den drei Linien.
-3. Wählen Sie im eingeblendeten Menü den gewünschten Eintrag.
-
-Das Menü lässt sich durch Scrollen in seinem Bereich bedienen. Ob ein Tippen auf einen Menüpunkt das Menü automatisch schließt, ist **im Quellcode nicht eindeutig erkennbar**.
+Das dunkle Theme wird über das HTML-Attribut `data-theme="dark"` aktiviert.
 
 ---
 
-## 4. Startseite
+## 4. Seitenbereiche im Detail
 
-### 4.1 Hero-Bereich
+### 4.1 Header / Navigation (Sticky)
 
-Der obere Startseitenbereich ist als „Hero“ aufgebaut. Er enthält:
+Der Header bleibt beim Scrollen oben fixiert (sticky) und verfügt über eine Glas-Effekt-Hintergrundgestaltung (Glassmorphism mit Blur).
 
-- eine große Überschrift
-- einen hervorgehobenen Textteil in Markenfarbe
-- einen einleitenden Text
-- mehrere Schaltflächen
-- eine Zeile mit kurzen Vertrauens- oder Produktmerkmalen
-- eine grafische Produktkarte
+**Aufbau (3-spaltiges Grid):**
 
-Die Produktkarte zeigt gestalterisch:
+| Bereich | Inhalt |
+|---|---|
+| **Links – Brand** | Logo (30×30px, geladen vom GitHub-Repository `lamacos.github.io`), Markenname „LaunchKit" |
+| **Mitte – Navigation** | Navigationslinks (z. B. Seitenbereiche), zentriert angeordnet |
+| **Rechts – Aktionen** | Theme-Umschalter (Theme-Toggle-Button) |
 
-- einen Produktnamen und eine Statuszeile
-- drei Kennzahlen
-- ein kleines Balkendiagramm
-- einen Status- oder Aktivitätspunkt
+**Navigationselemente:**
 
-Die Werte in dieser Karte sind im gezeigten Quellcode-Auszug nicht als tatsächliche Live-Auswertung erkennbar. Sie wirken daher wie eine statische oder demonstrative Dashboard-Vorschau.
+- **Nav-Links:** Abgerundete Pills (border-radius: 999px), die bei Hover einen orangen Hintergrund erhalten
+- **Aktiver Link:** Wird durch die CSS-Klasse `.active` hervorgehoben (orange Farbe + orangener Hintergrund)
+- **Theme-Toggle:** Ein 38×38px-Button mit SVG-Icon, der sich bei Hover um 15° dreht und orange wird
 
-### 4.2 Schaltflächen
+> **Hinweis:** Die konkreten Beschriftungen der Navigationslinks sind im bereitgestellten CSS-Auszug nicht enthalten (sie würden im HTML-Body definiert).
 
-Im Hero-Bereich sind mehrere Schaltflächen vorgesehen. Im Stylesheet sind drei Hauptvarianten erkennbar:
+### 4.2 Mobile Navigation
 
-- **Primäre Schaltfläche:** orange Farbfläche mit weißer Beschriftung
-- **Sekundäre Schaltfläche:** helle Fläche mit Rahmen
-- **Ghost-Schaltfläche:** ohne auffälligen Farbverlauf, meist für weniger wichtige Aktionen
+Auf kleinen Bildschirmen wird die Navigation durch einen **Hamburger-Menü-Button** ersetzt:
 
-Die tatsächlichen sichtbaren Beschriftungen der Schaltflächen sind im gekürzten HTML nicht enthalten. Nutzen Sie daher die jeweils auf der Seite angezeigte Bezeichnung.
+- **Button:** 40×40px, drei horizontale Linien (Hamburger-Icon)
+- **Mobile-Menü:** Vollbild-Overlay, das von oben einfährt (`transform: translateY`)
+- **Inhalte:** Navigationslinks als große, klickbare Zeilen mit Trennlinien
+- **Aktionen:** Zusätzliche Button-Fläche am Ende des Menüs
 
-### 4.3 Funktionsübersicht
+### 4.3 Hero-Bereich (Startseite)
 
-Im Bereich „Features“ ist ein Raster mit vier Funktionskarten vorgesehen. Jede Karte enthält:
+Der Hero-Bereich ist der erste sichtbare Bereich nach dem Header und nutzt ein **2-spaltiges Grid-Layout**:
 
-- ein orangefarbares Symbol
-- eine Überschrift
-- einen erklärenden Text
+**Linke Spalte (Textbereich):**
+- **Eyebrow-Badge:** Kleines, abgerundetes Label mit orangem Hintergrund (z. B. Kategorie-Hinweis)
+- **Überschrift (H1):** Riesige Schrift (40–64px), mit orangefarbenem Farbverlauf für hervorgehobene Wörter (`.accent`)
+- **Beschreibungstext (Lede):** 18px, graue Farbe, max. 680px breit
+- **CTA-Buttons (Call-to-Action):** Mehrere Buttons nebeneinander
+- **Meta-Zeile:** Kleine Informationen mit orangen Aufzählungspunkten
 
-Die Gestaltung unterstützt das Konzept einer zentralen Produktplattform. Die konkreten Funktionen sind aus dem CSS-Auszug nicht vollständig ableitbar. Die Seitenbeschreibung nennt jedoch bestätigt:
+**Rechte Spalte (Hero-Card):**
+- **Karte** mit abgerundeten Ecken (28px) und Schatten
+- **Oberer Bereich:** Pulsierender orangener Punkt (Animations-Indikator)
+- **Inhaltsbereich:** Produkt-Logo, Metadaten, KPI-Anzeigen
+- **KPI-Reihe:** 3-spaltiges Grid mit Kennzahlen (Wert + Label)
+- **Fußbereich:** Mini-Balkendiagramm (Sparkbars) in Orange
 
-- Produktseiten
-- Downloads
-- Versionen
-- Changelog
-- Analytics
+### 4.4 Feature-Bereich
 
-Weitere einzelne Funktionsnamen sind **im Quellcode-Auszug nicht eindeutig erkennbar**.
+**Layout:** 4-spaltiges Grid mit Feature-Karten
 
-### 4.4 Showcase-Bereich
+**Jede Feature-Karte enthält:**
+- **Icon:** 44×44px, orangefarbener Farbverlauf-Hintergrund, SVG-Icon
+- **Titel (H4):** Fett gedruckt
+- **Beschreibung:** Grauer Text, 14,5px
 
-Der Showcase ist eine große, zweispaltige Fläche mit:
+**Interaktion:** Karten heben sich bei Hover um 3px an und erhalten einen orangen Rahmen.
 
-- einer Liste von Kennzeichnungen beziehungsweise „Pills“
-- einer Überschrift
-- einem einleitenden Text
-- einer visuellen Bildschirmdarstellung
+### 4.5 Showcase-Bereich
 
-Die Pill-Formate dienen zur Hervorhebung von Produktmerkmalen. Eine Pill mit orangefarbener Hervorhebung wird anders dargestellt als neutrale Pillen.
+Ein großes, hervorgehobenes Element mit **2-spaltigem Layout**:
 
-Die zwei rechten Elemente sind CSS-basierte Platzhalter-Darstellungen. Ob an dieser Stelle echte Screenshots, Videos oder Produktvorschauen geladen werden, ist **im Quellcode-Auszug nicht eindeutig erkennbar**.
+**Linke Spalte:**
+- **Meta-Strip:** Mehrere Pills/Badges (abgerundet), eine davon in Orange (`.pill.brand`)
+- **Überschrift (H2)**
 
----
+**Rechte Spalte:**
+- **Bildschirm-Vorschau:** 2-spaltiges Grid mit 4:2,5-Verhältnis
+- **Screens:** Farbverlauf-Platzhalter (Orange oder Dunkelgrau), mit innerem Glas-Effekt
 
-## 5. Produktübersicht und Filter
+### 4.6 Produktübersicht (Produkt-Grid)
 
-### 5.1 Werkzeugleiste
+**Toolbar (Filterleiste):**
+- **Suchfeld:** Mit Such-Icon, abgerundeter Rahmen
+- **Dropdown-Filter:** Mehrere Select-Felder (4 Stück)
+- **Layout:** 6-spaltiges Grid
 
-Für die Produktdarstellung ist eine Werkzeugleiste mit folgenden Feldern vorgesehen:
+**Produkt-Karten (3-spaltiges Grid):**
 
-1. ein Suchfeld
-2. vier Auswahlfelder
-3. eine weitere Schaltfläche am rechten Rand
+| Element | Beschreibung |
+|---|---|
+| **Logo** | 56×56px, orangefarbener Farbverlauf, Initialen/Abkürzung |
+| **Titel** | Fett, 17px |
+| **Untertitel** | Grau, 13px |
+| **Beschreibung** | Grauer Fließtext, 14,5px |
+| **Tags** | Abgerundete Pills, optional orange hervorgehoben |
+| **Fußzeile** | Versionsnummer (grau, 13px) |
 
-Die sichtbaren Namen und Auswahlmöglichkeiten der Filter sind im gekürzten HTML-Auszug nicht enthalten. Im Quellcode ist lediglich erkennbar, dass es sich um ein Textfeld sowie vier Auswahlfelder handelt.
+**Interaktion:** Karten heben sich bei Hover an, erhalten orangen Rahmen und einen dezenten Überlagerungseffekt.
 
-Die konkreten Filterkategorien, beispielsweise Produkttyp, Lizenz oder Sortierung, sind **im Quellcode nicht eindeutig erkennbar**.
+**Leerer Zustand:** Wenn keine Produkte gefunden werden, wird eine gestrichelte Box mit Icon und Hinweistext angezeigt.
 
-### 5.2 Suche
+### 4.7 Produkt-Detailseite
 
-So verwenden Sie die sichtbare Suche:
+> **Hinweis:** Der CSS-Auszug bricht an dieser Stelle ab (`.produ...`). Die Styles für die Produktdetailseite sind nur teilweise erkennbar. Es ist davon auszugehen, dass eine detaillierte Ansicht für einzelne Produkte existiert, jedoch können basierend auf dem abgeschnittenen Code keine genauen Elemente beschrieben werden.
 
-1. Tippen Sie in das Suchfeld der Werkzeugleiste.
-2. Geben Sie einen Suchbegriff ein.
-3. Beobachten Sie die Liste der Produkte.
+### 4.8 Footer
 
-Ob die Suche sofort beim Tippen wirkt oder erst nach einem Klick oder einer Taste ausgeführt wird, ist **im Quellcode-Auszug nicht eindeutig erkennbar**.
+**Layout:** 4-spaltiges Grid (1,5fr + 3×1fr)
 
-### 5.3 Filter
+| Spalte | Inhalt |
+|---|---|
+| **Spalte 1 (breiter)** | Vermutlich Markeninfo/Beschreibung |
+| **Spalten 2–4** | Link-Gruppen mit Überschriften (H5, uppercase, grau) |
 
-So filtern Sie die Produktliste:
+**Fußzeilen-Links:**
+- Abgerundet, grau, mit orangefarbenem Hover-Effekt
+- Beschriftungen im CSS nicht eindeutig erkennbar
 
-1. Öffnen Sie eines der vier Auswahlfelder.
-2. Wählen Sie einen der angebotenen Werte.
-3. Prüfen Sie, ob sich die angezeigten Produkte ändern.
-
-Ob Filter kombinierbar sind und ob eine Schaltfläche zum Zurücksetzen vorhanden ist, ist **im Quellcode nicht eindeutig erkennbar**.
-
-### 5.4 Produktkarten
-
-Produkte werden als Raster aus anklickbaren Karten dargestellt. Jede Karte kann enthalten:
-
-- ein Produktlogo oder eine Logoeinlage
-- Produktname
-- kurze Unterzeile
-- Beschreibung
-- mehrere Schlagwörter
-- Versionsangabe
-- weitere Metadaten
-
-Beim Überfahren wird die Karte angehoben und erhält einen orangefarbigen Rand sowie einen Schatten.
-
-#### So öffnen Sie ein Produkt
-
-1. Suchen Sie die gewünschte Produktkarte.
-2. Prüfen Sie Name, Beschreibung und Schlagwörter.
-3. Klicken Sie auf die Karte.
-4. Eine Produktdetailseite beziehungsweise ein entsprechender Bereich sollte geöffnet werden.
-
-Im Stylesheet ist die gesamte Karte als Verweis beziehungsweise anklickbares Element angelegt. Der genaue Zielinhalt der Detailansicht ist im gekürzten Quellcode-Auszug **nicht eindeutig erkennbar**.
-
-### 5.5 Keine Ergebnisse
-
-Für eine leere Trefferliste ist ein eigener Zustand vorgesehen. Er enthält:
-
-- ein Symbol
-- einen zentralen Hinweis
-
-Die genaue Meldung ist im gekürzten Auszug nicht sichtbar. Typischerweise wird in diesem Bereich erklärt, dass keine Produkte zu den gewählten Kriterien gefunden wurden.
+**Untere Zeile:**
+- Trennlinie
+- Links: Urheberrecht/Informationen
+- Rechts: Weitere Angaben
+- Schriftgröße: 13,5px, grau
 
 ---
 
-## 6. Produktdetails
+## 5. Bedienung – Schritt für Schritt
 
-Der Quellcode enthält Styles für einen Abschnitt mit der Klasse `produ…`; die Datei wurde an dieser Stelle jedoch gekürzt. Daher lassen sich die einzelnen Produktdetail-Bereiche nicht zuverlässig aufzählen.
+### 5.1 Website aufrufen
 
-Aus der Seitenbeschreibung und den vorhandenen Klassen ist folgender Themenumfang erkennbar:
+1. Öffnen Sie einen modernen Webbrowser.
+2. Geben Sie die URL von LaunchKit ein.
+3. Die Startseite wird geladen; der Header erscheint oben, darunter der Hero-Bereich.
 
-- Produktbeschreibung
-- Download-Bereich
-- Versionsangaben
-- Changelog
-- Analytics beziehungsweise statistische Kennzahlen
+### 5.2 Durch die Navigation navigieren
 
-Ob diese Informationen auf einer gemeinsamen Produktdetailseite erscheinen oder über einzelne Registerkarten beziehungsweise Unterseiten verteilt sind, ist **im Quellcode nicht eindeutig erkennbar**.
+1. Im Header finden Sie zentriert die **Navigationslinks**.
+2. **Klicken** Sie auf einen Link, um zum entsprechenden Seitenbereich oder zur Seite zu navigieren.
+3. Der aktive Link wird **orange hervorgehoben**.
+4. Die Navigation nutzt **Smooth Scrolling** (`scroll-behavior: smooth`).
 
----
+### 5.3 Auf Mobilgerät navigieren
 
-## 7. Erscheinungsbild und Design
+1. Tippen Sie auf das **Hamburger-Menü-Symbol** (drei Striche) oben rechts.
+2. Das Menü fährt von oben herein und zeigt die Navigationslinks als große Liste.
+3. Tippen Sie auf einen Link, um navigieren.
+4. Das Menü schließt sich automatisch (vermutlich durch JavaScript-Logik).
 
-### 7.1 Helles und dunkles Design
+### 5.4 Theme wechseln (Hell/Dunkel)
 
-Der Quellcode enthält zwei getrennte Farbsätze:
+1. Klicken Sie oben rechts auf den **Theme-Toggle-Button** (Icon mit Sonnen-/Mond-Symbol).
+2. Der Button dreht sich animiert.
+3. Das gesamte Farbschema wechselt zwischen hellem und dunklem Design.
+4. Der Übergang ist animiert (280ms).
 
-- ein helles Standarddesign
-- ein dunkles Design über das Attribut `data-theme="dark"`
+> **Hinweis:** Ob das Theme über eine Session gespeichert wird (z. B. via `localStorage`), ist im bereitgestellten CSS-Auszug nicht eindeutig erkennbar.
 
-Der Farbwechsel wird über die Schaltfläche mit dem Sonnen-/Mond-Symbol gesteuert.
+### 5.5 Produkte durchsuchen
 
-#### So wechseln Sie das Erscheinungsbild
+1. Scrollen Sie zum **Produktbereich**.
+2. Geben Sie einen Suchbegriff in das **Suchfeld** ein.
+3. Nutzen Sie die **Dropdown-Filter**, um Produkte nach Kategorien zu filtern.
+4. Die Produktkarten aktualisieren sich entsprechend.
 
-1. Klicken oder tippen Sie oben auf die Schaltfläche mit dem Sonnen-/Mond-Symbol.
-2. Die Website wechselt zwischen hellem und dunklem Farbschema.
-3. Beim Wechsel werden Farben und Schatten weich animiert.
+> **Hinweis:** Die genaue Filterlogik (JavaScript) ist im bereitgestellten Quellcode-Auszug nicht enthalten.
 
-Ob die Auswahl automatisch beim nächsten Besuch wiederhergestellt wird, ist **im Quellcode nicht eindeutig erkennbar**.
+### 5.6 Produkt auswählen
 
-### 7.2 Responsives Design
+1. Klicken Sie auf eine **Produktkarte** in der Übersicht.
+2. Es wird vermutlich eine Detailseite oder ein Detailbereich angezeigt.
 
-Der HTML-Kopf enthält:
-
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-```
-
-Damit ist die Grundlage für eine an das Gerät angepasste Darstellung vorhanden. Im Stylesheet wechseln Navigation und Produktraster offenbar abhängig von der verfügbaren Breite in mobile beziehungsweise kompakte Varianten.
-
-Die genauen Breakpoints und das exakte Verhalten einzelner Elemente sind im gekürzten Auszug nicht vollständig sichtbar.
-
----
-
-## 8. Downloads und Changelog
-
-LaunchKit wird ausdrücklich als Plattform für Downloads, Versionen und Changelogs beschrieben. Für den Downloadbereich existieren im Ausschnitt jedoch keine vollständig sichtbaren Bedienelemente.
-
-Daher ist nur Folgendes bestätigt:
-
-- Die Website ist für Download- und Versionsinformationen vorgesehen.
-- Produktkarten enthalten mindestens eine Versionsangabe.
-- Die Seite stellt einen Changelog als Bestandteil des Funktionsumfangs dar.
-
-Nicht eindeutig erkennbar sind:
-
-- die genaue Bezeichnung des Download-Buttons
-- die unterstützten Dateiformate
-- ob mehrere Betriebssysteme unterschieden werden
-- ob ältere Versionen heruntergeladen werden können
-- ob Prüfsummen oder Signaturen angezeigt werden
-- ob ein Download erst nach Zustimmung zu Lizenz- oder Nutzungsbedingungen startet
-
-Nutzen Sie deshalb ausschließlich die auf der Produktseite sichtbaren Anweisungen.
+> **Hinweis:** Der CSS-Auszug bricht an der Produkt-Detailseite ab. Der genaue Ablauf ist im Quellcode nicht eindeutig erkennbar.
 
 ---
 
-## 9. Datenschutz und Berechtigungen
+## 6. Buttons & interaktive Elemente
 
-### 9.1 Externe Ressourcen
+| Button-Typ | Aussehen | Verwendung |
+|---|---|---|
+| **Primär** (`.btn-primary`) | Oranger Farbverlauf, weißer Text, Schatten | Haupt-CTAs (z. B. „Jetzt starten") |
+| **Sekundär** (`.btn-secondary`) | Weißer Hintergrund, grauer Rahmen | Nebensächliche Aktionen |
+| **Ghost** (`.btn-ghost`) | Transparent, nur Text | Dezente Aktionen |
+| **Groß** (`.btn-lg`) | Größere Padding-Werte | Hero-Bereich |
+| **Klein** (`.btn-sm`) | Kleinere Padding-Werte | Kompakte Flächen |
 
-Beim Laden der Seite werden externe Ressourcen eingebunden:
+**Hover-Verhalten:** Alle Buttons reagieren mit leichter Bewegung (translateY) und Farbreaktionen.
 
-- Google Fonts
-- ein Logo beziehungsweise Website-Icon von GitHub
+---
+
+## 7. Typische Probleme & Fehlerbehebung
+
+### 7.1 Website lädt nicht vollständig
+
+| Mögliche Ursache | Lösung |
+|---|---|
+| Google Fonts werden blockiert | Prüfen Sie, ob `fonts.googleapis.com` in Ihrem Netzwerk/firewall nicht blockiert wird |
+| GitHub-Logo lädt nicht | Das Logo wird von `raw.githubusercontent.com` geladen; ggf. VPN/Proxy prüfen |
+| JavaScript deaktiviert | Aktivieren Sie JavaScript in Ihrem Browser |
+
+### 7.2 Theme-Wechsel funktioniert nicht
+
+| Mögliche Ursache | Lösung |
+|---|---|
+| JavaScript-Fehler | Laden Sie die Seite neu (Strg+R / Cmd+R) |
+| Browser-Kompatibilität | Aktualisieren Sie Ihren Browser auf die neueste Version |
+
+### 7.3 Suchfunktion/Filter reagiert nicht
+
+| Mögliche Ursache | Lösung |
+|---|---|
+| JavaScript nicht geladen | Seite neu laden, Cache leeren |
+| Keine Produkte im Filter | Suchbegriff löschen oder Filter zurücksetzen |
+
+### 7.4 Mobile Navigation lässt sich nicht öffnen
+
+| Mögliche Ursache | Lösung |
+|---|---|
+| Touch-Event-Probleme | Seite neu laden |
+| Alter Browser | Browser aktualisieren |
+
+### 7.5 Dargestellte Inhalte sehen beschädigt aus
+
+| Mögliche Ursache | Lösung |
+|---|---|
+| CSS nicht vollständig geladen | Cache leeren und Seite neu laden |
+| Glassmorphism-Effekt nicht unterstützt | Älterer Browser – auf aktuelle Version aktualisieren |
+
+---
+
+## 8. Datenschutz- & Berechtigungshinweise
+
+| Aspekt | Bewertung |
+|---|---|
+| **Externe Ressourcen** | Die Website lädt Schriftarten von Google (Google Fonts) und ein Logo von GitHub. Dabei werden IP-Adressen und Browser-Informationen an Dritte übertragen. |
+| **Cookies** | Im bereitgestellten Quellcode-Auszug sind keine Cookie-Hinweise oder Consent-Banner erkennbar. |
+| **Datenschutzerklärung** | Im analysierten Code-Auszug ist keine Datenschutzerklärung oder ein entsprechender Link erkennbar. |
+| **Analytics** | Die Meta-Beschreibung erwähnt „Analytics", jedoch sind im bereitgestellten CSS/HTML keine Analytics-Skripte (wie Google Analytics) sichtbar. |
+| **Berechtigungen/Login** | Im bereitgestellten Quellcode sind keine Anmeldeformulare, Login-Bereiche oder Berechtigungsprüfungen erkennbar. |
+
+> **Empfehlung:** Es wird empfohlen, die Datenschutzerklärung der Website zu prüfen, insbesondere hinsichtlich der externen Ladevorgänge zu Google und GitHub.
+
+---
+
+## 9. Technischer Hinweis: Responsive Design
+
+Die Website nutzt ein responsives Layout. Basierend auf den CSS-Klassen und Grid-
